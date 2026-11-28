@@ -1,20 +1,19 @@
 // View switcher: a World | Campaign toggle over the same data. World is the
 // single-axis timeline; Campaign is the swimlane multi-track layout. The header
-// carries the view tabs (left) and the actions (right): the session-runner link,
-// the campaign selector, Save · Load, and the settings gear, which hosts the
-// active chart's controls so the chart takes the full height below.
+// carries the view tabs (left) and the actions (right): Save · Load and the
+// settings gear, which hosts the active chart's controls so the chart takes the
+// full height below.
 //
-// The campaign selector scopes the World view to one campaign (plus agnostic
-// beats). The Campaign view always spans every campaign the party is in, so the
-// selector is hidden there.
+// `world` scopes the World view to one campaign's beats (plus agnostic ones);
+// the app shell passes the world of the campaign in the URL. The Campaign view
+// always spans every campaign the party is in.
 
 import { useRef, useState } from "react";
-import { Box, Column, Link, Row, Tabs } from "jeff-ui";
+import { Box, Column, Row, Tabs } from "jeff-ui";
 import { Timeline } from "../../components/charts/timeline/Timeline.js";
 import { Swimlane } from "../../components/charts/swimlane/Swimlane.js";
 import type { ChartHandle } from "../../components/charts/_common/ChartSettings.js";
 import { SavedViews } from "../../components/charts/_common/SavedViews.js";
-import { CampaignSelect } from "./CampaignSelect.js";
 import { TimelineEmpty } from "./TimelineEmpty.js";
 import { campaignScope } from "./scope.js";
 import type { ChartState, TimelineData } from "../../components/charts/_common/types.js";
@@ -37,16 +36,27 @@ const TABS = [
 export interface TimelineViewProps {
   data: TimelineData | null;
   initial?: View;
+  // The beat tag to scope the World view by; null shows every beat. Left out,
+  // it is the active campaign's (or the first campaign's) world.
+  world?: string | null;
 }
 
-export function TimelineView({ data, initial = "world" }: TimelineViewProps) {
+export function TimelineView({ data, initial = "world", world }: TimelineViewProps) {
   if (!data || !Array.isArray(data.events) || data.events.length === 0) return <TimelineEmpty />;
-  return <ChartHost data={data} initial={initial} />;
+  return <ChartHost data={data} initial={initial} world={world} />;
 }
 
-function ChartHost({ data, initial }: { data: TimelineData; initial: View }) {
+function ChartHost({
+  data,
+  initial,
+  world,
+}: {
+  data: TimelineData;
+  initial: View;
+  world?: string | null;
+}) {
   const scope = campaignScope(data);
-  const [campaign, setCampaign] = useState(scope.initial);
+  const campaign = world === undefined ? scope.initial : world;
   const [shown, setShown] = useState<Shown>({ view: initial, key: 0 });
   // Where the active chart portals its settings gear and panel.
   const [settingsSlot, setSettingsSlot] = useState<HTMLElement | null>(null);
@@ -69,23 +79,6 @@ function ChartHost({ data, initial }: { data: TimelineData; initial: View }) {
             className="chart-viewtabs"
           />
           <Row align="center" gap={2} className="chart-actions">
-            <Link variant="button" href="/session.html" className="chart-sessionlink">
-              Run session
-            </Link>
-            <Link variant="button" href="/player.html" className="chart-playerlink">
-              Player guide
-            </Link>
-            {campaign !== null && (
-              <CampaignSelect
-                campaigns={scope.campaigns}
-                current={campaign}
-                hidden={shown.view !== "world"}
-                onChange={(slug) => {
-                  setCampaign(slug);
-                  show(shown.view); // campaign is a separate axis from a saved view: chart state resets
-                }}
-              />
-            )}
             <SavedViews
               getCurrent={() => ({ tab: shown.view, state: api.current!.getState() })}
               apply={(view) => show(view.tab, view.state)}
@@ -96,7 +89,8 @@ function ChartHost({ data, initial }: { data: TimelineData; initial: View }) {
       </Box>
       <Column grow>
         <Chart
-          key={shown.key}
+          // A new world is a new chart: its state doesn't carry across campaigns.
+          key={`${campaign ?? ""}:${shown.key}`}
           ref={api}
           data={viewData}
           initialState={shown.initialState}

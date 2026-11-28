@@ -1,4 +1,4 @@
-// Vite plugin: feed the session runner (session.html) the next planned session.
+// Vite plugin: feed the session runner (/<campaign>/run) the next planned session.
 //
 // It runs scripts/session-cards.py (flow chart + written plan + entity index as
 // one JSON blob) and exposes the result as the virtual module

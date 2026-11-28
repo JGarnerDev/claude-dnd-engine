@@ -106,12 +106,7 @@ describe("TimelineView", () => {
     }
   });
 
-  it("shows no campaign selector when the graph knows no campaigns", () => {
-    mount(data); // no `campaigns`
-    expect(container.querySelector(".chart-campaign-select")).toBeFalsy();
-  });
-
-  describe("campaign selector", () => {
+  describe("world scope", () => {
     const multi: TimelineData = {
       calendar: null,
       campaigns: [
@@ -123,62 +118,48 @@ describe("TimelineView", () => {
         { date: "1341-06-01", label: "A timeless myth", track: "world" }, // agnostic
       ],
     };
-    const pick = () => container.querySelector<HTMLSelectElement>(".chart-campaign-select")!;
-    const choose = (slug: string) => fireEvent.change(pick(), { target: { value: slug } });
+    const scopedTo = (d: TimelineData, world?: string | null, initial?: View) => {
+      container = render(<TimelineView data={d} world={world} initial={initial} />).container;
+    };
     const markers = (sel: string) =>
       [...container.querySelectorAll<HTMLElement>(sel)].map((m) => m.dataset.label);
 
-    it("mounts a selector defaulting to the active campaign", () => {
-      mount(multi);
-      expect(pick().value).toBe("strahd");
-      expect([...pick().options].map((o) => o.textContent)).toEqual([
-        "Curse of Strahd",
-        "Homebrew Campaign",
-      ]);
-    });
-
-    it("renders the active campaign plus agnostic beats, not other campaigns", () => {
-      mount(multi);
+    it("defaults to the active campaign's world, plus agnostic beats", () => {
+      scopedTo(multi);
       const labels = markers(".ui-chart-marker");
       expect(labels).toContain("War begins"); // strahd
-      expect(labels).toContain("A timeless myth"); // agnostic — shows under every campaign
+      expect(labels).toContain("A timeless myth"); // agnostic: shows under every world
     });
 
-    it("scopes out other campaigns when one is selected, keeping agnostic beats", () => {
-      mount(multi);
-      choose("homebrew");
-      // Homebrew has no own dated beats, but the agnostic beat still shows.
+    it("scopes out other worlds, keeping agnostic beats", () => {
+      scopedTo(multi, "homebrew");
       expect(markers(".ui-chart-marker")).toEqual(["A timeless myth"]);
-      expect(pick().value).toBe("homebrew");
     });
 
-    it("renders the chart empty state when a campaign has no visible beats", () => {
-      mount({
-        calendar: null,
-        campaigns: multi.campaigns,
-        events: [{ date: "1340-02-15", label: "War begins", track: "world", campaign: "strahd" }],
-      });
-      choose("homebrew");
+    it("shows every beat when the world is null", () => {
+      scopedTo(multi, null);
+      expect(markers(".ui-chart-marker")).toEqual(["War begins", "A timeless myth"]);
+    });
+
+    it("renders the chart empty state when a world has no visible beats", () => {
+      scopedTo(
+        {
+          calendar: null,
+          campaigns: multi.campaigns,
+          events: [{ date: "1340-02-15", label: "War begins", track: "world", campaign: "strahd" }],
+        },
+        "homebrew",
+      );
       expect(container.querySelector(".ui-chart-canvas")).toBeFalsy();
       expect(container.querySelector(".chart-empty")).toBeTruthy();
-      // Header + selector stay so the DM can switch back.
-      expect(container.querySelector(".chart-campaign-select")).toBeTruthy();
+      expect(container.querySelector('[role="tab"]')).toBeTruthy(); // header stays
     });
 
-    it("Campaign (tracks) view spans all campaigns regardless of the selector", () => {
-      mount(multi);
-      choose("homebrew"); // would scope the World view to agnostic-only
-      fireEvent.click(tab("Campaign"));
+    it("Campaign (tracks) view spans every world whatever the scope", () => {
+      scopedTo(multi, "homebrew", "tracks");
       const labels = markers(".ui-chart-swim-marker");
-      expect(labels).toContain("War begins"); // strahd beat still shows on the cross-campaign view
+      expect(labels).toContain("War begins");
       expect(labels).toContain("A timeless myth");
-    });
-
-    it("hides the selector on the Campaign view and shows it on World", () => {
-      mount(multi, "tracks");
-      expect(pick().hidden).toBe(true);
-      fireEvent.click(tab("World"));
-      expect(pick().hidden).toBe(false);
     });
   });
 });

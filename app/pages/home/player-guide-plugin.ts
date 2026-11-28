@@ -1,4 +1,4 @@
-// Vite plugin: feed the player guide page (player.html) every guide in
+// Vite plugin: feed the player guide page (/players) every guide in
 // meta/player-guides/*.md (files starting with `_` are templates and skipped).
 //
 // Each guide comes with the PC file's current `level`, read from

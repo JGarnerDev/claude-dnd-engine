@@ -6,6 +6,18 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versioning rules
 
 The version in [`VERSION`](./VERSION) always matches the top entry below.
 
+## [0.121.0] — 2026-11-28
+
+### Added
+
+- **The app is one routed page** (React Router 8, `app/pages/home/shell/`). Each campaign has its own URL: `/curse-of-strahd`, `/redwater`, `/northward-pilgrimage`; `/` opens the active campaign. A thin top bar carries the campaign crest, a campaign select (switching changes the URL and keeps the page), and links to the runner and the player guides.
+- The runner is at `/<campaign>/run` and the player guides at `/players`, both full screen. Unknown URLs show a page listing the campaigns.
+
+### Changed
+
+- `/session.html` and `/player.html` are gone, with no redirects; `index.html` is the only entry.
+- `TimelineView` takes its campaign from the route; its own campaign select and page links moved to the top bar.
+
 ## [0.120.0] — 2026-11-28
 
 ### Changed

@@ -10,7 +10,7 @@ guide_confirmed: 0
 ---
 
 A player's guide to their own PC's turn, shown on the app's Player guide page
-(`http://localhost:5177/player.html`). `/player-guide <PC>` writes and refreshes it. One file per
+(`http://localhost:5177/players`). `/player-guide <PC>` writes and refreshes it. One file per
 PC: `meta/player-guides/<PC>.md`. Files starting with `_` are not shown, and neither is text
 before the first `##` (keep it empty, or use it for a note to whoever edits the file).
 

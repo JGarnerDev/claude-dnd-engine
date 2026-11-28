@@ -4,7 +4,7 @@ argument-hint: "<PC name>"
 ---
 
 Write or refresh `meta/player-guides/<PC>.md`: a player-facing guide to playing one PC well. It
-is read on a phone at the table, at `http://localhost:5177/player.html`
+is read on a phone at the table, at `http://localhost:5177/players`
 (`npm --prefix app run app`). The format and what the player provides are in
 `meta/player-guides/_template.md`; `meta/player-guides/Iggy.md` is the model.
 

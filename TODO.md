@@ -10,7 +10,7 @@ Open work for the engine and the table, one line per item, each linking its note
 
 - [ ] Tell the collaborators about the frontmatter link-quoting rule (Jeff): [`tasks/schema-migration/TODO.md`](tasks/schema-migration/TODO.md)
 - [ ] Give every collaborator who runs the app read access to `JGarnerDev/jeff-ui-project` (Jeff): [`tasks/react-migration/TODO.md`](tasks/react-migration/TODO.md)
-- [ ] Rebuild the app's navigation (campaign hub, Ctrl+K jump, entity pages, full-screen Table and Players views), decisions settled, phase 1 next: [`tasks/app-navigation/TODO.md`](tasks/app-navigation/TODO.md)
+- [ ] Rebuild the app's navigation (campaign hub, Ctrl+K jump, entity pages, full-screen Table and Players views), phase 1 done, phase 2 next: [`tasks/app-navigation/TODO.md`](tasks/app-navigation/TODO.md)
 - [ ] `/sync` to the template, waits on a `data/` leak review and Jeff's `notes-kit` call: [`../claude-dnd-engine-template/TODO.md`](../claude-dnd-engine-template/TODO.md) (Engine Maintenance)
 
 ## Table prep
