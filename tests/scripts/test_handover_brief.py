@@ -69,7 +69,7 @@ def test_mystery_questions_mark_held_back(tmp_path):
 def test_dashboard_items_name_the_person(tmp_path):
     _write(
         tmp_path,
-        "todo-dashboard.md",
+        "TODO.md",
         "- **71.** 🤝 **Jeff + Ben** — Tyler bridges.\n- **72.** 🙋 **Paul** — something.\n- **73.** 🙋 **Jeffrey** — not him.\n",
     )
     assert [n for n, _ in hb.dashboard_items(tmp_path, "Jeff")] == ["71"]

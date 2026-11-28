@@ -63,11 +63,11 @@ Each player can have a guide to their own PC in `meta/player-guides/<PC>.md`, sh
 
 ## Engine TODO
 
-`TODO.md` is the index of engine-development work: one line per open item linking its notes in `tasks/`, no paragraphs or decision logs. Remove items once done and keep **Next** true. DM and table-prep items stay in `todo-dashboard.md` (`/todo`), which is an index the same way: one line per item, its notes in `tasks/dashboard/<slug>.md`. `todo-brief.py` skips both files.
+`TODO.md` is the index of all open work: one line per item linking its notes in `tasks/` (backlog notes in `tasks/backlog/`), no paragraphs or decision logs. `## Engine` is engine-development work: remove items once done and keep **Next** true. Everything from `## Table prep` down (DM and table-prep items, `## Backlog` last) is maintained by `/todo`, numbered `- **N.**` lines that `handover-brief.py` reads.
 
 ## Placeholder Files
 
-Blank or incomplete files (meta templates, draft lore, unfilled player files) are intentional placeholders the group fills later. When an audit or task surfaces one, the only required action is ensuring the `/todo` dashboard (`todo-dashboard.md`) carries an entry for filling it — as a backlog item with a note on what degrades until then. Don't flag them as defects, don't propose detection heuristics or workarounds to skip them, and don't score them as gaps beyond the todo entry.
+Blank or incomplete files (meta templates, draft lore, unfilled player files) are intentional placeholders the group fills later. When an audit or task surfaces one, the only required action is ensuring `TODO.md` (`/todo`) carries an entry for filling it — as a backlog item with a note on what degrades until then. Don't flag them as defects, don't propose detection heuristics or workarounds to skip them, and don't score them as gaps beyond the todo entry.
 
 ## Entity Selection
 

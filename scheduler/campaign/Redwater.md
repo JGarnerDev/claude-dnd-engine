@@ -36,7 +36,7 @@ Draft root document for the homebrew campaign that alternates with [[Curse of St
 
 ## Party
 
-Five PCs this season. The four who crossed from Barovia persist across both worlds; **Halsby is homebrew-only** — Kellan DMs the Strahd season, so he can only hold a player seat here. That is why Halsby's file carries `campaign: homebrew` while the other four are deliberately campaign-agnostic (see `todo-dashboard.md` item 16).
+Five PCs this season. The four who crossed from Barovia persist across both worlds; **Halsby is homebrew-only** — Kellan DMs the Strahd season, so he can only hold a player seat here. That is why Halsby's file carries `campaign: homebrew` while the other four are deliberately campaign-agnostic.
 
 | Player | Character | Race/Class | Status |
 |---|---|---|---|
@@ -140,7 +140,7 @@ Moved to [[The Northward Pilgrimage]], the active campaign, at the DM rotation (
 
 ## Setup TODO
 
-Master checklist is the `/todo` dashboard (`todo-dashboard.md`); this list tracks only the files that must be completed before this campaign can start.
+Master checklist is the `/todo` sections of `TODO.md`; this list tracks only the files that must be completed before this campaign can start.
 
 ### Name the world and campaign
 

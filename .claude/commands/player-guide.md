@@ -74,7 +74,7 @@ never other PCs' private backstories or DM-only material.
 ## Phase 4 — Show
 
 Tell the player what changed in a few bullets, and that the page reloads on its own. If the PC
-file's sheet section is stale, add a `todo-dashboard.md` backlog item to re-ingest it (unless one
+file's sheet section is stale, add a `TODO.md` backlog item to re-ingest it (unless one
 exists). Don't commit unless asked.
 
 ## Refresh

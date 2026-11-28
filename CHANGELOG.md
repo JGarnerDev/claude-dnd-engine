@@ -6,6 +6,18 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versioning rules
 
 The version in [`VERSION`](./VERSION) always matches the top entry below.
 
+## [0.120.0] — 2026-11-28
+
+### Changed
+
+- **One `TODO.md` for all open work.** `todo-dashboard.md` and `todo-worldmap.md` are folded into `TODO.md`: `## Engine` (engine work, kept by hand), then the `/todo` table-prep sections, then `## Backlog` last. The dashboard's notes moved from `tasks/dashboard/` to `tasks/` (open) and `tasks/backlog/` (backlog), so `notes-kit tasks` can check them; the season background moved to `docs/homebrew-season-background.md`. The world-map todo's open points went into the matching items (river decisions into item 67, the `/region` cluster lists into the new `tasks/backlog/region-passes.md`, the political-overlay names as item 106).
+- `/todo` merges into `TODO.md` from `## Table prep` down and never touches `## Engine`; `handover-brief.py` reads its items from `TODO.md`.
+- `tasks/react-migration/TODO.md` holds the migration's last open step (collaborator read access to `jeff-ui-project`).
+
+### Removed
+
+- `todo-brief.py`'s "TODO FILES (unchecked)" section: no topic todo files remain.
+
 ## [0.119.0] — 2026-11-28
 
 ### Changed

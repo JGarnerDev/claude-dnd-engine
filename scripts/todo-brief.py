@@ -5,7 +5,7 @@
 #       scripts/validate.py (count_errors) for graph health, when present.
 # Collects every mechanical "needs attention" signal in one call:
 #   uncanonized sessions, recap inbox, untranscribed recordings, index staleness,
-#   unchecked topic-todo items, NPC voice stamps (meta/voice.md),
+#   NPC voice stamps (meta/voice.md),
 #   world buildout gaps (empty entity types, scheduler structure),
 #   questionnaire fill states, draft files, undeployed design preferences.
 # Output is raw signals; /todo translates them to plain DM language.
@@ -359,31 +359,6 @@ def main() -> None:
             cwrite("  (commits touching only CLAUDE.md/README do not stale the index)", "darkgray")
         else:
             cwrite(f"  Fresh (built {built})", "darkgray")
-
-    # -- 3. Unchecked todo items ----------------------------------------------
-    cwrite("\n--- TODO FILES (unchecked) ---", "darkgray")
-    # TODO.md is the engine-development index (Jeff's work), not DM action items; the glob
-    # matches it on case-insensitive filesystems (Windows, macOS).
-    todo_files = [
-        f for f in _glob(".", "todo*.md") if f.name not in ("todo-dashboard.md", "TODO.md")
-    ]
-    if todo_files:
-        for todo_file in todo_files:
-            cwrite(f"  == {todo_file.name} ==", "darkgray")
-            section = ""
-            for line in read_text_no_bom(todo_file).split("\n"):
-                hm = re.match(r"^##\s+(.*)", line)
-                if hm:
-                    section = hm.group(1).strip()
-                    continue
-                im = re.match(r"^\s*-\s+\[ \]\s+(.*)", line)
-                if im:
-                    item = im.group(1).strip()
-                    if len(item) > 110:
-                        item = item[:107] + "..."
-                    cwrite(f"  [{section}] {item}", "white")
-    else:
-        cwrite("  (no todo files found)", "darkgray")
 
     # -- 3b. World buildout ---------------------------------------------------
     cwrite("\n--- WORLD BUILDOUT ---", "darkgray")
