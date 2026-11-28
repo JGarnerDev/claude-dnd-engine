@@ -4,9 +4,10 @@
 // `npm --prefix app run app` -> vite serves this with
 // the campaign-data plugin, which runs scripts/timeline-data.py under the hood
 // and hot-reloads on entity edits.
-// One page app, routed by shell/routes.tsx: /<campaign> is the timeline,
-// /<campaign>/run the session runner (session/, fed by the session-data plugin),
-// /players the player guides (player/, fed by the player-guides plugin).
+// One page app, routed by shell/routes.tsx: /<campaign>/timeline[/tracks] the
+// timeline, /<campaign>/run[/<n>] the session runner (session/, fetched from the
+// session-data plugin's /__session), /players[/<pc>] the player guides (player/,
+// fed by the player-guides plugin).
 // No build step: these pages are a local DM tool, served only by this dev server.
 
 import { fileURLToPath } from "node:url";

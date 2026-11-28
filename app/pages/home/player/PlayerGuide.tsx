@@ -5,7 +5,8 @@
 // Roleplay at the left (under Notes when the screen is too narrow for both), each
 // folded above the search on a phone. Starred plays (favorites) are kept per PC in
 // this browser, like the done to-dos.
-// A PC picker when there are several guides; a notice when the PC file's level has
+// A PC picker when there are several guides (the caller keeps the pick: the app
+// shell holds it in the URL, /players/<pc>); a notice when the PC file's level has
 // moved past the guide's.
 
 import { useState, type ReactNode } from "react";
@@ -142,9 +143,15 @@ function GuideBody({ guide, header }: { guide: Guide; header: ReactNode }) {
   );
 }
 
-export function PlayerGuide({ files }: { files: readonly GuideFile[] }) {
+export interface PlayerGuideProps {
+  files: readonly GuideFile[];
+  // The PC whose guide shows; left out (or unknown), the first guide's.
+  pc?: string;
+  onPick?: (pc: string) => void;
+}
+
+export function PlayerGuide({ files, pc: picked, onPick = () => {} }: PlayerGuideProps) {
   const guides = files.map(parseGuide);
-  const [picked, setPicked] = useState(guides[0]?.pc ?? "");
   const guide = guides.find((g) => g.pc === picked) ?? guides[0];
   const home = (
     <Link variant="button" href="/" className="pg-home">
@@ -176,7 +183,7 @@ export function PlayerGuide({ files }: { files: readonly GuideFile[] }) {
                 label="Character"
                 options={guides.map((g) => g.pc)}
                 value={guide.pc}
-                onChange={setPicked}
+                onChange={onPick}
                 className="pg-pick"
               />
             )}

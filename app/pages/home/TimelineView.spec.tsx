@@ -1,15 +1,25 @@
 // @vitest-environment happy-dom
 import { describe, it, expect, beforeEach } from "vitest";
 import { render, fireEvent } from "@testing-library/react";
-import { TimelineView, type View } from "./TimelineView.js";
+import { useState } from "react";
+import { TimelineView, type TimelineViewProps, type View } from "./TimelineView.js";
 import type { TimelineData } from "../../components/charts/_common/types.js";
+
+// The shell keeps the tab in the URL; here it is plain state.
+function Hosted({
+  initial = "world",
+  ...rest
+}: Omit<TimelineViewProps, "view" | "onView"> & { initial?: View }) {
+  const [view, setView] = useState<View>(initial);
+  return <TimelineView {...rest} view={view} onView={setView} />;
+}
 
 describe("TimelineView", () => {
   let container: HTMLElement;
   beforeEach(() => localStorage.clear());
 
   const mount = (d: TimelineData | null, initial?: View) => {
-    container = render(<TimelineView data={d} initial={initial} />).container;
+    container = render(<Hosted data={d} initial={initial} />).container;
   };
 
   const data: TimelineData = {
@@ -119,7 +129,7 @@ describe("TimelineView", () => {
       ],
     };
     const scopedTo = (d: TimelineData, world?: string | null, initial?: View) => {
-      container = render(<TimelineView data={d} world={world} initial={initial} />).container;
+      container = render(<Hosted data={d} world={world} initial={initial} />).container;
     };
     const markers = (sel: string) =>
       [...container.querySelectorAll<HTMLElement>(sel)].map((m) => m.dataset.label);

@@ -14,6 +14,8 @@ export interface RunnerHeaderProps {
   onBack: () => void;
   onCopy: () => void;
   onRestart: () => void;
+  // Where the Timeline button goes: the campaign's timeline.
+  home: string;
 }
 
 export function RunnerHeader({
@@ -24,6 +26,7 @@ export function RunnerHeader({
   onBack,
   onCopy,
   onRestart,
+  home,
 }: RunnerHeaderProps) {
   return (
     <Box as="header" padding={3} className="sr-header">
@@ -57,7 +60,7 @@ export function RunnerHeader({
           <Button data-act="restart" onClick={onRestart}>
             Restart
           </Button>
-          <Link variant="button" href="/">
+          <Link variant="button" href={home}>
             Timeline
           </Link>
           <Button className="sr-pin" title="Dock or hide the side panel (\)" onClick={p.toggleDock}>

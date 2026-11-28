@@ -1,47 +1,86 @@
 // The app's route table. Every DM page sits under its campaign:
 //
-//   /                    -> /<default campaign>
-//   /<campaign>          the campaign home (the timeline), under the top bar
-//   /<campaign>/run      the Table view: the session runner, full screen
-//   /players             the Players view: the player guides, no DM chrome
+//   /                          -> /<default campaign>/timeline
+//   /<campaign>                -> /<campaign>/timeline
+//   /<campaign>/timeline       the world timeline, under the top bar
+//   /<campaign>/timeline/tracks  the campaign tracks, under the top bar
+//   /<campaign>/run[/<n>]      the Table view: the session runner (session n, or
+//                              the default one), full screen
+//   /players[/<pc>]            the Players view: the player guides, no DM chrome
 //
 // Pages come in through `pages`, so tests can route without the virtual data
 // modules the real pages import.
 
 import type { ComponentType } from "react";
 import { Box, Column, EmptyState } from "jeff-ui";
-import { Navigate, Outlet, useParams, type RouteObject } from "react-router";
+import {
+  isRouteErrorResponse,
+  Navigate,
+  Outlet,
+  useNavigate,
+  useParams,
+  useRouteError,
+  type LoaderFunction,
+  type RouteObject,
+} from "react-router";
+import type { View } from "../TimelineView.js";
 import { type Campaign, defaultCampaign } from "./campaigns.js";
 import { CampaignContext, useCampaign } from "./CampaignContext.js";
 import { RouteLink } from "./RouteLink.js";
 import { TopBar } from "./TopBar.js";
 
-type LazyPage = () => Promise<{ Component: ComponentType }>;
+type LazyPage = () => Promise<{ Component: ComponentType; loader?: LoaderFunction }>;
+
+export interface TimelineProps {
+  world: string | null;
+  view: View;
+  onView: (view: View) => void;
+}
 
 export interface Pages {
-  // The campaign home, scoped to the campaign's world.
-  Home: ComponentType<{ world: string | null }>;
+  // The timeline, scoped to the campaign's world, on the tab the URL names.
+  Timeline: ComponentType<TimelineProps>;
   run: LazyPage;
   players: LazyPage;
 }
 
 export function appRoutes(campaigns: Campaign[], pages: Pages): RouteObject[] {
   return [
-    { path: "/", element: <Navigate replace to={`/${defaultCampaign(campaigns).id}`} /> },
-    { path: "/players", lazy: pages.players },
     {
-      path: "/:campaign",
-      element: <CampaignRoute campaigns={campaigns} />,
+      errorElement: <RouteError campaigns={campaigns} />,
       children: [
         {
-          element: <DmLayout />,
-          children: [{ index: true, element: <HomePage Home={pages.Home} /> }],
+          path: "/",
+          element: <Navigate replace to={`/${defaultCampaign(campaigns).id}/timeline`} />,
         },
-        { path: "run", lazy: pages.run },
+        { path: "/players", lazy: pages.players },
+        { path: "/players/:pc", lazy: pages.players },
+        {
+          path: "/:campaign",
+          element: <CampaignRoute campaigns={campaigns} />,
+          children: [
+            { index: true, element: <Navigate replace to="timeline" /> },
+            {
+              element: <DmLayout />,
+              children: [
+                {
+                  path: "timeline",
+                  element: <TimelinePage Timeline={pages.Timeline} view="world" />,
+                },
+                {
+                  path: "timeline/tracks",
+                  element: <TimelinePage Timeline={pages.Timeline} view="tracks" />,
+                },
+              ],
+            },
+            { path: "run", lazy: pages.run },
+            { path: "run/:session", lazy: pages.run },
+            { path: "*", element: <NotFound campaigns={campaigns} /> },
+          ],
+        },
         { path: "*", element: <NotFound campaigns={campaigns} /> },
       ],
     },
-    { path: "*", element: <NotFound campaigns={campaigns} /> },
   ];
 }
 
@@ -70,13 +109,35 @@ function DmLayout() {
   );
 }
 
-function HomePage({ Home }: { Home: Pages["Home"] }) {
+const TAB_PATHS: Record<View, string> = { world: "timeline", tracks: "timeline/tracks" };
+
+function TimelinePage({ Timeline, view }: { Timeline: Pages["Timeline"]; view: View }) {
   const { current } = useCampaign();
+  const navigate = useNavigate();
   return (
     <>
-      <title>{`${current.label} · Campaign`}</title>
-      <Home world={current.world} />
+      <title>{`${current.label} · Timeline`}</title>
+      <Timeline
+        world={current.world}
+        view={view}
+        onView={(next) => navigate(`/${current.id}/${TAB_PATHS[next]}`)}
+      />
     </>
+  );
+}
+
+// A loader's 404 (an unknown session) is a not-found page; anything else says
+// what broke.
+function RouteError({ campaigns }: { campaigns: Campaign[] }) {
+  const error = useRouteError();
+  if (isRouteErrorResponse(error) && error.status === 404)
+    return <NotFound campaigns={campaigns} />;
+  const message = error instanceof Error ? error.message : String(error);
+  return (
+    <Box padding={4} className="shell-not-found">
+      <title>Error</title>
+      <EmptyState>{`Something broke: ${message}`}</EmptyState>
+    </Box>
   );
 }
 
@@ -88,7 +149,7 @@ function NotFound({ campaigns }: { campaigns: Campaign[] }) {
         action={
           <Column gap={1}>
             {campaigns.map((c) => (
-              <RouteLink key={c.id} to={`/${c.id}`} variant="nav">
+              <RouteLink key={c.id} to={`/${c.id}/timeline`} variant="nav">
                 {c.label}
               </RouteLink>
             ))}

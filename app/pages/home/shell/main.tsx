@@ -13,7 +13,7 @@ import { campaignsOf } from "./campaigns.js";
 import { appRoutes, type Pages } from "./routes.js";
 
 const pages: Pages = {
-  Home: ({ world }) => <TimelineView data={data} world={world} />,
+  Timeline: (props) => <TimelineView data={data} {...props} />,
   run: () => import("./RunPage.js"),
   players: () => import("./PlayersPage.js"),
 };

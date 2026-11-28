@@ -6,6 +6,18 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versioning rules
 
 The version in [`VERSION`](./VERSION) always matches the top entry below.
 
+## [0.122.0] — 2026-11-28
+
+### Added
+
+- The runner takes its session from the URL: `/<campaign>/run/34` runs Session 34 (number or folder name); `/<campaign>/run` still runs the default (`$SESSION`, else the next planned). An unknown session shows the not-found page.
+- Each player guide has its own URL, `/players/<pc>` (e.g. `/players/iggy`); the Character select changes it.
+
+### Changed
+
+- The timeline is at `/<campaign>/timeline`, its Campaign tab at `/<campaign>/timeline/tracks`; switching tabs goes into browser history. `/<campaign>` opens the timeline.
+- The session-data plugin serves sessions on request at `/__session?session=<n>` instead of the `virtual:session-data` module. Runner walks saved in the browser carry over.
+
 ## [0.121.0] — 2026-11-28
 
 ### Added

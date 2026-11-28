@@ -5,13 +5,6 @@ declare module "virtual:campaign-data" {
   export default data;
 }
 
-// Ambient type for the session runner's data, supplied by session-data-plugin.
-declare module "virtual:session-data" {
-  import type { SessionData } from "./session/types.js";
-  const data: SessionData | null;
-  export default data;
-}
-
 // Ambient type for the player guide page's data, supplied by player-guide-plugin.
 declare module "virtual:player-guides" {
   import type { GuideFile } from "./player/guide-file.js";

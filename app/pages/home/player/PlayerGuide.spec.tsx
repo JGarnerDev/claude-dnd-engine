@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
 import { afterEach, describe, expect, it } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { useState } from "react";
 import { PlayerGuide } from "./PlayerGuide.js";
 import type { GuideFile } from "./guide-file.js";
 
@@ -219,7 +220,12 @@ describe("PlayerGuide", () => {
   });
 
   it("picks between guides when there are several", () => {
-    render(<PlayerGuide files={[guide("Iggy", 5, 5), guide("Shaw", 5, 5)]} />);
+    const files = [guide("Iggy", 5, 5), guide("Shaw", 5, 5)];
+    function Hosted() {
+      const [pc, setPc] = useState("Iggy");
+      return <PlayerGuide files={files} pc={pc} onPick={setPc} />;
+    }
+    render(<Hosted />);
     fireEvent.change(screen.getByLabelText("Character"), { target: { value: "Shaw" } });
     expect(screen.getByRole("button", { name: "Attack" })).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Attack" }));

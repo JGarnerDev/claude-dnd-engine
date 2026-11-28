@@ -15,7 +15,7 @@ export function TopBar() {
   return (
     <Row justify="between" align="center" gap={3} className="shell-topbar">
       <Row align="center" gap={3}>
-        <RouteLink to={`/${current.id}`} variant="nav" className="shell-crest">
+        <RouteLink to={`/${current.id}/timeline`} variant="nav" className="shell-crest">
           {current.label}
         </RouteLink>
         {campaigns.length > 1 && (
