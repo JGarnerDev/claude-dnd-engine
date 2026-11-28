@@ -61,6 +61,10 @@ House rules for working in this repo, whoever the DM is:
 
 Each player can have a guide to their own PC in `meta/player-guides/<PC>.md`, shown at `/player.html`: Turn, Combos, Strategies, Build, Notes and Roleplay. Guides are **player-safe**: never put DM-only material or other PCs' secrets in one. `/player-guide <PC>` writes or fully refreshes a guide; `/recap` Phase 6.5 proposes small updates after each session the PC plays and restamps `guide_confirmed`. The page warns when the PC levels past the guide or plays two sessions past its stamp.
 
+## Engine TODO
+
+`TODO.md` is the index of engine-development work: one line per open item linking its notes in `tasks/`, no paragraphs or decision logs. Remove items once done and keep **Next** true. DM and table-prep items stay in `todo-dashboard.md` (`/todo`); `todo-brief.py` skips `TODO.md`.
+
 ## Placeholder Files
 
 Blank or incomplete files (meta templates, draft lore, unfilled player files) are intentional placeholders the group fills later. When an audit or task surfaces one, the only required action is ensuring the `/todo` dashboard (`todo-dashboard.md`) carries an entry for filling it — as a backlog item with a note on what degrades until then. Don't flag them as defects, don't propose detection heuristics or workarounds to skip them, and don't score them as gaps beyond the todo entry.

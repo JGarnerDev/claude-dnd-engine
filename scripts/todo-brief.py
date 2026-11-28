@@ -362,7 +362,11 @@ def main() -> None:
 
     # -- 3. Unchecked todo items ----------------------------------------------
     cwrite("\n--- TODO FILES (unchecked) ---", "darkgray")
-    todo_files = [f for f in _glob(".", "todo*.md") if f.name != "todo-dashboard.md"]
+    # TODO.md is the engine-development index (Jeff's work), not DM action items; the glob
+    # matches it on case-insensitive filesystems (Windows, macOS).
+    todo_files = [
+        f for f in _glob(".", "todo*.md") if f.name not in ("todo-dashboard.md", "TODO.md")
+    ]
     if todo_files:
         for todo_file in todo_files:
             cwrite(f"  == {todo_file.name} ==", "darkgray")
