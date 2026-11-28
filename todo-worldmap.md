@@ -4,12 +4,16 @@
 
 ## Step 10 — Labeling (remaining)
 
+Drafts for these items: [Calenmere map work](https://claude.ai/artifact/SiHSwtLPKVrimhgEyZWUx1).
+
 - [ ] Name the Struck Side / Arc Side hemispheres (or leave for player discovery)
 - [ ] Add a compass rose
 
 ---
 
 ## Calenmere — names from Session 29 prep (2026-10-05)
+
+Drafts for these items: [Calenmere map work](https://claude.ai/artifact/SiHSwtLPKVrimhgEyZWUx1).
 
 Session 29 prep named **Velmora** (purple), **Riolgatha** (red), the **Moorthistle** (the border-river between them), and the fiefs **Stonemarch** and **Duskwater**. Nothing here blocks Tuesday's game; Silas's road sketch is the in-game map.
 

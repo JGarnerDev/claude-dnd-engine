@@ -6,6 +6,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versioning rules
 
 The version in [`VERSION`](./VERSION) always matches the top entry below.
 
+## [0.119.0] — 2026-11-28
+
+### Changed
+
+- **`/todo` dashboard is an index.** `todo-dashboard.md` keeps one line per item (what to do, its status, a link), and each item's detail lives in `tasks/dashboard/<slug>.md`. The season background moved to `tasks/dashboard/background.md`. Closing an item deletes its line and its notes file. Item numbers are unchanged, so `handover-brief.py` reads the dashboard as before.
+
 ## [0.118.0] — 2026-11-26
 
 ### Changed

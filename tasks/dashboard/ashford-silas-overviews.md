@@ -1,0 +1,5 @@
+# Build the two Inkarnate overviews: Ashford town and Silas's road sketch
+
+Dashboard item (Session 35 carry-over — open prep from its `_tasks.md` (recap 2026-11-25)). Who acts: 🙋 **Jeff**.
+
+**two Inkarnate overviews** still to build. Ashford town from `maps/battlemaps/ashford/ashford-key.png` (leave Asher's cave, AC7, off the player copy). Silas's road sketch, the act's regional map, from `maps/locations/silas-map-layer1-player.png` and `silas-map-layer2-player.png` (layer 2 adds Sable's road east), each layer exported separately; spec in `maps/handouts/silas-road-sketch.md`. Never `silas-sheet-draft.png`: it has DM-only marks. Drafts: [Calenmere map work](https://claude.ai/artifact/SiHSwtLPKVrimhgEyZWUx1).

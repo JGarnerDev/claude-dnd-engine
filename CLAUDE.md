@@ -63,7 +63,7 @@ Each player can have a guide to their own PC in `meta/player-guides/<PC>.md`, sh
 
 ## Engine TODO
 
-`TODO.md` is the index of engine-development work: one line per open item linking its notes in `tasks/`, no paragraphs or decision logs. Remove items once done and keep **Next** true. DM and table-prep items stay in `todo-dashboard.md` (`/todo`); `todo-brief.py` skips `TODO.md`.
+`TODO.md` is the index of engine-development work: one line per open item linking its notes in `tasks/`, no paragraphs or decision logs. Remove items once done and keep **Next** true. DM and table-prep items stay in `todo-dashboard.md` (`/todo`), which is an index the same way: one line per item, its notes in `tasks/dashboard/<slug>.md`. `todo-brief.py` skips both files.
 
 ## Placeholder Files
 
