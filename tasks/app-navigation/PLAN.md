@@ -1,0 +1,47 @@
+# App navigation plan
+
+Jeff picked this on 2026-11-28 from the [navigation mock-ups](https://claude.ai/artifact/WSbRJ8aiJWpuq7wS7Pt86C): option C (campaign hub and jump) with option B's Table and Players views.
+
+## Why
+
+The app grew as three separate pages (`index.html`, `session.html`, `player.html` under `app/pages/home/`), with no shared shell or router and linked only by header buttons. The React migration ported them 1:1 (`tasks/react-migration/PLAN.md`), so nobody ever planned the structure. Today:
+
+- The campaign picker only scopes the World chart; the runner and player guide ignore it.
+- Most of `data/`, `scheduler/`, `maps/` and `recaps/` has no page. Entities show only inside the runner's side panel.
+- DM prep, DM at the table, players on phones, and looking back at the story all share one header.
+
+## Target
+
+- **Campaign home** (`/<campaign>/`): next session with Run and Recap buttons, open prep, party chips, a timeline preview, and codex counts.
+- **Ctrl+K palette**, available everywhere: pages, PCs, every entity of the current campaign, and campaign switching. It is the main way to get around.
+- **Entity pages** (`/<campaign>/<kind>/<slug>`): a generalised `session/EntityView.tsx`, with relations, appearances and a peek drawer that opens without leaving the current page (the runner's Panel behaviour, app-wide). A trail in the top bar replaces the Panel's Back stack.
+- **Table view** (`/<campaign>/run`): today's runner, full screen. The app shell shrinks to nothing and the runner keeps its own header, search and panel.
+- **Players view** (`/players/<pc>`): today's player guide, phone-first, with no DM chrome and no links into DM pages. Hiding DM-only content inside the data stays out of scope: that is backlog item 99.
+- **Lenses**: the timeline (World and Campaign tracks), plus the sessions, mysteries, reputation and maps lists, reached from Home and the palette.
+
+## Decisions
+
+Settled by Jeff on 2026-11-28:
+
+1. **One entry.** A single `index.html` single-page app; `session.html` and `player.html` become redirects. Vite's dev server already falls back to `index.html` for unknown paths.
+2. **React Router 8** (`react-router`) does the routing. This is now a hub norm (`AGENTS.md`, Toolchain): any app with more than one page uses it.
+3. **Campaign in the URL** (`/strahd/…`, `/northward/…`), so links and the browser back button carry the campaign. The slug comes from the campaign entity.
+4. **The route picks the runner's session** (`/<campaign>/run/<n>`), and the session-data plugin serves any session on request. `$SESSION` stays as the default when no number is given.
+
+## Phases
+
+Each phase ships on its own, keeps the app working, and adds tests (Vitest and Testing Library, as the existing specs do).
+
+1. **Shell, router, campaign context.** Add `react-router` and `app/pages/home/shell/` with the route table, a `CampaignContext` (built from `scope.ts`) and a thin top bar (campaign crest, trail slot, search slot) on jeff-ui's `AppShell`. Redirect `/session.html` and `/player.html`. Done when: every old URL still lands on the same page and switching campaign changes the URL.
+2. **Existing pages become routes.** `TimelineView` goes to `/<campaign>/timeline` (the World and Campaign tabs become `timeline` and `timeline/tracks`). The runner goes to `/<campaign>/run`, full screen. The player guide goes to `/players/<pc>`. Remove the header buttons that only linked between pages. Done when: no feature is lost (the existing specs pass) and the runner looks as it does today.
+3. **Ctrl+K palette.** In jeff-ui, add `CommandPalette` (built on `Modal`, `SearchInput` and `List`, with keyboard navigation) and release it. In the engine, add a `virtual:entity-index` plugin that lists every entity's name, kind, campaign and path from frontmatter and hot-reloads on edits. Bodies keep loading through `/__entity`. The runner's `/` search stays as it is. Done when: any entity of the current campaign opens in two keystrokes plus its name.
+4. **Entity pages, peek, trail.** Generalise `EntityView` and `Peeks` out of `session/` into `shell/entity/`. Wikilinks inside entity bodies become in-app links, and a plain click opens the peek drawer (jeff-ui `Drawer`). The trail keeps the last few pages. Done when: you can walk Sable, then the Golden Lioness, then House Marlow and back with both the trail and the browser back button.
+5. **Campaign home.** Next session from `scheduler/sessions/`, and the last recap from `recaps/`. Prep items come from `notes-kit tasks --json` once the task-schema rollout reaches the engine; until then, show the TODO's Do soon section as read-only text. Party chips link to `/players/<pc>`. Done when: Home answers "what's next and what's still open" for each campaign.
+6. **List pages.** Sessions, Mysteries and Reputation, reusing the runner's `Mysteries.tsx` and `Reputation.tsx` fed with campaign-wide data, and Maps and handouts from `maps/`. Add each to the palette's pages.
+
+## Risks
+
+- **The runner's state** lives in localStorage per session folder (`session/store.ts`, `usePanel.ts`). Moving the runner inside the shell must keep those keys, or a DM loses a half-walked session mid-game. Write a spec for it in phase 2.
+- **The template.** The changes reach `claude-dnd-engine-template` through `/sync`. Keep the shell free of anything specific to Jeff's campaigns.
+- **Collaborators** install jeff-ui pinned from GitHub Packages, so phase 3 needs a jeff-ui release and a version bump, not a local link.
+- **Rule from AGENTS.md:** the app keeps near-zero CSS of its own. New chrome comes from jeff-ui components and tokens.
