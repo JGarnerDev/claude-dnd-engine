@@ -14,6 +14,7 @@ const KEY = "session-runner:scheduler/sessions/Session 9 Test:v1";
 
 const pages: Pages = {
   Timeline: () => null,
+  home: async () => ({ Component: () => null }),
   run: () => import("./RunPage.js"),
   players: async () => ({ Component: () => null }),
   entity: async () => ({ Component: () => null }),

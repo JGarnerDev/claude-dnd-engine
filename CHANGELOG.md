@@ -6,6 +6,17 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versioning rules
 
 The version in [`VERSION`](./VERSION) always matches the top entry below.
 
+## [0.125.0] — 2026-11-28
+
+### Added
+
+- Each campaign has a home at `/<campaign>`: a main column with one Sessions card (the next planned session with Run it, over the last one played: its cliffhanger in three lines, linked to its page for the whole recap) and Still open, beside a party rail (each PC to their player guide, the ones away last). Still open lists the TODO's Do soon items, one line each under their group (number, who, the bullet's bold headline, the rest muted), its groups in two columns when wide, with a chip per person to narrow them and parked and FYI items held behind their own chip. A line opens to the item's whole text, its wikilinks peeking. A phone stacks it all. The crest and the palette's Home go there. Data comes from `scripts/campaign-home.py` through the dev server's `/__home`.
+
+### Changed
+
+- `/<campaign>` is the campaign home, no longer a redirect to the timeline. The trail keeps the home.
+- `/todo` opens each Do soon item's text with a bold 2–5 word headline (`— **Shaw's letter:** the rest`), which the home shows as the item's line; the current Do soon items have one.
+
 ## [0.124.0] — 2026-11-28
 
 ### Added

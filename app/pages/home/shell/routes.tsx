@@ -1,7 +1,8 @@
 // The app's route table. Every DM page sits under its campaign:
 //
-//   /                          -> /<default campaign>/timeline
-//   /<campaign>                -> /<campaign>/timeline
+//   /                          -> /<default campaign>
+//   /<campaign>                the campaign home: what's next and what's still
+//                              open, under the top bar
 //   /<campaign>/timeline       the world timeline, under the top bar
 //   /<campaign>/timeline/tracks  the campaign tracks, under the top bar
 //   /<campaign>/run[/<n>]      the Table view: the session runner (session n, or
@@ -32,6 +33,7 @@ import type { View } from "../TimelineView.js";
 import { type Campaign, defaultCampaign } from "./campaigns.js";
 import { CampaignContext, useCampaign } from "./CampaignContext.js";
 import { type EntityIndex, type EntityTable, entityTable } from "./entities.js";
+import { fetchHome } from "./home.js";
 import { PaletteProvider } from "./Palette.js";
 import { RouteLink } from "./RouteLink.js";
 import { TopBar } from "./TopBar.js";
@@ -48,6 +50,8 @@ export interface TimelineProps {
 export interface Pages {
   // The timeline, scoped to the campaign's world, on the tab the URL names.
   Timeline: ComponentType<TimelineProps>;
+  // The campaign home; its data comes from the route's loader (fetchHome).
+  home: LazyPage;
   run: LazyPage;
   players: LazyPage;
   entity: LazyPage;
@@ -64,13 +68,19 @@ export function appRoutes(campaigns: Campaign[], pages: Pages): RouteObject[] {
     if (!entry) throw data(null, { status: 404 });
     return { table: t, entry };
   };
+  const loadHome: LoaderFunction = async ({ params, request }) => {
+    const c = campaigns.find((x) => x.id === params.campaign);
+    if (!c) throw data(null, { status: 404 });
+    const [t, home] = await Promise.all([loadTable(), fetchHome(c.world, request.signal)]);
+    return { table: t, home };
+  };
   return [
     {
       errorElement: <RouteError campaigns={campaigns} />,
       children: [
         {
           path: "/",
-          element: <Navigate replace to={`/${defaultCampaign(campaigns).id}/timeline`} />,
+          element: <Navigate replace to={`/${defaultCampaign(campaigns).id}`} />,
         },
         { path: "/players", lazy: pages.players },
         { path: "/players/:pc", lazy: pages.players },
@@ -78,10 +88,10 @@ export function appRoutes(campaigns: Campaign[], pages: Pages): RouteObject[] {
           path: "/:campaign",
           element: <CampaignRoute campaigns={campaigns} loadEntities={loadTable} />,
           children: [
-            { index: true, element: <Navigate replace to="timeline" /> },
             {
               element: <DmLayout />,
               children: [
+                { index: true, loader: loadHome, lazy: pages.home },
                 {
                   path: "timeline",
                   element: <TimelinePage Timeline={pages.Timeline} view="world" />,
@@ -185,7 +195,7 @@ function NotFound({ campaigns }: { campaigns: Campaign[] }) {
         action={
           <Column gap={1}>
             {campaigns.map((c) => (
-              <RouteLink key={c.id} to={`/${c.id}/timeline`} variant="nav">
+              <RouteLink key={c.id} to={`/${c.id}`} variant="nav">
                 {c.label}
               </RouteLink>
             ))}

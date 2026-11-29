@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """session-cards.py -- extract one planned session as JSON for the session runner page.
 consumers: .claude/commands/review.md, app/pages/home/session-data-plugin.ts,
-  app/pages/home/entity-index-plugin.ts (--entities)
+  app/pages/home/entity-index-plugin.ts (--entities), scripts/campaign-home.py (fm_string)
 -- update those if usage, flags, or output shape change.
 
 Reads a session folder in scheduler/sessions/ -- the written plan (`Session NN Name.md`)

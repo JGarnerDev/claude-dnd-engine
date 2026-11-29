@@ -47,6 +47,7 @@ export function paletteItems({
     to,
   });
   const pages: PaletteItem[] = [
+    page("home", "Home", `/${current.id}`, ["next", "prep", "todo", "party"]),
     page("world", "World timeline", `/${current.id}/timeline`, ["timeline"]),
     page("tracks", "Campaign timeline", `/${current.id}/timeline/tracks`, ["tracks", "timeline"]),
     page("run", "Run session", `/${current.id}/run`, ["runner", "table"]),

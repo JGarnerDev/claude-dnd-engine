@@ -14,6 +14,7 @@ import { appRoutes, type Pages } from "./routes.js";
 
 const pages: Pages = {
   Timeline: (props) => <TimelineView data={data} {...props} />,
+  home: () => import("./HomePage.js"),
   run: () => import("./RunPage.js"),
   players: () => import("./PlayersPage.js"),
   entity: () => import("./EntityPage.js"),

@@ -14,5 +14,5 @@ Option C from the [navigation mock-ups](https://claude.ai/artifact/WSbRJ8aiJWpuq
 - [x] Phase 2: timeline, runner and player guide move in as routes
 - [x] Phase 3: Ctrl+K palette over an entity index, plus plain entity pages
 - [x] Phase 4: entity pages, peek drawer and trail
-- [ ] Phase 5: campaign home
+- [x] Phase 5: campaign home
 - [ ] Phase 6: list pages (sessions, mysteries, reputation, maps)

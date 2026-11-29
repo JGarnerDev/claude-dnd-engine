@@ -1,21 +1,30 @@
 // @vitest-environment happy-dom
-import { describe, it, expect, afterEach } from "vitest";
+import { describe, it, expect, afterEach, beforeEach, vi } from "vitest";
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { createMemoryRouter, data, RouterProvider, useLoaderData, useParams } from "react-router";
 import type { EntityRef } from "../session/types.js";
 import { campaignsOf, type Campaign } from "./campaigns.js";
 import type { EntityPageData } from "./EntityPage.js";
+import type { HomePageData } from "./HomePage.js";
 import { appRoutes, type Pages } from "./routes.js";
 
 // Stand-in pages: the real ones read virtual data modules.
 // The runner stub's loader knows sessions 1 and 9; the timeline stub shows its
-// tab and flips it; the entity stub shows the entity its loader found.
+// tab and flips it; the entity stub shows the entity its loader found; the home
+// stub shows the world its loader asked /__home for.
 const pages: Pages = {
   Timeline: ({ world, view, onView }) => (
     <button data-testid="home" onClick={() => onView(view === "world" ? "tracks" : "world")}>
       {`home:${world ?? "all"}:${view}`}
     </button>
   ),
+  home: async () => ({
+    Component: () => (
+      <p data-testid="campaign-home">
+        campaign-home:{(useLoaderData() as HomePageData).home.world || "all"}
+      </p>
+    ),
+  }),
   run: async () => ({
     loader: ({ params }) => {
       if (params.session && !["1", "9"].includes(params.session))
@@ -70,19 +79,39 @@ const where = (router: ReturnType<typeof open>) => {
   return pathname + search + hash;
 };
 
-afterEach(cleanup);
+beforeEach(() => {
+  vi.stubGlobal("fetch", async (url: string) => {
+    const world = new URL(url, "http://x").searchParams.get("world");
+    return Response.json({ world, next: [], last: null, party: [], prep: "" });
+  });
+});
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+});
 
 describe("app routes", () => {
-  it("sends / to the active campaign's timeline", async () => {
+  it("sends / to the active campaign's home", async () => {
     const router = open("/");
-    expect(await screen.findByTestId("home")).toHaveProperty("textContent", "home:homebrew:world");
-    expect(where(router)).toBe("/northward-pilgrimage/timeline");
+    expect(await screen.findByTestId("campaign-home")).toHaveProperty(
+      "textContent",
+      "campaign-home:homebrew",
+    );
+    expect(where(router)).toBe("/northward-pilgrimage");
   });
 
-  it("sends a campaign's bare URL to its timeline", async () => {
-    const router = open("/redwater");
+  it("opens a campaign's home, under the top bar, scoped by its world", async () => {
+    open("/curse-of-strahd");
+    expect((await screen.findByTestId("campaign-home")).textContent).toBe("campaign-home:strahd");
+    expect(document.querySelector(".shell-topbar")).not.toBeNull();
+  });
+
+  it("links the top bar's campaign name to its home", async () => {
+    const router = open("/redwater/timeline");
     await screen.findByTestId("home");
-    expect(where(router)).toBe("/redwater/timeline");
+    fireEvent.click(screen.getByRole("link", { name: "Redwater" }));
+    await screen.findByTestId("campaign-home");
+    expect(where(router)).toBe("/redwater");
   });
 
   it("scopes each campaign's timeline by its world", async () => {
@@ -163,13 +192,13 @@ describe("app routes", () => {
   it("shows a not-found page, listing campaigns, for an unknown campaign", async () => {
     open("/no-such-campaign");
     expect(await screen.findByText(/No page here/)).toBeTruthy();
-    expect(screen.getByText("Redwater").getAttribute("href")).toBe("/redwater/timeline");
+    expect(screen.getByText("Redwater").getAttribute("href")).toBe("/redwater");
   });
 
   it("routes a graph with no campaigns under the stand-in, with no switcher", async () => {
     const router = open("/", campaignsOf(null));
-    expect((await screen.findByTestId("home")).textContent).toBe("home:all:world");
-    expect(where(router)).toBe("/campaign/timeline");
+    expect((await screen.findByTestId("campaign-home")).textContent).toBe("campaign-home:all");
+    expect(where(router)).toBe("/campaign");
     expect(document.querySelector(".shell-campaign-select")).toBeNull();
   });
 });

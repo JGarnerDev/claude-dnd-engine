@@ -17,7 +17,8 @@ export function stepTrail(trail: readonly Crumb[], crumb: Crumb): readonly Crumb
   return [...trail, crumb].slice(-TRAIL_MAX);
 }
 
-// The crumbs of one campaign: those whose path is under /<campaign>/.
+// The crumbs of one campaign: its home, /<campaign>, and the pages under it.
 export function campaignTrail(trail: readonly Crumb[], campaignId: string): readonly Crumb[] {
-  return trail.filter((c) => c.to.startsWith(`/${campaignId}/`));
+  const home = `/${campaignId}`;
+  return trail.filter((c) => c.to === home || c.to.startsWith(`${home}/`));
 }

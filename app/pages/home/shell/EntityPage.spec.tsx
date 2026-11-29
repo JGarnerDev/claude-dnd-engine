@@ -25,6 +25,7 @@ const BODIES: Record<string, string> = {
 
 const pages: Pages = {
   Timeline: () => <p data-testid="home">home</p>,
+  home: async () => ({ Component: () => <p>home</p> }),
   run: async () => ({ Component: () => <p>runner</p> }),
   players: async () => ({ Component: () => <p>guides</p> }),
   entity: () => import("./EntityPage.js"),

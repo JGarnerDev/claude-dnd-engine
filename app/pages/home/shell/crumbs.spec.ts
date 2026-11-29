@@ -31,4 +31,9 @@ describe("campaignTrail", () => {
     const trail = [c("/red/x"), c("/redwater/y"), c("/red/z")];
     expect(campaignTrail(trail, "red")).toEqual([c("/red/x"), c("/red/z")]);
   });
+
+  it("keeps the campaign's home, but not a longer name's", () => {
+    const trail = [c("/red"), c("/redwater"), c("/red/x")];
+    expect(campaignTrail(trail, "red")).toEqual([c("/red"), c("/red/x")]);
+  });
 });

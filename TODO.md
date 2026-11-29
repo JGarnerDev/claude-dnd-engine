@@ -10,7 +10,8 @@ Open work for the engine and the table, one line per item, each linking its note
 
 - [ ] Tell the collaborators about the frontmatter link-quoting rule (Jeff): [`tasks/schema-migration/TODO.md`](tasks/schema-migration/TODO.md)
 - [ ] Give every collaborator who runs the app read access to `JGarnerDev/jeff-ui-project` (Jeff): [`tasks/react-migration/TODO.md`](tasks/react-migration/TODO.md)
-- [ ] Rebuild the app's navigation (campaign hub, Ctrl+K jump, entity pages, full-screen Table and Players views), phases 1–4 done, phase 5 next (campaign home): [`tasks/app-navigation/TODO.md`](tasks/app-navigation/TODO.md)
+- [ ] Rebuild the app's navigation (campaign hub, Ctrl+K jump, entity pages, full-screen Table and Players views), phases 1–5 done, phase 6 next (list pages): [`tasks/app-navigation/TODO.md`](tasks/app-navigation/TODO.md)
+- [ ] Home's Still open reads task entities by world instead of parsing TODO.md, waits on `notes-kit tasks` reaching the engine: [`tasks/home-open-items.md`](tasks/home-open-items.md)
 - [ ] `/sync` to the template, waits on a `data/` leak review and Jeff's `notes-kit` call: [`../claude-dnd-engine-template/TODO.md`](../claude-dnd-engine-template/TODO.md) (Engine Maintenance)
 
 ## Table prep
@@ -35,52 +36,52 @@ Ordered for the first homebrew session (game night Tuesday 2026-10-06). Top item
 
 Read `scheduler/campaign/_handover.md` first.
 
-- **71.** 🤝 **Ben + Tyler** — Tyler's [[Shaw Proudfoot]] bridges Jeff's run into Ben's; the letter's text and reward, the Bane-canon flag and the chain shirt are still open: [notes](tasks/tyler-bridge.md)
-- **88.** 🤝 **Ben + Kellan** — write Kellan the Shadowless Spear item sheet and move the item to the historian before Halsby's next fight: [notes](tasks/shadowless-spear.md)
-- **97.** 🙋 **Ben → Kellan, Paul, Miguel** — ask Kellan, Paul and Miguel what they want for Halsby, Luci and Odibli; their PC arcs are guesses until then: [notes](tasks/player-intent-three-pcs.md)
-- **76.** 🙋 **Ben** — heat-score the PC antagonist slates in `spitball/unassigned/`; Odibli, Luci and Halsby's slates are still to come: [notes](tasks/antagonist-slates.md)
-- **57.** 🙋 **Ben** — fill Halsby's race and background (still TBD) when Kellan has them: [notes](tasks/halsby-sheet.md)
-- **36.** 🤝 **Ben** — `meta/difficulty.md`'s five Skill Challenge DC cells are empty. S2's four-stage pursuit needs them; Session 1 does not.
-- **74.** 🤝 **Ben** — fill the Party Profile power level in `meta/difficulty.md`; encounters may run soft without it: [notes](tasks/party-power-level.md)
-- **98.** 🙋 **Ben** — fill the `## Working with` section of `meta/players/Ben.md`: [notes](tasks/ben-working-with.md)
+- **71.** 🤝 **Ben + Tyler** — **Shaw's letter and reward:** Tyler's [[Shaw Proudfoot]] bridges Jeff's run into Ben's; the letter's text and reward, the Bane-canon flag and the chain shirt are still open: [notes](tasks/tyler-bridge.md)
+- **88.** 🤝 **Ben + Kellan** — **Shadowless Spear sheet:** write Kellan the Shadowless Spear item sheet and move the item to the historian before Halsby's next fight: [notes](tasks/shadowless-spear.md)
+- **97.** 🙋 **Ben → Kellan, Paul, Miguel** — **Ask about PC arcs:** ask Kellan, Paul and Miguel what they want for Halsby, Luci and Odibli; their PC arcs are guesses until then: [notes](tasks/player-intent-three-pcs.md)
+- **76.** 🙋 **Ben** — **Heat-score antagonist slates:** heat-score the PC antagonist slates in `spitball/unassigned/`; Odibli, Luci and Halsby's slates are still to come: [notes](tasks/antagonist-slates.md)
+- **57.** 🙋 **Ben** — **Halsby's race and background:** fill Halsby's race and background (still TBD) when Kellan has them: [notes](tasks/halsby-sheet.md)
+- **36.** 🤝 **Ben** — **Skill Challenge DCs:** `meta/difficulty.md`'s five Skill Challenge DC cells are empty. S2's four-stage pursuit needs them; Session 1 does not.
+- **74.** 🤝 **Ben** — **Party power level:** fill the Party Profile power level in `meta/difficulty.md`; encounters may run soft without it: [notes](tasks/party-power-level.md)
+- **98.** 🙋 **Ben** — **Ben's Working with notes:** fill the `## Working with` section of `meta/players/Ben.md`: [notes](tasks/ben-working-with.md)
 
 ### Session 35 carry-over — open prep from its `_tasks.md` (recap 2026-11-25)
 
-- **103.** 🙋 **Jeff** — build the two Inkarnate overviews: Ashford town and Silas's road sketch ([drafts](https://claude.ai/artifact/SiHSwtLPKVrimhgEyZWUx1)): [notes](tasks/ashford-silas-overviews.md)
-- **104.** 🤝 **Jeff** (parked with Redwater) — check the Lioness upgrade gold and material costs in `handouts/while-away.html` before the build is played: [notes](tasks/lioness-upgrade-costs.md)
+- **103.** 🙋 **Jeff** — **Inkarnate overviews:** build the two Inkarnate overviews: Ashford town and Silas's road sketch ([drafts](https://claude.ai/artifact/SiHSwtLPKVrimhgEyZWUx1)): [notes](tasks/ashford-silas-overviews.md)
+- **104.** 🤝 **Jeff** (parked with Redwater) — **Lioness upgrade costs:** check the Lioness upgrade gold and material costs in `handouts/while-away.html` before the build is played: [notes](tasks/lioness-upgrade-costs.md)
 
 ### Session 34 prep — cards and the region map
 
 Card style to match: `scheduler/sessions/Session 33 The Red Trail/handouts/` (the Spear and the Earshot Crystals cards). Each one goes out only at its moment, never at the start of the session.
 
-- **94.** 🤝 **Jeff** (parked with Redwater) — stake terms card for the party, handed out at Sable's bigger-share talk: [notes](tasks/stake-terms-card.md)
-- **95.** 🙋 **Jeff** — Roll20 region map with fog of war, revealed as the party travels ([drafts](https://claude.ai/artifact/SiHSwtLPKVrimhgEyZWUx1)): [notes](tasks/fog-of-war-map.md)
+- **94.** 🤝 **Jeff** (parked with Redwater) — **Stake terms card:** stake terms card for the party, handed out at Sable's bigger-share talk: [notes](tasks/stake-terms-card.md)
+- **95.** 🙋 **Jeff** — **Fog-of-war region map:** Roll20 region map with fog of war, revealed as the party travels ([drafts](https://claude.ai/artifact/SiHSwtLPKVrimhgEyZWUx1)): [notes](tasks/fog-of-war-map.md)
 
 ### Rulings — one pin left open
 
-- **4.** 🤝 **Jeff + the group** (parked with Redwater) — **PINNED:** reconcile the campaign's `central_conflict` (Whatwill) with Act 1's Cael–Marlow feud; don't edit it before the group talks: [notes](tasks/central-conflict-pin.md)
-- **4b.** ⚪ **anyone** (FYI) — Kellan's season-length vote never happened; worth saying at the table: [notes](tasks/season-length-vote.md)
+- **4.** 🤝 **Jeff + the group** (parked with Redwater) — **Central conflict pin:** **PINNED:** reconcile the campaign's `central_conflict` (Whatwill) with Act 1's Cael–Marlow feud; don't edit it before the group talks: [notes](tasks/central-conflict-pin.md)
+- **4b.** ⚪ **anyone** (FYI) — **Season-length vote:** Kellan's season-length vote never happened; worth saying at the table: [notes](tasks/season-length-vote.md)
 
 ### Build — needed at the table
 
-- **6.** ⚪ **anyone** (FYI) — the raid roster needs no retune: five PCs at level 4 is what it assumes: [notes](tasks/raid-roster.md)
-- **8.** 🙋 **Jeff** — build the Golden Lioness battlemap in Roll20, interior plus the exterior yard ([drafts](https://claude.ai/artifact/SiHSwtLPKVrimhgEyZWUx1)): [notes](tasks/lioness-battlemap.md)
-- **9.** 🙋 **Jeff** — build the Ashford town overview map; the post-battle town tour is beat 5 of the session. Drafts: [Calenmere map work](https://claude.ai/artifact/SiHSwtLPKVrimhgEyZWUx1).
-- **11.** 🤝 **Jeff** (parked with Redwater) — put the base-building proposition on a readable card so Sable's offer lands concrete: [notes](tasks/base-building-card.md)
+- **6.** ⚪ **anyone** (FYI) — **Raid roster holds:** the raid roster needs no retune: five PCs at level 4 is what it assumes: [notes](tasks/raid-roster.md)
+- **8.** 🙋 **Jeff** — **Golden Lioness battlemap:** build the Golden Lioness battlemap in Roll20, interior plus the exterior yard ([drafts](https://claude.ai/artifact/SiHSwtLPKVrimhgEyZWUx1)): [notes](tasks/lioness-battlemap.md)
+- **9.** 🙋 **Jeff** — **Ashford town map:** build the Ashford town overview map; the post-battle town tour is beat 5 of the session. Drafts: [Calenmere map work](https://claude.ai/artifact/SiHSwtLPKVrimhgEyZWUx1).
+- **11.** 🤝 **Jeff** (parked with Redwater) — **Base-building card:** put the base-building proposition on a readable card so Sable's offer lands concrete: [notes](tasks/base-building-card.md)
 
 ### Graduation — one step left
 
 The entity spine and the act document are both in the engine. What remains is the mission and the session plan.
 
-- **18.** 🙋 **Jeff** (parked with Redwater) — Roll20 asset prep: tokens for 5–6 bandits and the named NPCs. Party tokens are already in place.
-- **20.** 🤝 **Jeff** (nearly done) — PC backstory passes nearly done; only Halsby's appearance is left: [notes](tasks/pc-backstory-passes.md)
+- **18.** 🙋 **Jeff** (parked with Redwater) — **Roll20 tokens:** Roll20 asset prep: tokens for 5–6 bandits and the named NPCs. Party tokens are already in place.
+- **20.** 🤝 **Jeff** (nearly done) — **PC backstory passes:** PC backstory passes nearly done; only Halsby's appearance is left: [notes](tasks/pc-backstory-passes.md)
 
 ### New from the branch-merge pass (2026-10-01)
 
-- **54.** 🤝 **Jeff** — delete the resolved branches; outward-facing, so it waits on Jeff's word: [notes](tasks/delete-resolved-branches.md)
-- **56.** 🤖 **Claude** — backfill `daypart` + `order` on 23 historian events; Claude proposes a confirm-list: [notes](tasks/backfill-daypart.md)
-- **63.** ⚪ **anyone** (FYI) — Sah and Shar are different gods one letter apart; Halsby's `source_session` forms no graph edge: [notes](tasks/naming-hazards.md)
-- **65.** ⚪ **anyone** (FYI) — `session-state.py` lists acts from both campaigns; fix before the act count grows: [notes](tasks/session-state-acts.md)
+- **54.** 🤝 **Jeff** — **Delete resolved branches:** delete the resolved branches; outward-facing, so it waits on Jeff's word: [notes](tasks/delete-resolved-branches.md)
+- **56.** 🤖 **Claude** — **Backfill historian dayparts:** backfill `daypart` + `order` on 23 historian events; Claude proposes a confirm-list: [notes](tasks/backfill-daypart.md)
+- **63.** ⚪ **anyone** (FYI) — **Naming hazards:** Sah and Shar are different gods one letter apart; Halsby's `source_session` forms no graph edge: [notes](tasks/naming-hazards.md)
+- **65.** ⚪ **anyone** (FYI) — **Session-state act list:** `session-state.py` lists acts from both campaigns; fix before the act count grows: [notes](tasks/session-state-acts.md)
 
 ## 🟡 Waiting on Jeff's calls
 

@@ -4,7 +4,8 @@
 // `npm --prefix app run app` -> vite serves this with
 // the campaign-data plugin, which runs scripts/timeline-data.py under the hood
 // and hot-reloads on entity edits.
-// One page app, routed by shell/routes.tsx: /<campaign>/timeline[/tracks] the
+// One page app, routed by shell/routes.tsx: /<campaign> the campaign home (fed by
+// the campaign-home plugin's /__home), /<campaign>/timeline[/tracks] the
 // timeline, /<campaign>/run[/<n>] the session runner (session/, fetched from the
 // session-data plugin's /__session), /players[/<pc>] the player guides (player/,
 // fed by the player-guides plugin), /<campaign>/<kind>/<slug> an entity's page
@@ -20,6 +21,7 @@ import { campaignData } from "./campaign-data-plugin";
 import { sessionData } from "./session-data-plugin";
 import { playerGuides } from "./player-guide-plugin";
 import { entityIndex } from "./entity-index-plugin";
+import { campaignHome } from "./campaign-home-plugin";
 
 const here = dirname(fileURLToPath(import.meta.url)); // app/pages/home
 const repoRoot = resolve(here, "..", "..", ".."); // up out of app/pages/home to the campaign repo root
@@ -33,6 +35,7 @@ export default defineConfig({
     sessionData(repoRoot),
     playerGuides(repoRoot),
     entityIndex(repoRoot),
+    campaignHome(repoRoot),
   ],
   optimizeDeps,
   server: {
