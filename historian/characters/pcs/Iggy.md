@@ -15,6 +15,42 @@ background: "Entertainer"
 homeland: "[[Threnai]]"
 level: 5
 level_confirmed: 35
+abilities:
+  str: 10
+  dex: 15
+  con: 15
+  int: 10
+  wis: 14
+  cha: 18
+skills:
+  athletics: 1
+  acrobatics: 5
+  sleight_of_hand: 3
+  stealth: 3
+  arcana: 1
+  history: 1
+  investigation: 1
+  nature: 1
+  religion: 1
+  animal_handling: 3
+  insight: 3
+  medicine: 3
+  perception: 3
+  survival: 3
+  deception: 5
+  intimidation: 7
+  performance: 10
+  persuasion: 10
+ac: 17
+saves:
+  str: 0
+  dex: 5
+  con: 2
+  int: 0
+  wis: 2
+  cha: 7
+spellcasting:
+  cha: "DC 15, +7"
 # Roll20 sheet (2026-10-05) is the mechanical source of truth.
 character_sheet: "Roll20 — Iggadron \"Iggy\" Wallaed (Bard 3 Valor / Paladin 2 from Session 30)"
 aliases:

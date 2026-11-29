@@ -45,6 +45,18 @@ $defs:
       human_detail:
         description: One comprehensible motive, mundane habit, or thing they protect.
         $ref: entity.schema.yaml#/$defs/text
+  ability-score:
+    type: integer
+    minimum: 1
+    maximum: 30
+  skill-modifier:
+    type: integer
+    minimum: -5
+    maximum: 20
+  spell-stats:
+    description: 'Spell save DC and spell attack modifier, as "DC 13, +5".'
+    type: string
+    pattern: '^DC \d{1,2}, [+-]\d{1,2}$'
   affinity:
     description: Per-target liking, -10..+10; see meta/affinity.md.
     type: array
@@ -116,6 +128,86 @@ allOf:
         level_confirmed:
           description: Last played session the level was checked at (stamp); see scripts/party-status.py.
           $ref: '#/$defs/session-stamp'
+        abilities:
+          description: The six ability scores from the character sheet; checked with the level
+            (`level_confirmed`). The player guide draws them as a radar chart.
+          type: object
+          required: [str, dex, con, int, wis, cha]
+          additionalProperties: false
+          properties:
+            str: {$ref: '#/$defs/ability-score'}
+            dex: {$ref: '#/$defs/ability-score'}
+            con: {$ref: '#/$defs/ability-score'}
+            int: {$ref: '#/$defs/ability-score'}
+            wis: {$ref: '#/$defs/ability-score'}
+            cha: {$ref: '#/$defs/ability-score'}
+          x-placeholder: "\n  str: 10\n  dex: 10\n  con: 10\n  int: 10\n  wis: 10\n  cha: 10"
+        skills:
+          description: All 18 skill modifiers from the character sheet, proficiency and
+            expertise included; checked with the level (`level_confirmed`). The player guide
+            draws them as a radar chart grouped by ability.
+          type: object
+          required: [athletics, acrobatics, sleight_of_hand, stealth, arcana, history,
+            investigation, nature, religion, animal_handling, insight, medicine, perception,
+            survival, deception, intimidation, performance, persuasion]
+          additionalProperties: false
+          properties:
+            athletics: {$ref: '#/$defs/skill-modifier'}
+            acrobatics: {$ref: '#/$defs/skill-modifier'}
+            sleight_of_hand: {$ref: '#/$defs/skill-modifier'}
+            stealth: {$ref: '#/$defs/skill-modifier'}
+            arcana: {$ref: '#/$defs/skill-modifier'}
+            history: {$ref: '#/$defs/skill-modifier'}
+            investigation: {$ref: '#/$defs/skill-modifier'}
+            nature: {$ref: '#/$defs/skill-modifier'}
+            religion: {$ref: '#/$defs/skill-modifier'}
+            animal_handling: {$ref: '#/$defs/skill-modifier'}
+            insight: {$ref: '#/$defs/skill-modifier'}
+            medicine: {$ref: '#/$defs/skill-modifier'}
+            perception: {$ref: '#/$defs/skill-modifier'}
+            survival: {$ref: '#/$defs/skill-modifier'}
+            deception: {$ref: '#/$defs/skill-modifier'}
+            intimidation: {$ref: '#/$defs/skill-modifier'}
+            performance: {$ref: '#/$defs/skill-modifier'}
+            persuasion: {$ref: '#/$defs/skill-modifier'}
+        ac:
+          description: Armor class from the character sheet, in the PC's usual gear; checked with
+            the level (`level_confirmed`). The player guide shows it under the abilities chart.
+          type: integer
+          minimum: 1
+          maximum: 40
+          x-placeholder: 10
+        saves:
+          description: The six saving throw modifiers from the character sheet, proficiency
+            included; checked with the level (`level_confirmed`). The player guide shows them
+            under the abilities chart.
+          type: object
+          required: [str, dex, con, int, wis, cha]
+          additionalProperties: false
+          properties:
+            str: {$ref: '#/$defs/skill-modifier'}
+            dex: {$ref: '#/$defs/skill-modifier'}
+            con: {$ref: '#/$defs/skill-modifier'}
+            int: {$ref: '#/$defs/skill-modifier'}
+            wis: {$ref: '#/$defs/skill-modifier'}
+            cha: {$ref: '#/$defs/skill-modifier'}
+          x-placeholder: "\n  str: 0\n  dex: 0\n  con: 0\n  int: 0\n  wis: 0\n  cha: 0"
+        spellcasting:
+          description: Spell save DC and spell attack modifier per casting ability, as the sheet
+            prints them, keyed by ability ("DC 13, +5"; the DC is always the attack + 8). One entry per
+            ability the PC casts with (Warlock CHA plus Magic Initiate WIS); leave it out for a
+            non-caster. Monk focus DCs don't go here. The player guide shows them beside AC.
+          type: object
+          minProperties: 1
+          additionalProperties: false
+          properties:
+            str: {$ref: '#/$defs/spell-stats'}
+            dex: {$ref: '#/$defs/spell-stats'}
+            con: {$ref: '#/$defs/spell-stats'}
+            int: {$ref: '#/$defs/spell-stats'}
+            wis: {$ref: '#/$defs/spell-stats'}
+            cha: {$ref: '#/$defs/spell-stats'}
+          x-placeholder: "\n  cha: \"DC 13, +5\""
         spotlight:
           description: low = tactics-first player, never flagged overdue (meta/character-focus.md).
           enum: [normal, low]

@@ -6,6 +6,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versioning rules
 
 The version in [`VERSION`](./VERSION) always matches the top entry below.
 
+## [0.126.0] — 2026-11-29
+
+### Added
+
+- PC files carry `abilities` (the six scores, 1–30), `skills` (the 18 modifiers, −5..20), `ac` and `saves` (the six save modifiers) in frontmatter, filled from the Roll20 sheets for all seven PCs, plus an optional `spellcasting` block (ability → `"DC 13, +5"`, one entry per casting ability; the DC must be the attack + 8) for the five casters.
+- A player guide shows them in two folds that start open: Abilities at the top of the left rail, above Roleplay (a radar chart of the scores, "15 (+2)", then proficiency bonus, AC, spell save DC and spell attack, and the six saves, proficient ones in color), and Skills at the top of the right rail, above Notes (a radar chart in sheet order, grouped by ability with a colored arc each). Notes and Roleplay panels now start folded. On a phone the stats sit in a Stats fold. A malformed block shows a warning naming the problem. Needs `@jgarnerdev/jeff-ui` 3.2.0 (`RadarChart`).
+
 ## [0.125.1] — 2026-11-29
 
 ### Changed

@@ -23,7 +23,7 @@ description: "Ingest raw PC backstory into a proper historian PC file. Auto-trig
 
 ## Character Sheets
 
-Roll20 character sheets (PDF exports) are the source of truth for a PC's mechanics and the facts on them, so the confirm-before-write rule above does not apply to them (Jeff, 2026-10-05). Write straight into the PC file: a `## Character Sheet (Roll20)` section and a `character_sheet:` field (Halsby's file is the model). A sheet overrides earlier canon on what it covers (Dip's Half-Orc became Orc; Iggy's Shazzam became 1/long rest). Ask only about real ambiguity or a likely typo, such as pronouns reading "The" or hit dice reading "2D3".
+Roll20 character sheets (PDF exports) are the source of truth for a PC's mechanics and the facts on them, so the confirm-before-write rule above does not apply to them (Jeff, 2026-10-05). Write straight into the PC file: a `## Character Sheet (Roll20)` section and a `character_sheet:` field (Halsby's file is the model). Also fill the frontmatter `abilities` (the six scores), `skills` (all 18 modifiers, proficiency and bonuses included, as the sheet prints them), `ac` and `saves` (the six save modifiers); the player guide shows them, and needs all four or none. A caster also gets `spellcasting`: one `<ability>: "DC 13, +5"` line per casting ability (Warlock CHA plus Magic Initiate WIS is two); leave it out for a non-caster, and monk focus DCs don't go there. A sheet overrides earlier canon on what it covers (Dip's Half-Orc became Orc; Iggy's Shazzam became 1/long rest). Ask only about real ambiguity or a likely typo, such as pronouns reading "The" or hit dice reading "2D3".
 
 ## Gap Analysis
 

@@ -14,6 +14,42 @@ class: "Wizard (Evoker)"
 background: "[[Sage]]"
 level: 5
 level_confirmed: 35
+abilities:
+  str: 9
+  dex: 11
+  con: 13
+  int: 20
+  wis: 14
+  cha: 15
+skills:
+  athletics: -1
+  acrobatics: 0
+  sleight_of_hand: 0
+  stealth: 0
+  arcana: 9
+  history: 7
+  investigation: 5
+  nature: 5
+  religion: 7
+  animal_handling: 2
+  insight: 4
+  medicine: 2
+  perception: 2
+  survival: 2
+  deception: 2
+  intimidation: 2
+  performance: 2
+  persuasion: 2
+ac: 14
+saves:
+  str: -1
+  dex: 0
+  con: 1
+  int: 8
+  wis: 5
+  cha: 2
+spellcasting:
+  int: "DC 15, +7"
 # Roll20 sheet (2026-10-05) is the mechanical source of truth.
 character_sheet: "Roll20 — Odibli Spannerbranch (Wizard 5, Evoker)"
 aliases:

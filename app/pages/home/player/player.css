@@ -1,6 +1,7 @@
 /* Player guide page. A phone gets one readable column. From 60rem the main column
-   is centred with Notes in a sticky column at its right and Roleplay under them; from
-   72rem Roleplay moves to its own sticky column at the left. */
+   is centred with the right rail (Skills, Notes) in a sticky column at its right and
+   the left rail (Abilities, Roleplay) under it; from 72rem the left rail moves to its
+   own sticky column at the left. */
 .pg-root {
   container-type: inline-size;
 }
@@ -42,13 +43,13 @@
     max-height: calc(100dvh - 2 * var(--ui-space-4));
     overflow-y: auto;
   }
-  .pg-side-notes {
+  .pg-side-right {
     grid-row: 1;
   }
-  .pg-side-roleplay {
+  .pg-side-left {
     grid-row: 2;
   }
-  .pg-layout-rail:not(:has(.pg-side-notes)) .pg-side-roleplay {
+  .pg-layout-rail:not(:has(.pg-side-right)) .pg-side-left {
     grid-row: 1;
   }
 }
@@ -59,8 +60,8 @@
   .pg-layout-rail .pg-main {
     grid-row: 1;
   }
-  .pg-side-roleplay,
-  .pg-layout-rail:not(:has(.pg-side-notes)) .pg-side-roleplay {
+  .pg-side-left,
+  .pg-layout-rail:not(:has(.pg-side-right)) .pg-side-left {
     grid-column: 1;
     grid-row: 1;
     justify-self: end;
@@ -217,4 +218,9 @@
   margin: var(--ui-space-2) 0 0;
   padding-left: var(--ui-space-4);
   font-size: var(--ui-font-size-sm);
+}
+
+/* Two-line stat labels (Spell / DC) centre under their number. */
+.pg-stat-row {
+  text-align: center;
 }

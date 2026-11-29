@@ -1,9 +1,9 @@
 // @vitest-environment happy-dom
 import { afterEach, describe, expect, it } from "vitest";
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { useState } from "react";
 import { PlayerGuide } from "./PlayerGuide.js";
-import type { GuideFile } from "./guide-file.js";
+import { SKILLS, type GuideFile, type PcStats } from "./guide-file.js";
 
 afterEach(cleanup);
 
@@ -81,6 +81,74 @@ describe("PlayerGuide", () => {
     fireEvent.click(screen.getByRole("tab", { name: /Build/ }));
     expect(screen.getByRole("button", { name: "Next" })).toBeTruthy();
     expect(screen.queryByRole("button", { name: "Attack" })).toBeNull();
+  });
+
+  it("draws the PC's abilities and skills as radar charts, in the rail and the phone fold", () => {
+    const skills = Object.fromEntries(SKILLS.map((sk) => [sk.key, 1])) as PcStats["skills"];
+    const stats: PcStats = {
+      abilities: { str: 10, dex: 15, con: 15, int: 10, wis: 14, cha: 18 },
+      skills: { ...skills, persuasion: 10 },
+      ac: 17,
+      saves: { str: 0, dex: 5, con: 2, int: 0, wis: 2, cha: 7 },
+      spellcasting: [],
+    };
+    render(<PlayerGuide files={[{ ...guide("Iggy", 5, 5), stats }]} />);
+    const abilities = screen.getAllByRole("img", {
+      name: /^Iggy's ability scores: STR 10 \(\+0\), DEX 15 \(\+2\)/,
+    });
+    expect(abilities).toHaveLength(2);
+    expect(
+      screen.getAllByRole("img", { name: /Iggy's skill modifiers: .*Persuasion \+10$/ }),
+    ).toHaveLength(2);
+    const left = screen.getByRole("complementary", { name: "Abilities and roleplay" });
+    expect(within(left).getByRole("img", { name: /ability scores/ })).toBeTruthy();
+    const right = screen.getByRole("complementary", { name: "Skills and notes" });
+    expect(within(right).getByRole("img", { name: /skill modifiers/ })).toBeTruthy();
+    // Both folds start open.
+    const folds = left.querySelectorAll("details");
+    expect(folds[0]?.open).toBe(true);
+    expect(right.querySelector("details")?.open).toBe(true);
+  });
+
+  it("shows proficiency, AC and saves under the abilities chart, proficient saves marked", () => {
+    const skills = Object.fromEntries(SKILLS.map((sk) => [sk.key, 1])) as PcStats["skills"];
+    const stats: PcStats = {
+      abilities: { str: 10, dex: 15, con: 15, int: 10, wis: 14, cha: 18 },
+      skills,
+      ac: 17,
+      saves: { str: 0, dex: 5, con: 2, int: 0, wis: 2, cha: 7 },
+      spellcasting: [{ ability: "cha", saveDc: 15, attack: 7 }],
+    };
+    const { rerender } = render(<PlayerGuide files={[{ ...guide("Iggy", 5, 5), stats }]} />);
+    const left = screen.getByRole("complementary", { name: "Abilities and roleplay" });
+    expect(left.textContent).toMatch(/\+3Prof/);
+    expect(left.textContent).toMatch(/17AC/);
+    expect(left.textContent).toMatch(/15SpellDC/);
+    expect(left.textContent).toMatch(/\+7Spellatk/);
+    // DEX +5 = +2 + 3 and CHA +7 = +4 + 3 are proficient; the others are not.
+    const marked = [...left.querySelectorAll("[title$='save: proficient']")].map((e) =>
+      e.getAttribute("title"),
+    );
+    expect(marked).toEqual(["DEX save: proficient", "CHA save: proficient"]);
+    // Two casting abilities name the ability in each label (labels are two lines, so no space).
+    const twoSources: PcStats = {
+      ...stats,
+      spellcasting: [
+        { ability: "cha", saveDc: 12, attack: 4 },
+        { ability: "wis", saveDc: 13, attack: 5 },
+      ],
+    };
+    rerender(<PlayerGuide files={[{ ...guide("Iggy", 5, 5), stats: twoSources }]} />);
+    expect(left.textContent).toMatch(/12CHADC\+4CHAatk13WISDC\+5WISatk/);
+  });
+
+  it("shows no charts without stats, and says why when the PC file's are malformed", () => {
+    const { rerender } = render(<PlayerGuide files={[guide("Iggy", 5, 5)]} />);
+    expect(screen.queryByRole("img", { name: /ability scores/ })).toBeNull();
+    rerender(
+      <PlayerGuide files={[{ ...guide("Iggy", 5, 5), statsProblem: "abilities: missing str" }]} />,
+    );
+    expect(screen.getAllByText(/stats can't be shown: abilities: missing str/)).toHaveLength(2);
   });
 
   it("opens a play's text in place and closes it on a second tap", () => {
@@ -240,18 +308,18 @@ describe("PlayerGuide", () => {
     expect(screen.getAllByText("at the table")).toHaveLength(2);
   });
 
-  it("starts each Notes panel open and folds it from its heading", () => {
+  it("starts each Notes panel folded and unfolds it from its heading", () => {
     render(<PlayerGuide files={[guide("Iggy", 5, 5)]} />);
     const todo = screen.getAllByRole("button", { name: "To do", hidden: true });
-    expect(todo.map((b) => b.getAttribute("aria-expanded"))).toEqual(["true", "true"]);
+    expect(todo.map((b) => b.getAttribute("aria-expanded"))).toEqual(["false", "false"]);
     fireEvent.click(todo[1]);
-    expect(todo[1].getAttribute("aria-expanded")).toBe("false");
+    expect(todo[1].getAttribute("aria-expanded")).toBe("true");
   });
 
   it("keeps Roleplay out of the tabs and the search, and shows it as panels", () => {
     render(<PlayerGuide files={[guide("Iggy", 5, 5)]} />);
     expect(screen.queryByRole("tab", { name: "Roleplay" })).toBeNull();
-    expect(screen.getByRole("complementary", { name: "Roleplay" })).toBeTruthy();
+    expect(screen.getByRole("complementary", { name: "Abilities and roleplay" })).toBeTruthy();
     // Once folded above the search (phone), once in the side column (wide).
     // Each character's panel starts folded; its heading unfolds it.
     const shaw = screen.getAllByRole("button", { name: "Shaw", hidden: true });

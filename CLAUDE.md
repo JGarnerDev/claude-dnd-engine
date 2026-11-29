@@ -59,7 +59,7 @@ House rules for working in this repo, whoever the DM is:
 
 ## Player Guides
 
-Each player can have a guide to their own PC in `meta/player-guides/<PC>.md`, shown at `/players/<pc>`: Turn, Combos, Strategies, Build, Notes and Roleplay. Guides are **player-safe**: never put DM-only material or other PCs' secrets in one. `/player-guide <PC>` writes or fully refreshes a guide; `/recap` Phase 6.5 proposes small updates after each session the PC plays and restamps `guide_confirmed`. The page warns when the PC levels past the guide or plays two sessions past its stamp.
+Each player can have a guide to their own PC in `meta/player-guides/<PC>.md`, shown at `/players/<pc>`: Turn, Combos, Strategies, Build, Notes and Roleplay, with the PC file's stats in the side rails (a Stats fold on a phone): Abilities (a radar chart, then proficiency, `ac`, `spellcasting` DC and attack, and `saves`) at the left above Roleplay, Skills (a radar chart) at the right above Notes. Guides are **player-safe**: never put DM-only material or other PCs' secrets in one. `/player-guide <PC>` writes or fully refreshes a guide; `/recap` Phase 6.5 proposes small updates after each session the PC plays and restamps `guide_confirmed`. The page warns when the PC levels past the guide or plays two sessions past its stamp.
 
 ## Engine TODO
 

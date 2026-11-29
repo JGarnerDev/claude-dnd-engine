@@ -14,6 +14,43 @@ class: "Monk 2 / Warlock 1 / Transcendent 1"
 background: "Astral Drifter"
 level: 5
 level_confirmed: 35
+abilities:
+  str: 9
+  dex: 18
+  con: 15
+  int: 12
+  wis: 17
+  cha: 14
+skills:
+  athletics: -1
+  acrobatics: 6
+  sleight_of_hand: 4
+  stealth: 4
+  arcana: 1
+  history: 3
+  investigation: 3
+  nature: 1
+  religion: 3
+  animal_handling: 3
+  insight: 5
+  medicine: 3
+  perception: 3
+  survival: 3
+  deception: 2
+  intimidation: 2
+  performance: 4
+  persuasion: 2
+ac: 17
+saves:
+  str: 2
+  dex: 7
+  con: 2
+  int: 1
+  wis: 3
+  cha: 2
+spellcasting:
+  cha: "DC 12, +4"
+  wis: "DC 13, +5"
 # Roll20 sheet (2026-10-05) is the mechanical source of truth.
 character_sheet: "Roll20 — Lucitania (Monk 2 / Warlock 1 / Transcendent 1)"
 aliases:

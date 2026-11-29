@@ -18,6 +18,40 @@ race: "Elf (Drow)"
 class: "Monk (Warrior of Shadow)"
 level: 5
 level_confirmed: 35
+abilities:
+  str: 13
+  dex: 19
+  con: 14
+  int: 11
+  wis: 10
+  cha: 16
+skills:
+  athletics: 1
+  acrobatics: 7
+  sleight_of_hand: 7
+  stealth: 7
+  arcana: 0
+  history: 0
+  investigation: 0
+  nature: 0
+  religion: 0
+  animal_handling: 0
+  insight: 3
+  medicine: 0
+  perception: 3
+  survival: 0
+  deception: 3
+  intimidation: 3
+  performance: 3
+  persuasion: 3
+ac: 14
+saves:
+  str: 4
+  dex: 7
+  con: 2
+  int: 0
+  wis: 0
+  cha: 3
 background: "Criminal"
 pronouns: "he/him"
 # Roll20 sheet (2026-11-27) is the mechanical source of truth. Subclass added by hand (custom).

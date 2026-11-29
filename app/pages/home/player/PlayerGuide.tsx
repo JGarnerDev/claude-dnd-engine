@@ -1,10 +1,11 @@
 // The player guide page: one PC's guide (meta/player-guides/<PC>.md) as tabs, one
 // per `## ` section, each shown as cards of tappable plays (GuidePlays). A search box
-// above the tabs finds plays across every section. The guide's `## Notes` and
-// `## Roleplay` sit apart: Notes in a sticky column at the right on a wide screen,
-// Roleplay at the left (under Notes when the screen is too narrow for both), each
-// folded above the search on a phone. Starred plays (favorites) are kept per PC in
-// this browser, like the done to-dos.
+// above the tabs finds plays across every section. The PC's stats (GuideStats) and the
+// guide's `## Notes` and `## Roleplay` sit apart in two sticky rails on a wide screen:
+// Abilities then Roleplay at the left, Skills then Notes at the right (the left rail
+// drops under the right when the screen is too narrow for both). The stat folds start
+// open, the Notes and Roleplay panels folded. On a phone each group is folded above the
+// search. Starred plays (favorites) are kept per PC in this browser, like the done to-dos.
 // A PC picker when there are several guides (the caller keeps the pick: the app
 // shell holds it in the URL, /players/<pc>); a notice when the PC file's level has
 // moved past the guide's.
@@ -33,6 +34,7 @@ import {
 import { searchTree, searchWords, treeOf } from "./guide-items.js";
 import { splitNotes } from "./guide-notes.js";
 import { GuideNotes, ROLEPLAY_HUE } from "./GuideNotes.js";
+import { GuideAbilities, GuideSkills } from "./GuideStats.js";
 import { onlyHit, SearchPlays, SectionPlays, type Opened } from "./GuidePlays.js";
 import { useStoredSet } from "./stored-set.js";
 import "./player.css";
@@ -72,14 +74,34 @@ function GuideBody({ guide, header }: { guide: Guide; header: ReactNode }) {
   const words = searchWords(query);
   // Tapping the open play again closes it.
   const tap = (o: Opened) => setOpen(open?.key === o.key ? null : o);
-  const notes = <GuideNotes panels={panels} done={done} start="open" />;
+  const notes = <GuideNotes panels={panels} done={done} start="folded" />;
   const hooks = <GuideNotes panels={roleplay} done={done} hue={ROLEPLAY_HUE} start="folded" />;
-  const rail = panels.length > 0 || roleplay.length > 0;
+  const hasStats = guide.stats !== null || guide.statsProblem !== null;
+  const abilities = (
+    <GuideAbilities
+      pc={guide.pc}
+      level={guide.pcLevel}
+      stats={guide.stats}
+      problem={guide.statsProblem}
+    />
+  );
+  const skills = <GuideSkills pc={guide.pc} stats={guide.stats} />;
+  const right = guide.stats !== null || panels.length > 0;
+  const left = hasStats || roleplay.length > 0;
+  const rail = right || left;
   return (
     <div className={rail ? "pg-layout pg-layout-rail" : "pg-layout"}>
       <Column gap={3} className="pg-main">
         {header}
         <StaleNotice guide={guide} />
+        {hasStats && (
+          <Disclosure title="Stats" className="pg-notes-phone">
+            <Column gap={3}>
+              {abilities}
+              {skills}
+            </Column>
+          </Disclosure>
+        )}
         {panels.length > 0 && (
           <Disclosure title="Notes" className="pg-notes-phone">
             <Column gap={3}>{notes}</Column>
@@ -129,13 +151,15 @@ function GuideBody({ guide, header }: { guide: Guide; header: ReactNode }) {
           )
         )}
       </Column>
-      {panels.length > 0 && (
-        <aside className="pg-side pg-side-notes" aria-label="Notes">
+      {right && (
+        <aside className="pg-side pg-side-right" aria-label="Skills and notes">
+          {skills}
           {notes}
         </aside>
       )}
-      {roleplay.length > 0 && (
-        <aside className="pg-side pg-side-roleplay" aria-label="Roleplay">
+      {left && (
+        <aside className="pg-side pg-side-left" aria-label="Abilities and roleplay">
+          {abilities}
           {hooks}
         </aside>
       )}

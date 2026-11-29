@@ -18,6 +18,40 @@ race: "Halfling"
 class: "Monk (Warrior of the Open Hand)"
 level: 5
 level_confirmed: 35
+abilities:
+  str: 11
+  dex: 14
+  con: 14
+  int: 10
+  wis: 12
+  cha: 15
+skills:
+  athletics: 3
+  acrobatics: 5
+  sleight_of_hand: 2
+  stealth: 2
+  arcana: 0
+  history: 0
+  investigation: 0
+  nature: 0
+  religion: 0
+  animal_handling: 1
+  insight: 1
+  medicine: 1
+  perception: 1
+  survival: 1
+  deception: 2
+  intimidation: 5
+  performance: 2
+  persuasion: 2
+ac: 13
+saves:
+  str: 3
+  dex: 5
+  con: 2
+  int: 0
+  wis: 1
+  cha: 2
 background: "Soldier"
 pronouns: "he/him"
 # D&D Beyond sheet (2026-11-23) is the mechanical source of truth.

@@ -1,7 +1,7 @@
 // Vite plugin: feed the player guide page (/players) every guide in
 // meta/player-guides/*.md (files starting with `_` are templates and skipped).
 //
-// Each guide comes with the PC file's current `level`, read from
+// Each guide comes with the PC file's current `level`, `abilities` and `skills`, read from
 // historian/characters/pcs/<pc>.md, and the completed sessions whose `pcs_present`
 // lists the PC (historian/sessions/), so the page can warn when the guide lags either.
 // Exposed as the virtual module `virtual:player-guides`; editing a guide or a PC
@@ -10,7 +10,13 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import type { Plugin } from "vite";
-import { frontmatterList, frontmatterValue, type GuideFile } from "./player/guide-file.js";
+import {
+  frontmatterList,
+  frontmatterValue,
+  pcStats,
+  type GuideFile,
+  type PcStats,
+} from "./player/guide-file.js";
 
 const VIRTUAL_ID = "virtual:player-guides";
 const RESOLVED_ID = "\0" + VIRTUAL_ID;
@@ -23,10 +29,23 @@ function readText(path: string): string | null {
   }
 }
 
-function pcLevel(pcsDir: string, pc: string): number | null {
+interface PcFile {
+  pcLevel: number | null;
+  stats: PcStats | null;
+  statsProblem: string | null;
+}
+
+/** What the page needs from historian/characters/pcs/<pc>.md; bad stats are reported, not thrown. */
+function pcFile(pcsDir: string, pc: string): PcFile {
   const text = readText(resolve(pcsDir, `${pc}.md`));
-  const raw = text === null ? null : frontmatterValue(text, "level");
-  return raw !== null && /^\d+$/.test(raw) ? Number(raw) : null;
+  if (text === null) return { pcLevel: null, stats: null, statsProblem: null };
+  const raw = frontmatterValue(text, "level");
+  const pcLevel = raw !== null && /^\d+$/.test(raw) ? Number(raw) : null;
+  try {
+    return { pcLevel, stats: pcStats(text), statsProblem: null };
+  } catch (e) {
+    return { pcLevel, stats: null, statsProblem: e instanceof Error ? e.message : String(e) };
+  }
 }
 
 interface PlayedSession {
@@ -80,7 +99,7 @@ export function loadGuides(repoRoot: string): GuideFile[] {
   return names.sort().map((file) => {
     const text = readText(resolve(guidesDir, file)) ?? "";
     const pc = frontmatterValue(text, "pc") ?? file.replace(/\.md$/, "");
-    return { file, text, pcLevel: pcLevel(pcsDir, pc), sessionsPlayed: sessionsWith(sessions, pc) };
+    return { file, text, ...pcFile(pcsDir, pc), sessionsPlayed: sessionsWith(sessions, pc) };
   });
 }
 
