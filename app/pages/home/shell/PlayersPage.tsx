@@ -17,7 +17,7 @@ export function Component() {
   if (slug !== undefined && !pc) return <Navigate replace to="/players" />;
   return (
     <>
-      <title>{pc ? `${pc} · Player Guide` : "Player Guide"}</title>
+      <title>{pc ? `${pc} Player Guide` : "Player Guide"}</title>
       <PlayerGuide files={files} pc={pc} onPick={(next) => navigate(`/players/${urlId(next)}`)} />
     </>
   );

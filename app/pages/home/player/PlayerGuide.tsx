@@ -177,7 +177,7 @@ export function PlayerGuide({ files, pc: picked, onPick = () => {} }: PlayerGuid
         key={guide.pc}
         guide={guide}
         header={
-          <PageHeader title={`${guide.pc}’s guide`}>
+          <PageHeader title={`${guide.pc} Player Guide`}>
             {guides.length > 1 && (
               <Select
                 label="Character"

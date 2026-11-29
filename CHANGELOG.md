@@ -6,6 +6,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versioning rules
 
 The version in [`VERSION`](./VERSION) always matches the top entry below.
 
+## [0.125.1] — 2026-11-29
+
+### Changed
+
+- A player guide is headed "<PC> Player Guide" ("Iggy Player Guide"), in the page and the browser tab, no longer "<PC>’s guide".
+
 ## [0.125.0] — 2026-11-28
 
 ### Added
