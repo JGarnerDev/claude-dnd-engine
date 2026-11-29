@@ -10,7 +10,7 @@ The version in [`VERSION`](./VERSION) always matches the top entry below.
 
 ### Changed
 
-- A player guide is headed "<PC> Player Guide" ("Iggy Player Guide"), in the page and the browser tab, no longer "<PC>’s guide".
+- A player guide is headed "Iggy Player Guide", in the page and the browser tab, no longer "Iggy’s guide".
 
 ## [0.125.0] — 2026-11-28
 
