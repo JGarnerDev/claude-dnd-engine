@@ -1,0 +1,5 @@
+/* An entity's page scrolls under the top bar, which stays put. */
+.shell-entity {
+  overflow-y: auto;
+  padding: var(--ui-space-4);
+}

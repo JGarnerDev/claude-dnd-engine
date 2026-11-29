@@ -6,6 +6,18 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versioning rules
 
 The version in [`VERSION`](./VERSION) always matches the top entry below.
 
+## [0.123.0] — 2026-11-28
+
+### Added
+
+- **Ctrl+K jump** (⌘K on a Mac, or the top bar's Search button): type part of a page, campaign or entity name (aliases count), then Enter. Entities are the current campaign's plus untagged ones. Works on the runner too, not on the player guides. Built on jeff-ui 3.1.0's `CommandPalette`.
+- Each entity has its own page, `/<campaign>/<kind>/<slug>` (e.g. `/curse-of-strahd/character/ireena-kolyana`), drawn by the runner's `EntityView`; its wikilinks open other entity pages. An unknown entity shows the not-found page.
+- The `virtual:entity-index` plugin lists every entity's name, kind, campaign, aliases and path from `scripts/session-cards.py --entities`, and reloads on edits.
+
+### Changed
+
+- The app needs jeff-ui 3.1.0.
+
 ## [0.122.0] — 2026-11-28
 
 ### Added

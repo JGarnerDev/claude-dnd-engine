@@ -2,7 +2,7 @@
 // The runner, opened at /<campaign>/run/<n>, keeps its walk under the same
 // localStorage key it always has (session-runner:<folder>:v1), so a session
 // walked before the routed app picks up where it was.
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { cleanup, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { createMemoryRouter, RouterProvider } from "react-router";
@@ -16,6 +16,8 @@ const pages: Pages = {
   Timeline: () => null,
   run: () => import("./RunPage.js"),
   players: async () => ({ Component: () => null }),
+  entity: async () => ({ Component: () => null }),
+  entities: async () => ({ root: "", entities: [] }),
 };
 
 const asked: string[] = [];
@@ -31,6 +33,10 @@ const current = () => document.querySelector<HTMLElement>(".sr-scene")?.dataset.
 const saved = () => JSON.parse(localStorage.getItem(KEY) ?? "null") as { history: string[] } | null;
 
 describe("run page", () => {
+  // Its first import transforms the whole runner, seconds on a cold run: longer
+  // than a waitFor allows.
+  beforeAll(() => import("./RunPage.js"), 30_000);
+
   beforeEach(() => {
     localStorage.clear();
     asked.length = 0;

@@ -2,12 +2,14 @@
 import { describe, it, expect, afterEach } from "vitest";
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { createMemoryRouter, data, RouterProvider, useLoaderData, useParams } from "react-router";
+import type { EntityRef } from "../session/types.js";
 import { campaignsOf, type Campaign } from "./campaigns.js";
+import type { EntityPageData } from "./EntityPage.js";
 import { appRoutes, type Pages } from "./routes.js";
 
 // Stand-in pages: the real ones read virtual data modules.
 // The runner stub's loader knows sessions 1 and 9; the timeline stub shows its
-// tab and flips it.
+// tab and flips it; the entity stub shows the entity its loader found.
 const pages: Pages = {
   Timeline: ({ world, view, onView }) => (
     <button data-testid="home" onClick={() => onView(view === "world" ? "tracks" : "world")}>
@@ -25,7 +27,28 @@ const pages: Pages = {
   players: async () => ({
     Component: () => <p data-testid="players">guides:{useParams().pc ?? "first"}</p>,
   }),
+  entity: async () => ({
+    Component: () => (
+      <p data-testid="entity">entity:{(useLoaderData() as EntityPageData).entry.ref.name}</p>
+    ),
+  }),
+  entities: async () => ({ root: "/repo", entities: ENTITIES }),
 };
+
+const ref = (name: string, type: string, campaign = "", aliases: string[] = []): EntityRef => ({
+  name,
+  type,
+  subtype: "",
+  description: "",
+  campaign,
+  aliases,
+  path: `data/${name}.md`,
+});
+const ENTITIES = [
+  ref("Castle Ravenloft", "location", "strahd"),
+  ref("Redwater Docks", "location", "homebrew", ["The Docks"]),
+  ref("Goblin", "monster"),
+];
 
 const CAMPAIGNS = campaignsOf({
   calendar: null,
@@ -148,5 +171,84 @@ describe("app routes", () => {
     expect((await screen.findByTestId("home")).textContent).toBe("home:all:world");
     expect(where(router)).toBe("/campaign/timeline");
     expect(document.querySelector(".shell-campaign-select")).toBeNull();
+  });
+});
+
+describe("entity pages", () => {
+  it("opens an entity by kind and slug, under the top bar", async () => {
+    open("/curse-of-strahd/location/castle-ravenloft");
+    expect((await screen.findByTestId("entity")).textContent).toBe("entity:Castle Ravenloft");
+    expect(document.querySelector(".shell-topbar")).not.toBeNull();
+  });
+
+  it("opens any campaign's entity, so a link always lands", async () => {
+    open("/redwater/location/castle-ravenloft");
+    expect((await screen.findByTestId("entity")).textContent).toBe("entity:Castle Ravenloft");
+  });
+
+  it("shows not-found for an unknown entity", async () => {
+    open("/redwater/location/nowhere");
+    expect(await screen.findByText(/No page here/)).toBeTruthy();
+  });
+});
+
+describe("the Ctrl+K palette", () => {
+  const press = () =>
+    act(() => {
+      fireEvent.keyDown(window, { key: "k", ctrlKey: true });
+    });
+  const options = () => screen.getAllByRole("option").map((o) => o.textContent ?? "");
+
+  it("finds an entity by alias and opens its page", async () => {
+    const router = open("/redwater/timeline");
+    await screen.findByTestId("home");
+    press();
+    const box = screen.getByRole("combobox", { name: "Go to" });
+    await screen.findByText("Redwater Docks");
+    fireEvent.change(box, { target: { value: "the docks" } });
+    fireEvent.keyDown(box, { key: "Enter" });
+    expect((await screen.findByTestId("entity")).textContent).toBe("entity:Redwater Docks");
+    expect(where(router)).toBe("/redwater/location/redwater-docks");
+    expect(screen.queryByRole("combobox", { name: "Go to" })).toBeNull();
+  });
+
+  it("lists the campaign's entities and the shared ones, not other worlds'", async () => {
+    open("/redwater/timeline");
+    await screen.findByTestId("home");
+    press();
+    await screen.findByText("Goblin");
+    expect(screen.queryByText("Castle Ravenloft")).toBeNull();
+  });
+
+  it("switches campaign and keeps the page", async () => {
+    const router = open("/redwater/timeline/tracks");
+    await screen.findByTestId("home");
+    press();
+    const box = screen.getByRole("combobox", { name: "Go to" });
+    fireEvent.change(box, { target: { value: "strahd" } });
+    expect(options()[0]).toContain("Curse of Strahd");
+    fireEvent.keyDown(box, { key: "Enter" });
+    expect(where(router)).toBe("/curse-of-strahd/timeline/tracks");
+  });
+
+  it("opens from the top bar's Search and works in the runner", async () => {
+    open("/redwater/timeline");
+    await screen.findByTestId("home");
+    fireEvent.click(screen.getByRole("button", { name: /Search/ }));
+    expect(screen.getByRole("combobox", { name: "Go to" })).toBeTruthy();
+    press();
+    expect(screen.queryByRole("combobox", { name: "Go to" })).toBeNull();
+    cleanup();
+    open("/redwater/run");
+    await screen.findByTestId("run");
+    press();
+    expect(screen.getByRole("combobox", { name: "Go to" })).toBeTruthy();
+  });
+
+  it("isn't on the players' guide", async () => {
+    open("/players");
+    await screen.findByTestId("players");
+    press();
+    expect(screen.queryByRole("combobox", { name: "Go to" })).toBeNull();
   });
 });

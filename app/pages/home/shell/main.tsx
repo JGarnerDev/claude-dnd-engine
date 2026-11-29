@@ -1,6 +1,6 @@
 // Entry for the DM pages: one app, routed by shell/routes.tsx, over the live
 // campaign graph (virtual:campaign-data, backed by the Python extractor). The
-// runner and the player guides load their own data when first opened.
+// runner, the player guides and the entity index load when first needed.
 
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
@@ -16,6 +16,8 @@ const pages: Pages = {
   Timeline: (props) => <TimelineView data={data} {...props} />,
   run: () => import("./RunPage.js"),
   players: () => import("./PlayersPage.js"),
+  entity: () => import("./EntityPage.js"),
+  entities: () => import("virtual:entity-index").then((m) => m.default),
 };
 
 const router = createBrowserRouter(appRoutes(campaignsOf(data), pages));

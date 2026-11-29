@@ -6,7 +6,10 @@
 //   /<campaign>/timeline/tracks  the campaign tracks, under the top bar
 //   /<campaign>/run[/<n>]      the Table view: the session runner (session n, or
 //                              the default one), full screen
+//   /<campaign>/<kind>/<slug>  an entity's page, under the top bar
 //   /players[/<pc>]            the Players view: the player guides, no DM chrome
+//
+// Ctrl+K (⌘K) opens the palette on every page under a campaign.
 //
 // Pages come in through `pages`, so tests can route without the virtual data
 // modules the real pages import.
@@ -14,6 +17,7 @@
 import type { ComponentType } from "react";
 import { Box, Column, EmptyState } from "jeff-ui";
 import {
+  data,
   isRouteErrorResponse,
   Navigate,
   Outlet,
@@ -26,6 +30,8 @@ import {
 import type { View } from "../TimelineView.js";
 import { type Campaign, defaultCampaign } from "./campaigns.js";
 import { CampaignContext, useCampaign } from "./CampaignContext.js";
+import { type EntityIndex, type EntityTable, entityTable } from "./entities.js";
+import { PaletteProvider } from "./Palette.js";
 import { RouteLink } from "./RouteLink.js";
 import { TopBar } from "./TopBar.js";
 
@@ -42,9 +48,20 @@ export interface Pages {
   Timeline: ComponentType<TimelineProps>;
   run: LazyPage;
   players: LazyPage;
+  entity: LazyPage;
+  // Every entity, for the palette and the entity pages.
+  entities: () => Promise<EntityIndex>;
 }
 
 export function appRoutes(campaigns: Campaign[], pages: Pages): RouteObject[] {
+  let table: Promise<EntityTable> | undefined;
+  const loadTable = () => (table ??= pages.entities().then(entityTable));
+  const loadEntity: LoaderFunction = async ({ params }) => {
+    const t = await loadTable();
+    const entry = t.bySlug(params.kind ?? "", params.slug ?? "");
+    if (!entry) throw data(null, { status: 404 });
+    return { table: t, entry };
+  };
   return [
     {
       errorElement: <RouteError campaigns={campaigns} />,
@@ -57,7 +74,7 @@ export function appRoutes(campaigns: Campaign[], pages: Pages): RouteObject[] {
         { path: "/players/:pc", lazy: pages.players },
         {
           path: "/:campaign",
-          element: <CampaignRoute campaigns={campaigns} />,
+          element: <CampaignRoute campaigns={campaigns} loadEntities={loadTable} />,
           children: [
             { index: true, element: <Navigate replace to="timeline" /> },
             {
@@ -71,6 +88,7 @@ export function appRoutes(campaigns: Campaign[], pages: Pages): RouteObject[] {
                   path: "timeline/tracks",
                   element: <TimelinePage Timeline={pages.Timeline} view="tracks" />,
                 },
+                { path: ":kind/:slug", loader: loadEntity, lazy: pages.entity },
               ],
             },
             { path: "run", lazy: pages.run },
@@ -84,13 +102,21 @@ export function appRoutes(campaigns: Campaign[], pages: Pages): RouteObject[] {
   ];
 }
 
-function CampaignRoute({ campaigns }: { campaigns: Campaign[] }) {
+function CampaignRoute({
+  campaigns,
+  loadEntities,
+}: {
+  campaigns: Campaign[];
+  loadEntities: () => Promise<EntityTable>;
+}) {
   const { campaign: id } = useParams();
   const current = campaigns.find((c) => c.id === id);
   if (!current) return <NotFound campaigns={campaigns} />;
   return (
     <CampaignContext value={{ campaigns, current }}>
-      <Outlet />
+      <PaletteProvider loadEntities={loadEntities}>
+        <Outlet />
+      </PaletteProvider>
     </CampaignContext>
   );
 }

@@ -11,3 +11,10 @@ declare module "virtual:player-guides" {
   const files: GuideFile[];
   export default files;
 }
+
+// Ambient type for the palette's and entity pages' index, supplied by entity-index-plugin.
+declare module "virtual:entity-index" {
+  import type { EntityIndex } from "./shell/entities.js";
+  const index: EntityIndex;
+  export default index;
+}

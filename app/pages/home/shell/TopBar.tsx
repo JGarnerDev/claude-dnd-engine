@@ -1,17 +1,21 @@
 // The DM pages' top bar: the campaign's name (back to its home), the campaign
-// switcher, and the way into the Table and Players views. Later phases add the
-// trail and the Ctrl+K search here.
+// switcher, the Ctrl+K search, and the way into the Table and Players views. A
+// later phase adds the trail here.
 
-import { Row, Select } from "jeff-ui";
+import { Button, Kbd, Row, Select } from "jeff-ui";
 import { useLocation, useNavigate } from "react-router";
 import { switchCampaign } from "./campaigns.js";
 import { useCampaign } from "./CampaignContext.js";
+import { usePaletteOpener } from "./Palette.js";
 import { RouteLink } from "./RouteLink.js";
+
+const MAC = typeof navigator !== "undefined" && /Mac|iP(hone|ad)/.test(navigator.platform);
 
 export function TopBar() {
   const { campaigns, current } = useCampaign();
   const { pathname } = useLocation();
   const navigate = useNavigate();
+  const openPalette = usePaletteOpener();
   return (
     <Row justify="between" align="center" gap={3} className="shell-topbar">
       <Row align="center" gap={3}>
@@ -29,6 +33,9 @@ export function TopBar() {
         )}
       </Row>
       <Row align="center" gap={2}>
+        <Button variant="ghost" onClick={openPalette} aria-keyshortcuts="Control+K Meta+K">
+          Search <Kbd>{MAC ? "⌘K" : "Ctrl K"}</Kbd>
+        </Button>
         <RouteLink to={`/${current.id}/run`} variant="button">
           Run session
         </RouteLink>

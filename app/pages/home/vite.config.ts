@@ -7,7 +7,8 @@
 // One page app, routed by shell/routes.tsx: /<campaign>/timeline[/tracks] the
 // timeline, /<campaign>/run[/<n>] the session runner (session/, fetched from the
 // session-data plugin's /__session), /players[/<pc>] the player guides (player/,
-// fed by the player-guides plugin).
+// fed by the player-guides plugin), /<campaign>/<kind>/<slug> an entity's page
+// (its list from the entity-index plugin; Ctrl+K searches it).
 // No build step: these pages are a local DM tool, served only by this dev server.
 
 import { fileURLToPath } from "node:url";
@@ -18,6 +19,7 @@ import { optimizeDeps, reactCompiler } from "../../react-compiler";
 import { campaignData } from "./campaign-data-plugin";
 import { sessionData } from "./session-data-plugin";
 import { playerGuides } from "./player-guide-plugin";
+import { entityIndex } from "./entity-index-plugin";
 
 const here = dirname(fileURLToPath(import.meta.url)); // app/pages/home
 const repoRoot = resolve(here, "..", "..", ".."); // up out of app/pages/home to the campaign repo root
@@ -30,6 +32,7 @@ export default defineConfig({
     campaignData(repoRoot),
     sessionData(repoRoot),
     playerGuides(repoRoot),
+    entityIndex(repoRoot),
   ],
   optimizeDeps,
   server: {
