@@ -9,7 +9,8 @@
 //   /<campaign>/<kind>/<slug>  an entity's page, under the top bar
 //   /players[/<pc>]            the Players view: the player guides, no DM chrome
 //
-// Ctrl+K (⌘K) opens the palette on every page under a campaign.
+// Ctrl+K (⌘K) opens the palette on every page under a campaign. The DM pages put
+// themselves on the trail, shown under the top bar (Trail.tsx).
 //
 // Pages come in through `pages`, so tests can route without the virtual data
 // modules the real pages import.
@@ -34,6 +35,7 @@ import { type EntityIndex, type EntityTable, entityTable } from "./entities.js";
 import { PaletteProvider } from "./Palette.js";
 import { RouteLink } from "./RouteLink.js";
 import { TopBar } from "./TopBar.js";
+import { Trail, TrailProvider, useTrailStep } from "./Trail.js";
 
 type LazyPage = () => Promise<{ Component: ComponentType; loader?: LoaderFunction }>;
 
@@ -114,19 +116,25 @@ function CampaignRoute({
   if (!current) return <NotFound campaigns={campaigns} />;
   return (
     <CampaignContext value={{ campaigns, current }}>
-      <PaletteProvider loadEntities={loadEntities}>
-        <Outlet />
-      </PaletteProvider>
+      <TrailProvider>
+        <PaletteProvider loadEntities={loadEntities}>
+          <Outlet />
+        </PaletteProvider>
+      </TrailProvider>
     </CampaignContext>
   );
 }
 
-// The DM pages: the top bar over a page that fills the rest of the window.
+// The DM pages: the top bar and the trail over a page that fills the rest of the
+// window.
 function DmLayout() {
   return (
     <Column fill className="shell-layout">
       <Box padding={3} className="shell-header">
-        <TopBar />
+        <Column gap={2}>
+          <TopBar />
+          <Trail />
+        </Column>
       </Box>
       <Column grow className="shell-page">
         <Outlet />
@@ -136,13 +144,15 @@ function DmLayout() {
 }
 
 const TAB_PATHS: Record<View, string> = { world: "timeline", tracks: "timeline/tracks" };
+const TAB_LABELS: Record<View, string> = { world: "Timeline", tracks: "Campaign tracks" };
 
 function TimelinePage({ Timeline, view }: { Timeline: Pages["Timeline"]; view: View }) {
   const { current } = useCampaign();
   const navigate = useNavigate();
+  useTrailStep(TAB_LABELS[view]);
   return (
     <>
-      <title>{`${current.label} · Timeline`}</title>
+      <title>{`${current.label} · ${TAB_LABELS[view]}`}</title>
       <Timeline
         world={current.world}
         view={view}

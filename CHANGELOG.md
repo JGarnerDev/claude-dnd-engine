@@ -6,6 +6,17 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versioning rules
 
 The version in [`VERSION`](./VERSION) always matches the top entry below.
 
+## [0.124.0] — 2026-11-28
+
+### Added
+
+- On an entity page, a wikilink is a real link to its page: a plain click peeks at it in a drawer over the page (its links peek too), the peek's Open page goes there, and Ctrl or middle click opens it in a new tab. Escape, Close or going to another page shuts the peek.
+- A trail under the top bar keeps the last six pages of the current campaign; clicking an earlier one cuts the trail back to it. The browser's Back works as before.
+
+### Changed
+
+- The Campaign tab's browser title says "Campaign tracks", not "Timeline".
+
 ## [0.123.0] — 2026-11-28
 
 ### Added

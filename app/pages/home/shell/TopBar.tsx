@@ -1,6 +1,6 @@
 // The DM pages' top bar: the campaign's name (back to its home), the campaign
-// switcher, the Ctrl+K search, and the way into the Table and Players views. A
-// later phase adds the trail here.
+// switcher, the Ctrl+K search, and the way into the Table and Players views. The
+// trail sits under it (Trail.tsx).
 
 import { Button, Kbd, Row, Select } from "jeff-ui";
 import { useLocation, useNavigate } from "react-router";
