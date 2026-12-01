@@ -23,7 +23,7 @@ members:
   - "[[Barnaby Post]] (wears a dead courier's coat)"
 relates_to:
   - "[[The Blackmarket Guildsects]] (one of the sects)"
-  - "[[Choco La's Letter]] (carried for Shaw; he robbed the shipment)"
+  - "[[Cho'Cola's Letter]] (carried for Shaw; he robbed the shipment)"
 description: "The Blackmarket guildsect that carries things: a loose underground delivery system that runs through the whole world with an efficiency nobody can explain. Motto: Nothing stops the letters from getting through."
 ---
 
@@ -36,7 +36,7 @@ The Post is the guildsect that carries things: a loose, underground delivery sys
 - **Couriers** deliver by hand. Nobody sees them arrive: a letter is simply put into your hand by someone in a plain coat who is gone before you can ask a question.
 - **Their marks:** the FORWARD and RETURN TO SENDER stamps in [[The Rimefolk Maze|the maze]] are Post marks, and every Post seal carries a small closed envelope pressed into the wax.
 - **The one thing they never sell:** what they carry. In [[Cinto]], where every secret has a price, that makes the Post the only people nobody can buy. Archivist [[Ebling Mis]] would pay anything to learn how the Post works: a Forbidden secret, if anyone ever finds out.
-- **[[Shaw Proudfoot|Shaw]]'s letter:** Choco La handed it to Pip in [[The Buckle|the Buckle]] before [[The Yule Log|the Yule Log]] closed [[The Ice Bridge|the ice bridge]]. It was on its way to [[Shaw Proudfoot|Shaw]] when he and Harrow Bane's band robbed the Post's shipment, and he found his own name on it. He robbed his own mail.
+- **[[Shaw Proudfoot|Shaw]]'s letter:** Cho'Cola handed it to Pip in [[The Buckle|the Buckle]] before [[The Yule Log|the Yule Log]] closed [[The Ice Bridge|the ice bridge]]. It was on its way to [[Shaw Proudfoot|Shaw]] when he and Harrow Bane's band robbed the Post's shipment, and he found his own name on it. He robbed his own mail.
 - **Rolls:** knowing the Post exists, and that its couriers are real, is INT (History) DC 12, or automatic for anyone who has lived rough or worked on the wrong side of the law. Finding a drop in a new town takes asking the wrong sort of people: CHA (Persuasion) DC 15, or a Gossip secret.
 
 **[[Shaw Proudfoot|Shaw]] and the Post: a possible blacklisting.** The Post never forgets a robbed sack. Robbing one of its shipments, even riding with Bane's band and even for a letter addressed to himself, has put [[Shaw Proudfoot|Shaw]]'s name on a postmasters' list marked "under review." Whether he ends up blacklisted depends on how he handles it.
@@ -59,4 +59,4 @@ When the party learns about the guildsects, let one more sect surface: the one t
 
 the Post moves letters through the thin places between worlds. A letter slipped into one crack comes out of another. That would explain why Pip's letters to "the Claus" always reach the core, and why [[Aurelian Sellenor|the Archhierophant]] sometimes hears a faint rustle of paper in the static. Keep it or drop it.
 
-Related: [[The Buckle Post Office]], [[Pip Post]], [[Barnaby Post]], [[Choco La's Letter]]
+Related: [[The Buckle Post Office]], [[Pip Post]], [[Barnaby Post]], [[Cho'Cola's Letter]]

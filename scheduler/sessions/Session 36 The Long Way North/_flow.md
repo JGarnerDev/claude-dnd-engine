@@ -14,7 +14,7 @@ Legend: rust is combat · parchment is social · lantern-yellow diamond is a rea
 flowchart TD
   subgraph SC1["Scene 1 · Mara's office"]
     S36_01_RECAP["[-] S36_01_RECAP<br/>Previously on, and<br/>Shaw holds out the letter"]
-    S36_02_LETTER["[-] S36_02_LETTER<br/>Choco La's letter<br/>read aloud"]
+    S36_02_LETTER["[-] S36_02_LETTER<br/>Cho'Cola's letter<br/>read aloud"]
     S36_03_TONIGHT{"[-] S36_03_TONIGHT<br/>Go north tonight,<br/>or sleep first?"}
   end
 
@@ -50,7 +50,7 @@ flowchart TD
   end
 
   subgraph SC7["Scene 7 · The Last Fire"]
-    S36_19_CAL["[-] S36_19_CAL<br/>'Choco La's Shaw!'<br/>the tab and the stool"]
+    S36_19_CAL["[-] S36_19_CAL<br/>'Cho'Cola's Shaw!'<br/>the tab and the stool"]
     S36_20_WORD["[-] S36_20_WORD<br/>Word got<br/>here first"]
     S36_21_CATECHISM["[-] S36_21_CATECHISM<br/>Iggy plays<br/>the blank prayer book"]
     S36_22_WORRY{"[-] S36_22_WORRY<br/>Whose worry first?"}

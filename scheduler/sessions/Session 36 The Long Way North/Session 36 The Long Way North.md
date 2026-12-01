@@ -108,9 +108,9 @@ The party walks out of [[Mara Tull]]'s office into a late afternoon in [[Ashford
 
 - **Plant (post-mark):** the closed-envelope mark on the seal. It comes back on the pillow at the end of the night.
 
-#### S36_02_LETTER — Shaw reads Choco La's letter aloud
+#### S36_02_LETTER — Shaw reads Cho'Cola's letter aloud
 
-- **Handout:** Choco La's letter (the campaign doc, Shaw, Choco La and Hobbes). Give it to Tyler to read aloud, or read it for him.
+- **Handout:** Cho'Cola's letter (the campaign doc, Shaw, Cho'Cola and Hobbes). Give it to Tyler to read aloud, or read it for him.
 - **Say (Shaw):** let Tyler read it. If he'd rather not, read it in a voice that isn't Shaw's.
 - **When the party asks how he got it:** it's Tyler's story. Shaw found it in a sack of mail when Bane's band robbed a Post courier, with his own name on the front.
 - **Say (Mara Tull):** *"The Deorum Sanctum. That's the far north, past the ice. Pilgrims go there and come back quieter, if they come back."*
@@ -198,7 +198,7 @@ The party walks out of [[Mara Tull]]'s office into a late afternoon in [[Ashford
 
 ### Scene 4 — Captain Mallow's ship
 
-- **Summary:** the long sea leg. Mallow links the party to Choco La, her crew teaches them a song they'll need in the maze, and the sailors' talk plants the Pillars.
+- **Summary:** the long sea leg. Mallow links the party to Cho'Cola, her crew teaches them a song they'll need in the maze, and the sailors' talk plants the Pillars.
 - **Where:** a three-masted trader at a stone quay on the coast, then the open sea going north: grey water, then the first floating ice, then nights that barely get dark.
 - **Cast:** [[Hober Mallow]] · Hax · Pell Arno · the crew
 - **Enemies:** none
@@ -214,7 +214,7 @@ The party walks out of [[Mara Tull]]'s office into a late afternoon in [[Ashford
   - **Impression:** proud of her ship and sure of her sea.
 - **Say (Hober Mallow, to Shaw):** *"Shaw. You've his chin. Your brother sailed with me in the spring, a monk, and a little scholar with him in a red hat who never stopped talking. Your brother paid for two. Said you'd be along."*
 - **Shaw's passage is paid.** Everyone else pays 10 gp each to Cinto, or works it off.
-- **Payoff (hobbes):** the friend in the red hat, seen with Choco La.
+- **Payoff (hobbes):** the friend in the red hat, seen with Cho'Cola.
 
 #### S36_10_SHANTY — the crew teaches "The River Daughter"
 
@@ -346,19 +346,19 @@ The party walks out of [[Mara Tull]]'s office into a late afternoon in [[Ashford
 - **Trigger:** the Kerning drives them indoors.
 - **Map:** "Cinto - Town Buildings Grid".
 
-#### S36_19_CAL — "Choco La's Shaw!"
+#### S36_19_CAL — "Cho'Cola's Shaw!"
 
 - **Introduce:** [[Cal Mooney]], innkeeper of the Last Fire
   - **Look:** a huge bugbear in a flour-dusted apron, arms already open.
   - **Sound:** a big booming laugh, warm all the way through.
   - **Impression:** he hugs first and asks later.
-- **Say (Cal Mooney, to Shaw):** *"Choco La's Shaw! He said you'd come!"* He hugs Shaw off the floor, then produces a slate: *"He left a tab. Three gold, four silver. Said family would settle up."*
+- **Say (Cal Mooney, to Shaw):** *"Cho'Cola's Shaw! He said you'd come!"* He hugs Shaw off the floor, then produces a slate: *"He left a tab. Three gold, four silver. Said family would settle up."*
 - **Say (Cal Mooney, to Iggy):** *"And you. The viol player who got Ashford through a bad night. I kept you a stool."* The stool by the fire has a sign: RESERVED FOR THE VIOL PLAYER.
 
 #### S36_20_WORD — word got here first
 
-- **Pick two or three** from the campaign doc's "Word got here first" and "Shaw: Choco La got here first" sections, by who's at the table. A good pair: a sailor from Mallow's crew steering well clear of Luci near the lamps, and a pilgrim humming one of Iggy's songs wrong.
-- **Choice (Shaw), if it comes up:** settle Choco La's tab (3 gp 4 sp), or leave it for his brother.
+- **Pick two or three** from the campaign doc's "Word got here first" and "Shaw: Cho'Cola got here first" sections, by who's at the table. A good pair: a sailor from Mallow's crew steering well clear of Luci near the lamps, and a pilgrim humming one of Iggy's songs wrong.
+- **Choice (Shaw), if it comes up:** settle Cho'Cola's tab (3 gp 4 sp), or leave it for his brother.
 
 #### S36_21_CATECHISM — Iggy plays, and Cal hands him a prayer book
 
@@ -386,7 +386,7 @@ The Unfinished Catechism (a blank prayer book, uncommon, no attunement)
 - **When:** Shaw goes up to his room.
 - **Private (Shaw):** what's on his pillow.
   - **The message:** On your pillow there's an envelope with your name on it. Inside there's nothing at all, only a stamp across the paper in red: RETURN TO SENDER. The seal on the back is a small closed envelope pressed into the wax, the same as the one on your brother's letter.
-- **Payoff (post-mark):** the closed-envelope mark on Choco La's letter.
+- **Payoff (post-mark):** the closed-envelope mark on Cho'Cola's letter.
 - **What it means (DM-only):** the Post knows who robbed its mail. Shaw is "under review" (the campaign doc, Shaw and the Post). Don't explain it. End the session on it.
 
 ## NPC Quick-Reference
@@ -400,13 +400,13 @@ The Unfinished Catechism (a blank prayer book, uncommon, no attunement)
 ### [[Hober Mallow]]
 
 - **Motivation:** get her ship and her passengers to Cinto in one piece.
-- **Knows:** Choco La and Hobbes sailed with her in the spring; the lights under the ice; Haftimin's name, which she won't say twice.
+- **Knows:** Cho'Cola and Hobbes sailed with her in the spring; the lights under the ice; Haftimin's name, which she won't say twice.
 - **Voice:** salty and gravelly, measures everything in tides. "The sea always tells you something. You just have to listen."
 
 ### [[Cal Mooney]]
 
 - **Motivation:** feed everyone, and find out why the Matron stopped writing.
-- **Knows:** Choco La came through and talked about Shaw the whole time; the Matron always writes; Iggy's songs from Ashford.
+- **Knows:** Cho'Cola came through and talked about Shaw the whole time; the Matron always writes; Iggy's songs from Ashford.
 - **Voice:** big, booming, endlessly warm. "Sit down, you look frozen. Soup's on me."
 
 ### Hax (Mallow's cook)
@@ -437,7 +437,7 @@ The Unfinished Catechism (a blank prayer book, uncommon, no attunement)
 
 - **Land it with the pillow.** Send Tyler the private message, then say nothing else. Let the table ask.
 - **Leave unresolved:** what the Beam crack was, who sent the empty letter, and whose worry they'll follow in the morning.
-- **One thing answered first:** Choco La really was here, and Cal knew him.
+- **One thing answered first:** Cho'Cola really was here, and Cal knew him.
 
 ## Approaching Entities
 

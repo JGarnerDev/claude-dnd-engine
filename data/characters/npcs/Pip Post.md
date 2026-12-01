@@ -35,7 +35,7 @@ Runs [[The Buckle Post Office]] with his adopted brother [[Barnaby Post]]. Motto
 
 - **Gift:** [[Return-Receipt Parcel]] (deliver a lost letter found in the maze, or help Barnaby finish a delivery he's been avoiding).
 
-Postmaster of the Buckle branch of [[The Post]], the Blackmarket guildsect that delivers anything anywhere. He handed Choco La's letter to the Post's best courier.
+Postmaster of the Buckle branch of [[The Post]], the Blackmarket guildsect that delivers anything anywhere. He handed Cho'Cola's letter to the Post's best courier.
 
 ## How they speak
 

@@ -84,4 +84,4 @@ Mimics disguised as presents, which attack anyone who tries to open them or who 
 
 ## If he is Hobbes (DM-only)
 
-One of two possibilities Ben can pick: [[Hobbes]], the halfling scholar Choco La waited for in the Buckle, sat by the fissure at the core, and the light leaking from the crack in reality soaked into him while the loop held him still. One day, lived a thousand times over, became a thousand years. See [[Hobbes]] for both possibilities, the clues and how it plays at the core.
+One of two possibilities Ben can pick: [[Hobbes]], the halfling scholar Cho'Cola waited for in the Buckle, sat by the fissure at the core, and the light leaking from the crack in reality soaked into him while the loop held him still. One day, lived a thousand times over, became a thousand years. See [[Hobbes]] for both possibilities, the clues and how it plays at the core.

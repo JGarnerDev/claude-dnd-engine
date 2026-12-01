@@ -49,7 +49,7 @@ This is where Jeff's Redwater stopped, and where your first session picks up. Ev
 
 ### 1. Opening the letter
 
-The first thing at the table: [[Shaw Proudfoot|Shaw]] breaks the seal and reads Choco La's letter aloud (the handout is in [[Shaw Proudfoot|Shaw]], Choco La and [[Hobbes]], in the Overview). It's from a long-lost half-brother, it says something is happening far to the north at the [[Deorum Ostium|Deorum Sanctum]], and it asks [[Shaw Proudfoot|Shaw]] to come and find him by Midwinter. The reward that makes the party go is Tyler's and yours to settle; [[Shaw Proudfoot|Shaw]]'s "family, family, family" may be reason enough for him, and the rest of the party has plenty of reasons to be anywhere but [[Ashford]].
+The first thing at the table: [[Shaw Proudfoot|Shaw]] breaks the seal and reads Cho'Cola's letter aloud (the handout is in [[Shaw Proudfoot|Shaw]], Cho'Cola and [[Hobbes]], in the Overview). It's from a long-lost half-brother, it says something is happening far to the north at the [[Deorum Ostium|Deorum Sanctum]], and it asks [[Shaw Proudfoot|Shaw]] to come and find him by Midwinter. The reward that makes the party go is Tyler's and yours to settle; [[Shaw Proudfoot|Shaw]]'s "family, family, family" may be reason enough for him, and the rest of the party has plenty of reasons to be anywhere but [[Ashford]].
 
 - **Choice (party):** go north with [[Shaw Proudfoot|Shaw]], now. Every hour they wait is an hour closer to the reeve.
 
@@ -199,18 +199,18 @@ From Jeff's villain ideas for [[Iggy]], scored by you. Small touches only: nothi
 - **The Archivist with the ledger** (5, optional here): among the Knowledge Bank's lots, [[Ebling Mis|Mis]] has "Item 4473: a page in an unknown script, appraised Rare (100 gp)." [[Iggy]] recognises his own world's script. Who brought it in, [[Ebling Mis|Mis]] won't say: that's another secret, and it costs more.
 - **The Patron Who Won't Die** (5): comes in through the Blackmarket Guildsects and [[The Iron Leviathan|the Iron Leviathan]]'s hull (see The Post and the Blackmarket Guildsects, in the Overview).
 
-#### Shaw: Choco La got here first
+#### Shaw: Cho'Cola got here first
 
-Choco La came through [[Cinto]] on his way north and talked about his little half-brother the whole time. Nobody has heard of Shaw the adventurer, but everyone has heard of Shaw the little brother. It's all Choco La's version, and Shaw can deny any of it.
+Cho'Cola came through [[Cinto]] on his way north and talked about his little half-brother the whole time. Nobody has heard of Shaw the adventurer, but everyone has heard of Shaw the little brother. It's all Cho'Cola's version, and Shaw can deny any of it.
 
-- **[[Cal Mooney]]:** "Choco La's Shaw! He said you'd come!" A hug, then a slate: Choco La's bar tab, 3 gp 4 sp. "He said family would settle up."
-- **Archivist [[Ebling Mis]]** bought a story from Choco La to pay his fare north: "Item 4472: an embarrassing story concerning one Shaw, halfling. Gossip, 3 gp." Shaw can buy it back for 5 gp before it spreads. If he doesn't, all of [[Cinto]] knows about the butter churn by evening.
-- **[[Kissoon|Old Kissoon]]** greets Shaw with a riddle Choco La left him: "What follows his brother everywhere and never catches up?" (A little brother.) If Shaw gives him a new riddle back, [[Kissoon]] tells him what a halfling in a red hat asked him a week later: "Where is the oldest door?" (That was [[Hobbes]].)
-- **[[Mendelson Shape]]** has a deposit box in Shaw's name, opened by Choco La "for when he comes." Inside: a pair of very thick socks and a note: "Told you you'd need these. —C"
+- **[[Cal Mooney]]:** "Cho'Cola's Shaw! He said you'd come!" A hug, then a slate: Cho'Cola's bar tab, 3 gp 4 sp. "He said family would settle up."
+- **Archivist [[Ebling Mis]]** bought a story from Cho'Cola to pay his fare north: "Item 4472: an embarrassing story concerning one Shaw, halfling. Gossip, 3 gp." Shaw can buy it back for 5 gp before it spreads. If he doesn't, all of [[Cinto]] knows about the butter churn by evening.
+- **[[Kissoon|Old Kissoon]]** greets Shaw with a riddle Cho'Cola left him: "What follows his brother everywhere and never catches up?" (A little brother.) If Shaw gives him a new riddle back, [[Kissoon]] tells him what a halfling in a red hat asked him a week later: "Where is the oldest door?" (That was [[Hobbes]].)
+- **[[Mendelson Shape]]** has a deposit box in Shaw's name, opened by Cho'Cola "for when he comes." Inside: a pair of very thick socks and a note: "Told you you'd need these. —C"
 - **[[Malingo]]** has a coat on the rack in Shaw's size. "Your brother ordered it and paid half." Shaw pays the other 5 gp, or haggles.
-- **[[Nurse Dors]]** patched up Choco La after he did a handstand on the harbor wall in a gale. "He talked about you the whole time. You were the sensible one, he said."
-- **Captain [[Hober Mallow]]** ferried Choco La north. "Meditated on the bow the whole way, in the spray. Didn't blink." She won't take Shaw's fare: "Your brother paid for two. Said you'd be along."
-- **Selling the letter:** to [[Ebling Mis|Mis]], [[Choco La's Letter|Choco La's letter]] is a Rare secret (100 gp), because it says where a pilgrim tunnel really ends. If Shaw sells it, it spreads like any sold secret.
+- **[[Nurse Dors]]** patched up Cho'Cola after he did a handstand on the harbor wall in a gale. "He talked about you the whole time. You were the sensible one, he said."
+- **Captain [[Hober Mallow]]** ferried Cho'Cola north. "Sat on the bow the whole way, in the spray, asking my crew about the iron ship's gold. Didn't blink." She won't take Shaw's fare: "Your brother paid for two. Said you'd be along."
+- **Selling the letter:** to [[Ebling Mis|Mis]], [[Cho'Cola's Letter|Cho'Cola's letter]] is a Rare secret (100 gp), because it says where a pilgrim tunnel really ends. If Shaw sells it, it spreads like any sold secret.
 
 ## Choices
 
