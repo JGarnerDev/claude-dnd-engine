@@ -107,6 +107,38 @@ affinity:               # Per-target liking, integer -10..+10; see meta/affinity
   - "[[Character Name]] (n)"
 level_confirmed:        # Last played session the level was checked at (stamp); see
                         # scripts/party-status.py.
+abilities: 
+  str: 10
+  dex: 10
+  con: 10
+  int: 10
+  wis: 10
+  cha: 10
+                        # The six ability scores from the character sheet; checked with the level
+                        # (`level_confirmed`). The player guide draws them as a radar chart.
+skills: {}              # All 18 skill modifiers from the character sheet, proficiency and expertise
+                        # included; checked with the level (`level_confirmed`). The player guide
+                        # draws them as a radar chart grouped by ability.
+ac: 10                  # Armor class from the character sheet, in the PC's usual gear; checked with
+                        # the level (`level_confirmed`). The player guide shows it under the
+                        # abilities chart.
+saves: 
+  str: 0
+  dex: 0
+  con: 0
+  int: 0
+  wis: 0
+  cha: 0
+                        # The six saving throw modifiers from the character sheet, proficiency
+                        # included; checked with the level (`level_confirmed`). The player guide
+                        # shows them under the abilities chart.
+spellcasting: 
+  cha: "DC 13, +5"  # Spell save DC and spell attack modifier per casting ability, as
+                                   # the sheet prints them, keyed by ability ("DC 13, +5"; the DC is
+                                   # always the attack + 8). One entry per ability the PC casts with
+                                   # (Warlock CHA plus Magic Initiate WIS); leave it out for a
+                                   # non-caster. Monk focus DCs don't go here. The player guide
+                                   # shows them beside AC.
 spotlight: normal       # low = tactics-first player, never flagged overdue
                         # (meta/character-focus.md).
 spotlight_hooks:        # Queryable backstory, values and goal material that /session surfaces; each

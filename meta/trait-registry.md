@@ -47,6 +47,7 @@ Used during elaboration drafting to prevent slot collisions within each entity t
 - [[The Monks of the Ostium]] — stewards of every faith; keep the door, not the key
 - [[The Order of the Burrow]] — silly groundhog cult that is accidentally right
 - [[The Knowledge Bank]] — Cinto guild that banks secrets like gold
+- [[The Absolvers]] — gentle cult of endings; burns names so dead rest
 
 ## Locations
 
@@ -73,3 +74,5 @@ Used during elaboration drafting to prevent slot collisions within each entity t
 - [[Wick]] — guild-sanctioned hunter using raiders as cover
 - [[Nella]] — debt-collared marksman working off a notched tally
 - [[Groundhog Claus]] — misunderstood groundhog looping a thousand years, guarding against spring
+- [[The Nul|Nul]] — faceless hunger outside being; unmaking as mercy
+- [[Farzrig]] — bent primordial balancer turned rider; eats what lingers

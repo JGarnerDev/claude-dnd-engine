@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """session-cards.py -- extract one planned session as JSON for the session runner page.
-consumers: .claude/commands/review.md, app/pages/home/session-data-plugin.ts
+consumers: .claude/commands/review.md, app/pages/home/session-data-plugin.ts,
+  app/pages/home/entity-index-plugin.ts (--entities), scripts/campaign-home.py (fm_string)
 -- update those if usage, flags, or output shape change.
 
 Reads a session folder in scheduler/sessions/ -- the written plan (`Session NN Name.md`)
 and its flow chart (`_flow.md`) -- and emits the JSON the session runner
-(app/pages/home/session.html, `npm --prefix app run app` -> /session.html) shows scene by scene, step by step.
+(app/pages/home/session/, `npm --prefix app run app` -> /<campaign>/run) shows scene by scene, step by step.
 The page itself reads each scene's header bullets and the `## Combatants` stat blocks out of
 `scenes[].md` and `sections`, so they need no fields of their own here:
 
@@ -49,6 +50,8 @@ never read -- they are not canon.
 
 Usage: python scripts/session-cards.py [--session <folder name or session number>] [--root <repo root>]
   With no --session, picks the planned session with the earliest planned_date that has a _flow.md.
+       python scripts/session-cards.py --entities [--root <repo root>]
+  Prints only {root, entities} (the shape above), for the app's Ctrl+K palette and entity pages.
 """
 
 import argparse
@@ -375,8 +378,15 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--session")
     ap.add_argument("--root", default=str(ROOT))
+    ap.add_argument("--entities", action="store_true", help="print only {root, entities}")
     args = ap.parse_args()
     root = Path(args.root)
+    if args.entities:
+        if args.session:
+            ap.error("--entities takes no --session")
+        index = {"root": root.resolve().as_posix(), "entities": entity_index(root)}
+        print(json.dumps(index, ensure_ascii=False))
+        return
 
     folder = pick_session(root, args.session)
     plan = plan_file(folder)

@@ -15,6 +15,42 @@ background: "Entertainer"
 homeland: "[[Threnai]]"
 level: 5
 level_confirmed: 35
+abilities:
+  str: 10
+  dex: 15
+  con: 15
+  int: 10
+  wis: 14
+  cha: 18
+skills:
+  athletics: 1
+  acrobatics: 5
+  sleight_of_hand: 3
+  stealth: 3
+  arcana: 1
+  history: 1
+  investigation: 1
+  nature: 1
+  religion: 1
+  animal_handling: 3
+  insight: 3
+  medicine: 3
+  perception: 3
+  survival: 3
+  deception: 5
+  intimidation: 7
+  performance: 10
+  persuasion: 10
+ac: 17
+saves:
+  str: 0
+  dex: 5
+  con: 2
+  int: 0
+  wis: 2
+  cha: 7
+spellcasting:
+  cha: "DC 15, +7"
 # Roll20 sheet (2026-10-05) is the mechanical source of truth.
 character_sheet: "Roll20 — Iggadron \"Iggy\" Wallaed (Bard 3 Valor / Paladin 2 from Session 30)"
 aliases:
@@ -28,6 +64,8 @@ relates_to:
 enemies:
   - "[[The Correctors]] (death-denial cult that destroyed his home plane)"
   - "[[The First Corrector]] (ideological architect, fate unknown)"
+  - "[[The Nul|Nul]] (DM-only: shared late-game enemy with Luci)"
+  - "[[Farzrig]] (DM-only: what came up the road at Caelion's bridge)"
 affinity:
   - "[[Bosco]] (4)"
   - "[[Davian Martikov]] (1)"
@@ -59,7 +97,7 @@ spotlight_hooks:
     status: open
   - hook: "Meet the grief society: talk first, fight when something comes back wrong"
     status: open
-  - hook: "A secret he shares with Luci, and no one else (confirmed by Jeff 2026-10-25; his party wish; what it is, open)"
+  - hook: "A secret he shares with Luci, and no one else (confirmed by Jeff 2026-10-25; his party wish; decided 2026-11-27, DM-only, see [[The Nul|Nul]])"
     status: open
 
 description: "Jeff's PC. Gruff but light-hearted soldier-bard with copper-red Aasimar features. Refugee of the destroyed plane Threnai, guided by the diminished god Sah."
@@ -153,6 +191,8 @@ It went to an old woman in a back room of the central city, whose name he can't 
 On the way back, about a hundred paces of road had stopped being finished: grass without blades, trees without bark, footsteps without sound, his own hands like an abandoned sketch. He hummed the whole way across, because it felt like the only thing keeping him drawn in. He never told anyone. It was an early crack from the Correctors' ritual, though he can't name it.
 
 > **DM-only:** Iggy has started to suspect the order was the plan for the Failed Intervention (Tier 3). If so, he carried it there himself.
+>
+> **DM-only (Jeff and Paul, 2026-11-27):** It was. The order was Sah's summons to [[Farzrig]], an old balancing power set on the first Returned, already bent into the herald of [[The Nul|Nul]]. The blank road was not the Correctors' ritual: it was Farzrig's touch, the world going unfinished where it had fed. Iggy hummed his way across the edge of the void, and that is half of the secret he shares with [[Luci]] (see [[The Nul|Nul]], The Shared Secret).
 
 ### Memory Reveal (3 Tiers)
 
@@ -209,6 +249,8 @@ She fought with a long spear and a tower shield and never gave ground. In the wa
 
 Her fall is blurred. On the last day she waved him across without the joke. From the far bank he saw her plant the shield as something came up the road behind him. He doesn't remember what it was, or whether the bridge held. He never crossed back.
 
+> **DM-only (Jeff and Paul, 2026-11-27):** What came up the road was [[Farzrig]], answering the order Iggy had just delivered. Caelion stood in front of it so he could get clear. Whether she was eaten whole or left as something unfinished stays open.
+
 His song for her is "The Count at the River Gate," a marching tune counted like soldiers over the bridge, one name added each verse:
 
 > *One for the runner, two for the wall,*
@@ -249,29 +291,29 @@ What Jeff wants for Iggy this season, from the 2026-10-13 handout. These are wis
 
 ## Character Sheet (Roll20)
 
-Bard 3 (College of Valor) / Paladin 1 · Protector Aasimar *(sheet as ingested; now Paladin 2 from Session 30, re-ingest the Roll20 sheet for the new numbers)* · Entertainer · Chaotic Good · Medium.
+Bard 3 (College of Valor) / Paladin 2 · Aasimar *(sheet re-ingested 2026-11-25)* · Entertainer · Chaotic Good · Medium.
 
-- **Defenses:** AC 16 (hide armor + shield), HP 32, Hit Dice 3d8 + 1d10, initiative +2, passive Perception 13. Resistant to radiant and necrotic damage.
-- **Ability scores:** STR 10, DEX 15 (save +4), CON 15, INT 10, WIS 14, CHA 18 (save +6).
-- **Skills:** Performance +8, Persuasion +8, Deception +5, Intimidation +5, Acrobatics +4; Jack of All Trades on the rest.
-- **Spellcasting:** CHA; save DC 14, spell attack +6. Slots: 4 × 1st, 2 × 2nd.
+- **Defenses:** AC 17 (hide armor + shield + Defense), HP 40, Hit Dice 3d8 + 2d10, initiative +2, passive Perception 13. Resistant to radiant and necrotic damage.
+- **Ability scores:** STR 10, DEX 15 (save +5), CON 15, INT 10, WIS 14 (save +5), CHA 18 (save +7).
+- **Skills:** Performance +10, Persuasion +10, Intimidation +7, Deception +5, Acrobatics +5; Jack of All Trades on the rest.
+- **Spellcasting:** CHA; save DC 15, spell attack +7. Slots: 4 × 1st, 3 × 2nd.
 - **Senses:** Darkvision 60 ft (Aasimar). The sheet's darkvision field reads 0, a sheet error that Jeff confirmed on 2026-10-05.
-- **Languages:** Common.
+- **Languages:** Common, Celestial, Draconic (chosen 2026-11-25). Celestial is a 2024 Rare language, which an origin normally can't grant: confirm with DM.
 - **Proficiencies:** simple and martial weapons; light and medium armor, shields; lute, bagpipes, viol.
 
 ### Spells
 
 - **Cantrips:** Minor Illusion, Vicious Mockery, Light.
-- **1st:** Dissonant Whispers, Bless, Charm Person, Healing Word, Faerie Fire, Command, Searing Smite (Paladin).
+- **1st:** Dissonant Whispers, Bless, Charm Person, Healing Word, Faerie Fire, Command, Divine Smite and Searing Smite (Paladin).
 - **2nd:** Heat Metal.
 
 ### Features
 
-- **Bard:** Bardic Inspiration (d6, CHA-mod uses; Valor lets it add to weapon damage or AC), Expertise, Jack of All Trades, Song of Rest.
-- **Paladin:** Lay On Hands (5-HP pool), Weapon Mastery (Longsword — Sap, Whip — Slow).
-- **Protector Aasimar — Radiant Soul:** once per long rest, luminous wings for 1 minute, 30 ft flight, extra radiant damage equal to his level once per turn.
+- **Bard:** Bardic Inspiration (d6, CHA-mod uses; Valor lets it add to weapon damage or AC), Expertise, Jack of All Trades. (Song of Rest is a 2014 feature; it isn't in the 2024 bard, and the sheet still lists it.)
+- **Paladin:** Lay On Hands (10-HP pool), Paladin's Smite (one free Divine Smite per long rest), Fighting Style (Defense), Weapon Mastery (Rapier — Vex for Oathcaller, Kusarigama — Topple, a homebrew reach weapon pending DM approval; set 2026-11-25).
+- **Aasimar (2024): Celestial Revelation:** once per long rest, as a bonus action, transforms for 1 minute: once per turn +3 radiant (his proficiency bonus) on a damaging attack or spell, and one form per use, Heavenly Wings (fly at his speed), Inner Radiance or Necrotic Shroud. The sheet still names the 2014 Protector's Radiant Soul. Also Light Bearer (the Light cantrip).
 - **Healing Hands** (1/long rest) and **Shazzam** (1/long rest — see Abilities).
-- **Feat:** Lucky (3 luck points).
+- **Feats:** Lucky (3 luck points), Defense (+1 AC in armor, from the Paladin Fighting Style).
 
 ### Gear
 

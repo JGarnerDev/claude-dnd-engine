@@ -21,6 +21,42 @@ class: "Sorcerer (Shadow Magic)"
 # at a time at DM-chosen moments; Halsby is still 4 after his first session (Session 29).
 level: 5
 level_confirmed: 35
+abilities:
+  str: 10
+  dex: 14
+  con: 14
+  int: 8
+  wis: 12
+  cha: 17
+skills:
+  athletics: 0
+  acrobatics: 2
+  sleight_of_hand: 2
+  stealth: 2
+  arcana: 1
+  history: -1
+  investigation: -1
+  nature: -1
+  religion: -1
+  animal_handling: 1
+  insight: 3
+  medicine: 1
+  perception: 1
+  survival: 3
+  deception: 5
+  intimidation: 5
+  performance: 3
+  persuasion: 5
+ac: 12
+saves:
+  str: 0
+  dex: 2
+  con: 5
+  int: -1
+  wis: 1
+  cha: 6
+spellcasting:
+  cha: "DC 13, +5"
 background: "Haunted One"
 # Roll20 sheet (2026-10-04) is the mechanical source of truth.
 character_sheet: "Roll20 — Halsby (Sorcerer 5, Shadow Sorcery)"

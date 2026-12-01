@@ -133,8 +133,8 @@ about the fouling that she won't explain. Leave it off if the fouling isn't read
 - The raids run up the drover's road from Duskwater, under House Marlow, through cutouts.
 - The waystation is a long day's ride southeast on the drover's road. Its mileage is unset until a
   region pass sets it.
-- Which river is the Moorthistle on the world master is still an open item (`todo-worldmap.md` →
-  Calenmere). The handout is local scale and doesn't depend on that decision.
+- The Moorthistle on the world master was decided 2026-10-08 (labelling is `TODO.md` item 67). The
+  handout is local scale and doesn't depend on it.
 
 ## Canon set by this map
 

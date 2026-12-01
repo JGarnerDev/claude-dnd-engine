@@ -16,6 +16,42 @@ class: "Barbarian (Path of the Berserker)"
 background: "[[Sage]]"
 level: 5
 level_confirmed: 35
+abilities:
+  str: 17
+  dex: 9
+  con: 16
+  int: 14
+  wis: 16
+  cha: 7
+skills:
+  athletics: 3
+  acrobatics: 3
+  sleight_of_hand: -1
+  stealth: 3
+  arcana: 4
+  history: 4
+  investigation: 2
+  nature: 4
+  religion: 2
+  animal_handling: 3
+  insight: 3
+  medicine: 3
+  perception: 5
+  survival: 3
+  deception: -2
+  intimidation: 5
+  performance: -2
+  persuasion: -2
+ac: 13
+saves:
+  str: 6
+  dex: -1
+  con: 6
+  int: 2
+  wis: 3
+  cha: -2
+spellcasting:
+  int: "DC 12, +4"
 # Roll20 sheet (2026-10-05) is the mechanical source of truth.
 character_sheet: "Roll20 — Dip T (Barbarian 4, Path of the Berserker)"
 pronouns: "they/them"

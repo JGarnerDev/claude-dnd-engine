@@ -339,7 +339,7 @@ uv run --python 3.13 scripts/index-entities.py   # search index, ~20 s</pre>
 gh auth refresh -s read:packages
 npm config set //npm.pkg.github.com/:_authToken "$(gh auth token)"
 npm --prefix app install
-npm --prefix app run app       # http://localhost:5177/ · runner at /session.html</pre>
+npm --prefix app run app       # http://localhost:5177/ · runner at /&lt;campaign&gt;/run</pre>
     <p>
       Then start Claude in the same folder with <code>claude</code>. It reads the engine's rules on
       its own and shows what changed since you last worked here. If any step fails, paste the error
@@ -369,10 +369,10 @@ npm --prefix app run app       # http://localhost:5177/ · runner at /session.ht
       <li>
         <h3>Run it <span class="when">game night</span></h3>
         <p>
-          Open the session runner at <code>localhost:5177/session.html</code>. It shows the plan
-          scene by scene, tracks enemy HP with an undo log, and puts a Copy button on every private
-          message so you can whisper it to one player. Record on Discord with Craig if you want a
-          transcript later.
+          Open the session runner at <code>localhost:5177</code> and pick <b>Run session</b>. It
+          shows the plan scene by scene, tracks enemy HP with an undo log, and puts a Copy button on
+          every private message so you can whisper it to one player. Record on Discord with Craig if
+          you want a transcript later.
         </p>
       </li>
       <li>

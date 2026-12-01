@@ -72,7 +72,7 @@ export function useRunner(folder: string, g: Graph) {
     saveState(folder, state);
   }, [folder, state]);
   useEffect(() => {
-    history.replaceState(null, "", `#${current}`);
+    history.replaceState(history.state, "", `#${current}`); // keep the router's state
   }, [current]);
   return { state, current, dispatch };
 }

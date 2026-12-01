@@ -34,7 +34,7 @@ import type { EntityRef, SessionData } from "./types.js";
 
 const WIKI_RE = /\[\[([^\]|]+)(?:\|[^\]]*)?\]\]/g;
 
-export function Runner({ data: raw }: { data: SessionData | null }) {
+export function Runner({ data: raw, home = "/" }: { data: SessionData | null; home?: string }) {
   if (!raw || !raw.nodes.length) {
     return (
       <Box padding={6} className="sr-emptypage" data-theme="ink">
@@ -51,14 +51,14 @@ export function Runner({ data: raw }: { data: SessionData | null }) {
       </Box>
     );
   }
-  return <Walk raw={raw} />;
+  return <Walk raw={raw} home={home} />;
 }
 
-function Walk({ raw }: { raw: SessionData }) {
+function Walk({ raw, home }: { raw: SessionData; home: string }) {
   const { data, g, resolve, known, idx, recapIdx, combatants } = prepare(raw);
   const s = data.session;
   const { state, current, dispatch } = useRunner(s.folder, g);
-  const { body, ...p } = usePanel(resolve);
+  const { body, search, ...p } = usePanel(resolve);
   const main = useRef<HTMLElement>(null);
   const [slides, setSlides] = useState(false);
 
@@ -149,9 +149,11 @@ function Walk({ raw }: { raw: SessionData }) {
         name={s.name}
         date={s.date}
         p={p}
+        search={search}
         onBack={back}
         onCopy={copy}
         onRestart={restart}
+        home={home}
       />
       <Divider />
       <Box as="nav" padding={2} className="sr-rail">

@@ -5,9 +5,9 @@
 # Read-only. Gathers, for the active campaign: who the DM is, the party and PCs not active, the
 # campaign file's Current State and Rest Clock headings, each scheduler/campaign/_*.md tracker's
 # header and sections, the mysteries answer key's questions (marking any held back), the PC arcs,
-# the campaign's open threads, and the todo-dashboard items that name the outgoing DM.
+# the campaign's open threads, and the TODO.md items that name the outgoing DM.
 # Usage: uv run scripts/handover-brief.py [--from <outgoing DM>]
-#   --from : whose dashboard items to list (default: the active campaign's dm:)
+#   --from : whose TODO.md items to list (default: the active campaign's dm:)
 
 import argparse
 import importlib
@@ -74,8 +74,8 @@ def mystery_questions(root: Path) -> list:
 
 
 def dashboard_items(root: Path, name: str) -> list:
-    """(number, first words) of each dashboard item that names the given person."""
-    path = root / "todo-dashboard.md"
+    """(number, first words) of each TODO.md item that names the given person."""
+    path = root / "TODO.md"
     if not path.exists() or not name:
         return []
     out = []
@@ -167,7 +167,7 @@ def main() -> None:
     if not items:
         cwrite("  (none)", "darkgray")
     cwrite(
-        f"\n{len(items)} dashboard item(s), {len(qs)} mystery answer(s), "
+        f"\n{len(items)} TODO.md item(s), {len(qs)} mystery answer(s), "
         f"{sum(1 for _, h in qs if h)} held back.",
         "darkgray",
     )

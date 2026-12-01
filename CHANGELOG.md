@@ -6,6 +6,139 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versioning rules
 
 The version in [`VERSION`](./VERSION) always matches the top entry below.
 
+## [0.126.0] — 2026-11-29
+
+### Added
+
+- PC files carry `abilities` (the six scores, 1–30), `skills` (the 18 modifiers, −5..20), `ac` and `saves` (the six save modifiers) in frontmatter, filled from the Roll20 sheets for all seven PCs, plus an optional `spellcasting` block (ability → `"DC 13, +5"`, one entry per casting ability; the DC must be the attack + 8) for the five casters.
+- A player guide shows them in two folds that start open: Abilities at the top of the left rail, above Roleplay (a radar chart of the scores, "15 (+2)", then proficiency bonus, AC, spell save DC and spell attack, and the six saves, proficient ones in color), and Skills at the top of the right rail, above Notes (a radar chart in sheet order, grouped by ability with a colored arc each). Notes and Roleplay panels now start folded. On a phone the stats sit in a Stats fold. A malformed block shows a warning naming the problem. Needs `@jgarnerdev/jeff-ui` 3.2.0 (`RadarChart`).
+
+## [0.125.1] — 2026-11-29
+
+### Changed
+
+- A player guide is headed "Iggy Player Guide", in the page and the browser tab, no longer "Iggy’s guide".
+
+## [0.125.0] — 2026-11-28
+
+### Added
+
+- Each campaign has a home at `/<campaign>`: a main column with one Sessions card (the next planned session with Run it, over the last one played: its cliffhanger in three lines, linked to its page for the whole recap) and Still open, beside a party rail (each PC to their player guide, the ones away last). Still open lists the TODO's Do soon items, one line each under their group (number, who, the bullet's bold headline, the rest muted), its groups in two columns when wide, with a chip per person to narrow them and parked and FYI items held behind their own chip. A line opens to the item's whole text, its wikilinks peeking. A phone stacks it all. The crest and the palette's Home go there. Data comes from `scripts/campaign-home.py` through the dev server's `/__home`.
+
+### Changed
+
+- `/<campaign>` is the campaign home, no longer a redirect to the timeline. The trail keeps the home.
+- `/todo` opens each Do soon item's text with a bold 2–5 word headline (`— **Shaw's letter:** the rest`), which the home shows as the item's line; the current Do soon items have one.
+
+## [0.124.0] — 2026-11-28
+
+### Added
+
+- On an entity page, a wikilink is a real link to its page: a plain click peeks at it in a drawer over the page (its links peek too), the peek's Open page goes there, and Ctrl or middle click opens it in a new tab. Escape, Close or going to another page shuts the peek.
+- A trail under the top bar keeps the last six pages of the current campaign; clicking an earlier one cuts the trail back to it. The browser's Back works as before.
+
+### Changed
+
+- The Campaign tab's browser title says "Campaign tracks", not "Timeline".
+
+## [0.123.0] — 2026-11-28
+
+### Added
+
+- **Ctrl+K jump** (⌘K on a Mac, or the top bar's Search button): type part of a page, campaign or entity name (aliases count), then Enter. Entities are the current campaign's plus untagged ones. Works on the runner too, not on the player guides. Built on jeff-ui 3.1.0's `CommandPalette`.
+- Each entity has its own page, `/<campaign>/<kind>/<slug>` (e.g. `/curse-of-strahd/character/ireena-kolyana`), drawn by the runner's `EntityView`; its wikilinks open other entity pages. An unknown entity shows the not-found page.
+- The `virtual:entity-index` plugin lists every entity's name, kind, campaign, aliases and path from `scripts/session-cards.py --entities`, and reloads on edits.
+
+### Changed
+
+- The app needs jeff-ui 3.1.0.
+
+## [0.122.0] — 2026-11-28
+
+### Added
+
+- The runner takes its session from the URL: `/<campaign>/run/34` runs Session 34 (number or folder name); `/<campaign>/run` still runs the default (`$SESSION`, else the next planned). An unknown session shows the not-found page.
+- Each player guide has its own URL, `/players/<pc>` (e.g. `/players/iggy`); the Character select changes it.
+
+### Changed
+
+- The timeline is at `/<campaign>/timeline`, its Campaign tab at `/<campaign>/timeline/tracks`; switching tabs goes into browser history. `/<campaign>` opens the timeline.
+- The session-data plugin serves sessions on request at `/__session?session=<n>` instead of the `virtual:session-data` module. Runner walks saved in the browser carry over.
+
+## [0.121.0] — 2026-11-28
+
+### Added
+
+- **The app is one routed page** (React Router 8, `app/pages/home/shell/`). Each campaign has its own URL: `/curse-of-strahd`, `/redwater`, `/northward-pilgrimage`; `/` opens the active campaign. A thin top bar carries the campaign crest, a campaign select (switching changes the URL and keeps the page), and links to the runner and the player guides.
+- The runner is at `/<campaign>/run` and the player guides at `/players`, both full screen. Unknown URLs show a page listing the campaigns.
+
+### Changed
+
+- `/session.html` and `/player.html` are gone, with no redirects; `index.html` is the only entry.
+- `TimelineView` takes its campaign from the route; its own campaign select and page links moved to the top bar.
+
+## [0.120.0] — 2026-11-28
+
+### Changed
+
+- **One `TODO.md` for all open work.** `todo-dashboard.md` and `todo-worldmap.md` are folded into `TODO.md`: `## Engine` (engine work, kept by hand), then the `/todo` table-prep sections, then `## Backlog` last. The dashboard's notes moved from `tasks/dashboard/` to `tasks/` (open) and `tasks/backlog/` (backlog), so `notes-kit tasks` can check them; the season background moved to `docs/homebrew-season-background.md`. The world-map todo's open points went into the matching items (river decisions into item 67, the `/region` cluster lists into the new `tasks/backlog/region-passes.md`, the political-overlay names as item 106).
+- `/todo` merges into `TODO.md` from `## Table prep` down and never touches `## Engine`; `handover-brief.py` reads its items from `TODO.md`.
+- `tasks/react-migration/TODO.md` holds the migration's last open step (collaborator read access to `jeff-ui-project`).
+
+### Removed
+
+- `todo-brief.py`'s "TODO FILES (unchecked)" section: no topic todo files remain.
+
+## [0.119.0] — 2026-11-28
+
+### Changed
+
+- **`/todo` dashboard is an index.** `todo-dashboard.md` keeps one line per item (what to do, its status, a link), and each item's detail lives in `tasks/dashboard/<slug>.md`. The season background moved to `tasks/dashboard/background.md`. Closing an item deletes its line and its notes file. Item numbers are unchanged, so `handover-brief.py` reads the dashboard as before.
+
+## [0.118.0] — 2026-11-26
+
+### Changed
+
+- **jeff-ui 3.0.0** (`app/package.json`). The recap slides now open on jeff-ui's `Overlay`: the session title sits in its header, **Close** sits top right, and the slide count is in its footer. Clicking the left third of a slide goes back, and clicking anywhere else goes forward. A guide's short concentration mark is now a small `Badge` (`size="sm"`), not a restyled one.
+- **Pre-commit checks app CSS** with `jeff-ui-css-check`, which fails on raw colors, `.ui-*` selectors and `:root` custom properties. The night-sky plate keeps its raw colors on lines marked `/* css-audit: allow raw-color */`.
+
+## [0.117.0] — 2026-11-25
+
+### Added
+
+- **Rules on every play** in the player guides. A play's detail now opens with what it does by the rules, in our own words (casting time, range, targets, duration, save and effect, with the PC's numbers), and a `Tip: …` sentence for when to use it shows on its own line under the play, like `Upcast: …`. The two can come in either order. Iggy's Turn tab is rewritten this way, and Necrotic Shroud's extra damage is now necrotic, not radiant. The `/player-guide` command and the guide template drop the old "no spell text" rule.
+
+## [0.116.0] — 2026-11-25
+
+### Added
+
+- **Favorite plays** on the player guide page. An open play has a **Favorite** toggle (☆ off, ★ on); a favorite moves first in its card (or `####` divider run), with an amber border on its tile that leaves its size alone. Kept per PC in the browser, under the play's section, group and lead, so a favorite survives the guide's lists being reordered. Strategies' whole-group tiles and the yes/no checklist can't be starred.
+- **Spell levels and upcasting** on the player guide page. A spell's lead tags its level, like `(1st, concentration)` or `(cantrip)`; a card lists its spells under a **Spells** divider, one sublist per level from cantrips up (the tile keeps only the **C**), the open play says "1st level", and an `Upcast: …` sentence at the end of its detail shows on its own line. Iggy's guide tags every spell and says what each gains from a higher slot, by the 2024 rules (Vicious Mockery now 2d6, as it is at level 5).
+
+### Changed
+
+- **jeff-ui 2.12.1** (`app/package.json`): the selected guide tab and the current waypoint no longer turn bold, so picking one doesn't shift its neighbours.
+
+### Removed
+
+- **The Turn tab's yes/no checklist** on the player guide page. Turn now opens straight on its Action card; a guide no longer starts Turn with an `### Ask in this order` list, and Iggy's is gone.
+
+## [0.115.0] — 2026-11-25
+
+### Added
+
+- **Player guide page** (`/player.html`, linked from the timeline header) and the **`/player-guide <PC>`** command. A player-facing guide to one PC, read on a phone at the table: **Turn** (what to do with the action, bonus action, reaction and move), **Combos** (alone and with each party member), **Strategies** (a party plan and the PC's part against flyers, casters, tanks, swarms, undead and fiends, invisible enemies and grapplers) and **Build** (paths through the next five levels). Guides live in `meta/player-guides/<PC>.md` (format and what a player provides: `_template.md`), are player-safe only, and don't repeat Roll20 (no sheet, dice, HP or spell text). Each `###` group is a card of tappable plays: tap one and its text opens inside the card, tap again to close. Turn's opening questions run as a yes/no checklist, Strategies shows one tile per enemy type, and a search box finds plays across every section. The page warns when the PC file's `level` passes the guide's. First guide: Iggy, 2024 rules.
+- **Player guide Notes** (`## Notes` in a guide, jeff-ui 2.11.0's `NotePanel`). Short reminders and to-dos live out of the tabs and the search: a `### To do` group gets checkboxes remembered in the browser (per PC), any other group (`### Remember`) is a plain list, and a lead ending `(at the table)` gets a tag. On a wide screen they sit in a narrow side rail beside a centred main column; on a phone they fold into a Notes disclosure above the search. A **`## Roleplay`** section works the same way in rose panels, one per character (hooks that work with them): a left rail on a wide screen, under Notes at mid width, a Roleplay disclosure on a phone. Every side panel folds from its heading: Notes panels start open, Roleplay panels folded (jeff-ui 2.12.0's `NotePanel` `folds`). A search that finds one play opens it. The page shows no intro: text before a guide's first `##` is a note for whoever edits the file.
+- **Guides kept current.** `/recap` Phase 6.5 lists what the session gives each present PC's guide, section by section and player-safe, applies what the DM picks, and restamps `guide_confirmed`. The page also warns when the PC has played two or more sessions past `guide_confirmed` (`pcs_present` on completed session records, read by `player-guide-plugin.ts`). A Player Guides section in `CLAUDE.md` names the flow.
+- **Fuller Turn tab and a Currently panel.** The template's Turn now ends `### Action` with an `#### Any creature can` divider (the 2024 actions everyone has, Ready included; a `####` inside any group shows as a named divider in its card) and `### Free (no action)` beside the PC's own groups. Notes gains `### Currently`: where the party is, what's next and the open mysteries, from the latest player-facing recap slides, rewritten by `/recap` 6.5 each session.
+- **Concentration marks.** A guide lead ending `(concentration)` shows a **C** badge on its tile and "concentration" in its open text; the template asks for it on every spell that needs it.
+
+## [0.114.0] — 2026-11-25
+
+### Changed
+
+- **jeff-ui 2.10.0** (`app/package.json`). The runner drops its own copies of what jeff-ui now gives. The fight strip's damage box is a compact `TextInput` (`size="sm"`) in a small `DamageBox` component that keeps its own typed text, so it loses its hue border. The header's search box grows to fill the row and is focused through a `ref` (`usePanel` returns `search`), not a generated id. Hue styles use `hueStyle` (`FightBar.tsx`, `PromptBook.tsx`, `Reputation.tsx`). The recap's standings boards are a plain `Table` (name, bar, value columns) instead of a hand-made grid, so `stats.css` drops its row rules. `SceneHead.tsx`'s HP box uses `size="sm"`.
+
 ## [0.113.0] — 2026-11-25
 
 ### Added

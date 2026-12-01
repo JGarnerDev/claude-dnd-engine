@@ -20,10 +20,10 @@ go-ahead.
 
 Run `uv run scripts/handover-brief.py`. It is the whole signal set: campaign and DM, campaign-file
 sections, PCs not active, trackers, the mysteries answer key (with any already held back), PC arcs,
-open threads, and the dashboard items naming the outgoing DM. Read a file only when a later phase
+open threads, and the `TODO.md` items naming the outgoing DM. Read a file only when a later phase
 needs its detail.
 
-If the dashboard list is long, say so: a rotation is a good moment to close finished items, and the
+If that list is long, say so: a rotation is a good moment to close finished items, and the
 outgoing DM may want a `/todo` regeneration first.
 
 ## Phase 2 — Who and how
@@ -48,9 +48,9 @@ list the outgoing DM answers by number: pass on (default) or hold back. A held-b
 marker line from `meta/dm-rotation.md` → Held back in its own file. Say plainly that holding back is a
 courtesy, not privacy.
 
-## Phase 5 — The dashboard
+## Phase 5 — The TODO items
 
-Show the dashboard items naming the outgoing DM, numbered as the brief prints them, and propose
+Show the `TODO.md` items naming the outgoing DM, numbered as the brief prints them, and propose
 re-owning each to the incoming DM. Keep items that stay the outgoing DM's as a player or a helper
 (their own PC's wishes, map work they do by hand). The outgoing DM answers by number ("all but 34,
 67").
@@ -66,7 +66,7 @@ this order:
    and set the old one `on-hiatus`.
 2. The PC to `away`, with its reason.
 3. The held-back markers.
-4. The dashboard: re-owned items, and the Scope line naming the new DM.
+4. `TODO.md`: re-owned items, and the Scope line naming the new DM.
 5. `_handover.md`.
 
 ## Phase 7 — Close
