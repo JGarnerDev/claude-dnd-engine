@@ -6,6 +6,7 @@
   "description": "The engine's local DM pages: the timeline home page and the session runner, served by `npm --prefix app run app`.",
   "scripts": {
     "app": "node ../scripts/run.ts up app",
+    "build:players": "vite build --config pages/players-site/vite.config.ts && uv run ../scripts/player-site-check.py",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",

@@ -27,14 +27,23 @@ const GRAPH_DIRS = ["data", "historian", "scheduler"];
 // character to scope it to what that character knows for a player-safe glance.
 // Without --full the extractor stays player-safe; only this local DM-side page
 // opts into the full set.
-function extract(repoRoot: string): string {
+//
+// The player site (pages/players-site) asks for the "players" view instead:
+// --players, which keeps only what the party lived or knows and carries no
+// source paths, so there is nothing to rewrite.
+export type CampaignView = "dm" | "players";
+
+const VIEW_FLAGS: Record<CampaignView, string> = { dm: "--full", players: "--players" };
+
+function extract(repoRoot: string, view: CampaignView): string {
   const out = runPython(
     repoRoot,
     "timeline-data.py",
-    ["--full", "--root", repoRoot],
+    [VIEW_FLAGS[view], "--root", repoRoot],
     "campaign-data",
   );
-  return out === null ? "null" : rewriteSources(out, repoRoot);
+  if (out === null) return "null";
+  return view === "dm" ? rewriteSources(out, repoRoot) : out;
 }
 
 // The extractor writes `source` as `../../<rel>` — tuned for the shipped
@@ -63,7 +72,13 @@ function rewriteSources(json: string, repoRoot: string): string {
   return JSON.stringify(d);
 }
 
-export function campaignData(repoRoot: string): Plugin {
+export function campaignData(
+  repoRoot: string,
+  { view = "dm" }: { view?: CampaignView } = {},
+): Plugin {
+  if (view !== "dm" && view !== "players") {
+    throw new Error(`campaign-data: unknown view ${JSON.stringify(view)}`);
+  }
   let cached: string | null = null;
 
   return {
@@ -75,7 +90,7 @@ export function campaignData(repoRoot: string): Plugin {
 
     load(id) {
       if (id !== RESOLVED_ID) return;
-      if (cached === null) cached = extract(repoRoot);
+      if (cached === null) cached = extract(repoRoot, view);
       return `export default ${cached};`;
     },
 

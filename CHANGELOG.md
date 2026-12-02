@@ -6,6 +6,17 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versioning rules
 
 The version in [`VERSION`](./VERSION) always matches the top entry below.
 
+## [0.129.0] — 2026-12-02
+
+### Added
+
+- **Player site** (`app/pages/players-site/`): a static build of the timeline and the player guides with no DM material, for players to browse. `npm --prefix app run build:players` builds `app/dist/player-site` (gitignored) and runs `scripts/player-site-check.py`, which fails the build if a hidden beat's label or a DM endpoint is in it. Not hosted yet: [`tasks/player-site.md`](./tasks/player-site.md).
+- `scripts/timeline-data.py --players`: the timeline the party lived or knows. Played sessions, plus `historian/events` that are widely known or party knowledge, or that list a PC or "The Party" in `known_by` or `participants`. No secrets, drafts, `data/` events, chronicle beats, planned acts, draft campaigns, file paths or keywords.
+
+### Changed
+
+- `campaignData()` (`app/pages/home/campaign-data-plugin.ts`) takes `{ view: "dm" | "players" }`; the DM app is unchanged (`dm` is the default).
+
 ## [0.128.0] — 2026-12-02
 
 ### Added

@@ -11,7 +11,15 @@ are emitted carrying `secret: true` (only the DM viewpoint shows them). Every
 beat with a known_by also carries `knownBy`, which drives the chart's "Known by"
 viewpoint filter -- pick a character to scope the chart to what they know.
 
-Usage: python scripts/timeline-data.py [--full] [--root <repo root>]
+--players is stricter still, for the static player site (app/pages/players-site,
+checked by scripts/player-site-check.py):
+only what the party lived or learned. It keeps played sessions and historian/ events
+the party knows (awareness widely-known or party, or a PC or "The Party" in
+known_by or participants); it drops data/ events, scheduler/ spans, chronicle beats, every `source`
+path and `keywords` (participants can name a hidden culprit) and draft campaigns,
+and narrows `knownBy` to the party.
+
+Usage: python scripts/timeline-data.py [--full | --players] [--root <repo root>]
 """
 
 import argparse
@@ -30,6 +38,32 @@ from lib.common import (  # noqa: E402
     get_frontmatter,
     split_date,
 )
+
+# The views the extractor serves: "dm" (--full), "safe" (default) and "players".
+VIEWS = ("dm", "safe", "players")
+
+# Awareness values the party is sure to know, for the players view.
+PARTY_AWARENESS = ("widely-known", "party")
+PARTY_NAME = "The Party"
+
+
+def party_names(root: Path) -> set:
+    """The names that count as the party in known_by: every PC file's name, plus
+    "The Party". Lowercased, since known_by casing varies."""
+    names = {PARTY_NAME.lower()}
+    pcs = root / "historian" / "characters" / "pcs"
+    if pcs.exists():
+        names |= {f.stem.lower() for f in pcs.glob("*.md")}
+    return names
+
+
+def party_knows(fm, party: set) -> bool:
+    """True when the party knows this event: it's common or party knowledge, or a
+    party member is in its known_by or took part in it."""
+    if any(ci_eq(fm.get("awareness"), a) for a in PARTY_AWARENESS):
+        return True
+    names = (fm.get("_list_known_by") or []) + (fm.get("_list_participants") or [])
+    return any(str(v).lower() in party for v in names if v)
 
 
 def is_secret(fm) -> bool:
@@ -132,12 +166,13 @@ def calendar_json(cal):
     }
 
 
-def get_campaigns(root: Path) -> list:
+def get_campaigns(root: Path, *, players: bool = False) -> list:
     """Known campaigns (type:campaign under scheduler/ + historian/), for the app's
     campaign selector. Each carries slug, display label, and whether it's active,
     plus its own calendar when meta/calendar-<slug>.md exists (else the app uses the
     shared top-level calendar). The app draws one ruler row per world in its own
-    calendar, synced to the party's lived time."""
+    calendar, synced to the party's lived time. `players` drops draft campaigns,
+    whose names the table hasn't heard yet."""
     out = []
     for sub in ("scheduler/campaign", "historian/campaign"):
         dir_path = root / sub
@@ -146,6 +181,8 @@ def get_campaigns(root: Path) -> list:
         for f in sorted(dir_path.rglob("*.md")):
             fm = get_frontmatter(f)
             if not ci_eq(fm.get("type"), "campaign"):
+                continue
+            if players and ci_eq(fm.get("state"), "draft"):
                 continue
             slug = _unwrap_wikilink(fm["campaign"]) if fm.get("campaign") else ""
             active = ci_eq(str(fm.get("active", "")).strip(), "true") or ci_eq(
@@ -222,10 +259,14 @@ def resolve_event_tracks(fm, name_types: _NameTypeCache) -> list:
     return [f"world:{campaign}"] if campaign else ["world"]
 
 
-def collect_event_beats(root: Path, full: bool, name_types: _NameTypeCache) -> list:
-    """World events: type:event with a timeline_date."""
+def collect_event_beats(root: Path, *, view: str, name_types: _NameTypeCache, party: set) -> list:
+    """World events: type:event with a timeline_date. `party` is used by the
+    players view only (party_names)."""
+    full = view == "dm"
+    players = view == "players"
     out = []
-    for sub in ("data/events", "historian/events"):
+    subs = ("historian/events",) if players else ("data/events", "historian/events")
+    for sub in subs:
         dir_path = root / sub
         if not dir_path.exists():
             continue
@@ -243,8 +284,12 @@ def collect_event_beats(root: Path, full: bool, name_types: _NameTypeCache) -> l
             draft = ci_eq(str(fm.get("exists", "")).strip(), "false")
             if draft and not full:
                 continue
+            if players and not party_knows(fm, party):
+                continue
             kb = [v for v in (fm.get("_list_known_by") or []) if v]
-            kw = get_keywords(fm)
+            if players:
+                kb = [v for v in kb if str(v).lower() in party]
+            kw = [] if players else get_keywords(fm)
             for track in resolve_event_tracks(fm, name_types):
                 beat = {
                     "date": fm["timeline_date"],
@@ -409,11 +454,16 @@ def collect_chronicle_beats(root: Path) -> list:
     return out
 
 
-def collect_spans(root: Path, full: bool) -> list:
+def collect_spans(root: Path, *, view: str) -> list:
     """Acts/missions: span bars (timeline_start..timeline_end). render.js ignores
-    `spans` until the M4 multi-track tree lands."""
+    `spans` until the M4 multi-track tree lands. The players view skips scheduler/
+    (planned acts)."""
+    full = view == "dm"
     out = []
-    for sub in ("historian/acts", "historian/missions", "scheduler/acts"):
+    subs = ("historian/acts", "historian/missions")
+    if view != "players":
+        subs += ("scheduler/acts",)
+    for sub in subs:
         dir_path = root / sub
         if not dir_path.exists():
             continue
@@ -435,16 +485,30 @@ def collect_spans(root: Path, full: bool) -> list:
     return out
 
 
-def build_data(root: Path, full: bool) -> tuple:
-    """Assemble the full data blob. Returns (data_dict, event_count, span_count, fallback_count)."""
+def player_safe(beat: dict) -> dict:
+    """A beat or span stripped for the players view: no file path, no keywords."""
+    return {k: v for k, v in beat.items() if k not in ("source", "keywords")}
+
+
+def build_data(root: Path, *, view: str) -> tuple:
+    """Assemble the data blob for one of VIEWS. Returns (data_dict, event_count,
+    span_count, fallback_count)."""
+    if view not in VIEWS:
+        raise ValueError(f"unknown view {view!r}; expected one of {', '.join(VIEWS)}")
+    players = view == "players"
     name_types = _NameTypeCache(root)
     session_beats, fallback = collect_session_beats(root)
     event_rows = (
-        collect_event_beats(root, full, name_types) + session_beats + collect_chronicle_beats(root)
+        collect_event_beats(root, view=view, name_types=name_types, party=party_names(root))
+        + session_beats
+        + ([] if players else collect_chronicle_beats(root))
     )
     event_rows.sort(key=lambda r: r["sort"])
     events = [r["beat"] for r in event_rows]
-    spans = collect_spans(root, full)
+    spans = collect_spans(root, view=view)
+    if players:
+        events = [player_safe(b) for b in events]
+        spans = [player_safe(s) for s in spans]
 
     # Null when there's no usable calendar -- render.js then uses DEFAULT_CALENDAR.
     # An empty months array would break its day-index math (divide by zero).
@@ -456,7 +520,7 @@ def build_data(root: Path, full: bool) -> tuple:
 
     data = {
         "calendar": cal_json,
-        "campaigns": get_campaigns(root),
+        "campaigns": get_campaigns(root, players=players),
         "events": events,
         "spans": spans,
     }
@@ -465,13 +529,20 @@ def build_data(root: Path, full: bool) -> tuple:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Print the timeline data blob as JSON.")
-    parser.add_argument(
+    view = parser.add_mutually_exclusive_group()
+    view.add_argument(
         "--full", action="store_true", help="include secret + canon-pending beats (DM viewpoint)"
+    )
+    view.add_argument(
+        "--players",
+        action="store_true",
+        help="only what the party lived or knows, no file paths (the static player site)",
     )
     parser.add_argument("--root", default=str(ROOT), help="repo root")
     args = parser.parse_args()
 
-    data, _, _, _ = build_data(Path(args.root).resolve(), args.full)
+    chosen = "dm" if args.full else "players" if args.players else "safe"
+    data, _, _, _ = build_data(Path(args.root).resolve(), view=chosen)
     print(json.dumps(data, separators=(",", ":"), ensure_ascii=False))
 
 
