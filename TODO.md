@@ -25,7 +25,7 @@ Open work for the engine and the table, one line per item, each linking its note
 - ⚪ — FYI only, no action needed right now
 - ❓ — owner unclear
 
-**Scope:** The Northward Pilgrimage (homebrew). Ben is DM; Jeff and Kellan are players. Ben sets his regions; world-building outside them stays Jeff's.
+**Scope:** A short quick trip to see some family (homebrew; opened as The Northward Pilgrimage). Ben is DM; Jeff and Kellan are players. Ben sets his regions; world-building outside them stays Jeff's.
 
 **Background** (the season swap, the four rulings of 2026-10-01, Session 28's changed opening, Act 1's design): [`docs/homebrew-season-background.md`](docs/homebrew-season-background.md).
 
@@ -40,13 +40,8 @@ Read `scheduler/campaign/_handover.md` first.
 - **108.** 🙋 **Ben** — **Player site check:** look over The Northward Pilgrimage's timeline on the live, public player site; fix any wrongly tagged event in its frontmatter: [notes](tasks/player-site-ben-review.md)
 - **107.** 🙋 **Ben** — **Session 36 review and recap:** Jeff ingested S36 player-safe; check the DM-side timestamps, update your trackers and run `/recap`: [notes](tasks/session-36-ben-review.md)
 - **71.** 🤝 **Ben + Tyler** — **Shaw's letter and reward:** Tyler's [[Shaw Proudfoot]] bridges Jeff's run into Ben's; the letter's text and reward, the Bane-canon flag and the chain shirt are still open: [notes](tasks/tyler-bridge.md)
-- **88.** 🤝 **Ben + Kellan** — **Shadowless Spear sheet:** write Kellan the Shadowless Spear item sheet and move the item to the historian before Halsby's next fight: [notes](tasks/shadowless-spear.md)
 - **97.** 🙋 **Ben → Kellan, Paul, Miguel** — **Ask about PC arcs:** ask Kellan, Paul and Miguel what they want for Halsby, Luci and Odibli; their PC arcs are guesses until then: [notes](tasks/player-intent-three-pcs.md)
-- **76.** 🙋 **Ben** — **Heat-score antagonist slates:** heat-score the PC antagonist slates in `spitball/unassigned/`; Odibli, Luci and Halsby's slates are still to come: [notes](tasks/antagonist-slates.md)
-- **57.** 🙋 **Ben** — **Halsby's race and background:** fill Halsby's race and background (still TBD) when Kellan has them: [notes](tasks/halsby-sheet.md)
-- **36.** 🤝 **Ben** — **Skill Challenge DCs:** `meta/difficulty.md`'s five Skill Challenge DC cells are empty. S2's four-stage pursuit needs them; Session 1 does not.
-- **74.** 🤝 **Ben** — **Party power level:** fill the Party Profile power level in `meta/difficulty.md`; encounters may run soft without it: [notes](tasks/party-power-level.md)
-- **98.** 🙋 **Ben** — **Ben's Working with notes:** fill the `## Working with` section of `meta/players/Ben.md`: [notes](tasks/ben-working-with.md)
+- **76.** 🙋 **Ben** — **Heat-score antagonist slates:** heat-score the PC antagonist slates in `spitball/unassigned/`; Iggy's is scored; Dip's needs Jeff to score it; Odibli, Luci and Halsby's are still to come: [notes](tasks/antagonist-slates.md)
 
 ### Session 35 carry-over — open prep from its `_tasks.md` (recap 2026-11-25)
 
