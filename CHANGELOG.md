@@ -6,6 +6,16 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versioning rules
 
 The version in [`VERSION`](./VERSION) always matches the top entry below.
 
+## [0.128.0] — 2026-12-02
+
+### Added
+
+- **Detached jobs** (`scripts/run.ts`, the hub starter's copy): `node scripts/run.ts job <name> --detach -- <args>` runs a long job in the background under a small supervisor, logging to `.run/<name>.log`. It survives a Claude Code restart and the session-end hook, and records its exit code in `.run/<name>.exit`. `node scripts/run.ts wait <name>` blocks until the job ends, then prints the exit code and the log's tail.
+
+### Changed
+
+- `recaps/CLAUDE.md` (Long runs must be detached) and `/transcript` Phase 1 start a transcription with `job transcribe --detach` and `wait transcribe`, replacing the `Start-Process` advice.
+
 ## [0.127.0] — 2026-12-01
 
 ### Added

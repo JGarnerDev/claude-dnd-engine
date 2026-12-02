@@ -31,8 +31,11 @@ node scripts/run.ts job transcribe -- --list
 - If only audio exists and `--transcribe` was passed, run it now — a four-hour multi-track session takes roughly 15–25 minutes on GPU:
 
   ```text
-  node scripts/run.ts job transcribe -- --session <n>
+  node scripts/run.ts job transcribe --detach -- --session <n>
+  node scripts/run.ts wait transcribe
   ```
+
+  The first line starts it in the background, so it survives a Claude Code restart (see `recaps/CLAUDE.md`, Long runs must be detached). Run `wait` with the Bash tool's background mode; it ends with the exit code and the log's tail.
 
 - If only audio exists and `--transcribe` was *not* passed, say so and stop. Do not start a long transcription run the DM did not ask for.
 
