@@ -12,7 +12,7 @@ Open work for the engine and the table, one line per item, each linking its note
 - [ ] Give every collaborator who runs the app read access to `JGarnerDev/jeff-ui-project` (Jeff): [`tasks/react-migration/TODO.md`](tasks/react-migration/TODO.md)
 - [ ] Rebuild the app's navigation (campaign hub, Ctrl+K jump, entity pages, full-screen Table and Players views), phases 1–5 done, phase 6 next (list pages): [`tasks/app-navigation/TODO.md`](tasks/app-navigation/TODO.md)
 - [ ] Home's Still open reads task entities by world instead of parsing TODO.md, waits on `notes-kit tasks` reaching the engine: [`tasks/home-open-items.md`](tasks/home-open-items.md)
-- [ ] Player site (static timeline and guides, no DM material), built; Ben checks his campaign's slice, then publish on Cloudflare: [`tasks/player-site.md`](tasks/player-site.md)
+- [ ] Player site (static timeline and guides, no DM material), live and public; Ben checks his campaign (item 108): [`tasks/player-site.md`](tasks/player-site.md)
 - [ ] `/sync` to the template, waits on a `data/` leak review and Jeff's `notes-kit` call: [`../claude-dnd-engine-template/TODO.md`](../claude-dnd-engine-template/TODO.md) (Engine Maintenance)
 
 ## Table prep
@@ -37,6 +37,7 @@ Ordered for the first homebrew session (game night Tuesday 2026-10-06). Top item
 
 Read `scheduler/campaign/_handover.md` first.
 
+- **108.** 🙋 **Ben** — **Player site check:** look over The Northward Pilgrimage's timeline on the live, public player site; fix any wrongly tagged event in its frontmatter: [notes](tasks/player-site-ben-review.md)
 - **107.** 🙋 **Ben** — **Session 36 review and recap:** Jeff ingested S36 player-safe; check the DM-side timestamps, update your trackers and run `/recap`: [notes](tasks/session-36-ben-review.md)
 - **71.** 🤝 **Ben + Tyler** — **Shaw's letter and reward:** Tyler's [[Shaw Proudfoot]] bridges Jeff's run into Ben's; the letter's text and reward, the Bane-canon flag and the chain shirt are still open: [notes](tasks/tyler-bridge.md)
 - **88.** 🤝 **Ben + Kellan** — **Shadowless Spear sheet:** write Kellan the Shadowless Spear item sheet and move the item to the historian before Halsby's next fight: [notes](tasks/shadowless-spear.md)
@@ -106,6 +107,9 @@ These were handed to players; they're Jeff's now. Nothing outside is blocked on 
 ## Backlog
 
 - **105.** 🙋 **Jeff** — re-ingest Iggy's Roll20 sheet (on file: Paladin 1; now Bard 3 / Paladin 2): [notes](tasks/backlog/iggy-sheet.md)
+- **109.** 🙋 **Jeff** — re-ingest Halsby's Roll20 sheet (on file: level-4 values (slots 4/3, 4 sorcery points, HP 26, 4d6 hit dice); now Sorcerer 5): [notes](tasks/backlog/halsby-sheet.md)
+- **110.** 🙋 **Jeff** — re-ingest Odibli's Roll20 sheet (on file: level-4 values (slots 4/3, HP 22, 4d6 hit dice, DC 15 / +7); now Wizard 5): [notes](tasks/backlog/odibli-sheet.md)
+- **111.** 🙋 **Jeff** — re-ingest Luci's Roll20 sheet (on file: Monk 2 / Warlock 1 / Transcendent 1 (four levels); now Monk 3 (Sun Soul) / Warlock 1 / Transcendent 1): [notes](tasks/backlog/luci-sheet.md)
 - **101.** 🤝 **Jeff** (engine) — a quick way for Claude to read the live Roll20 character sheets: [notes](tasks/backlog/roll20-sheet-reader.md)
 - **89.** 🤝 **Jeff** (engine) — give each PC's reputation enough detail for NPCs to bring it up in dialogue: [notes](tasks/backlog/reputation-dialogue.md)
 - **34.** 🤝 **Jeff** — nine map regions still need /region detailing passes (western Struck Side, Caldera's Brace, Kethara, Greywood, The Reach, northern and southwestern waters, the sky layer); Continent C also needs naming before The Ashwall's region link resolves: [notes](tasks/backlog/region-passes.md)

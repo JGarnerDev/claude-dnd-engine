@@ -6,6 +6,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versioning rules
 
 The version in [`VERSION`](./VERSION) always matches the top entry below.
 
+## [0.130.0] — 2026-12-02
+
+### Added
+
+- `npm --prefix app run deploy:players`: builds the player site, runs its leak check and deploys it to Cloudflare with `app/pages/players-site/wrangler.jsonc`. It's live at <https://aethryn-players.j-garner200.workers.dev>, public with no login.
+- Player guides for Halsby, Luci, Odibli and Shaw Proudfoot (`meta/player-guides/`), on the site.
+
 ## [0.129.0] — 2026-12-02
 
 ### Added

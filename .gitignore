@@ -37,6 +37,7 @@ maps/battlemaps/**/*.txt
 maps/roll20 assets/
 app/node_modules
 app/dist/
+.wrangler/
 node_modules/
 # Session recordings. Audio is large and binary -- it stays on the DM's machine; the
 # transcript in recaps/transcripts/ is the committed record of what was said.

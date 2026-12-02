@@ -5,10 +5,11 @@ from the extractor's players view; nothing calls back to a dev server.
 
 ## State
 
-Built and checked locally (branch `player-site`, not committed). Open:
+Live at <https://aethryn-players.j-garner200.workers.dev>, public with no login (Jeff,
+2026-12-02). Jeff chose to publish before Ben's check. Open:
 
-- [ ] Ben looks over The Northward Pilgrimage's slice before it goes out
-- [ ] Publish on Cloudflare Pages behind Cloudflare Access (Deploy, below)
+- [ ] Ben looks over The Northward Pilgrimage's part of the live site; anything wrong is fixed in frontmatter and redeployed (todo 108, [notes](player-site-ben-review.md))
+- [ ] The timeline opens scrolled to the far left, away from the beats; maybe open at the latest session
 - [ ] Decide whether a rebuild runs after each `/recap`, or by hand
 
 ## How to build
@@ -21,6 +22,16 @@ That builds `app/dist/player-site` (gitignored) and runs `scripts/player-site-ch
 which fails if any hidden beat's label or any DM endpoint (`/__session`, `/__entity`,
 `/__home`, `/@fs/`, the entity index, `scheduler/` paths) is in the build. Never
 publish a build the check failed.
+
+Deploy (Jeff's machine, after `npx wrangler login`):
+
+```powershell
+npm --prefix app run deploy:players
+```
+
+That builds, runs the check, and uploads `app/dist/player-site` with
+`app/pages/players-site/wrangler.jsonc`: Cloudflare now deploys Pages projects as a Worker
+with static assets (`wrangler deploy`), on Jeff's account.
 
 ## What's on it
 
@@ -49,8 +60,8 @@ party mustn't see the name.
 ## Deploy options
 
 - **GitHub Pages:** the engine repo is private, and Pages on a private repo needs a paid plan; a public mirror repo would publish only `dist/`.
-- **Cloudflare Pages or Netlify:** upload `app/dist/player-site` directly; free. Cloudflare Access can gate it to the players' emails (free up to 50 users).
-- Any of these without a login is readable by anyone with the URL (the page carries `noindex`).
+- **Cloudflare Pages (chosen):** upload `app/dist/player-site` directly; free.
+- **Public, no Access (Jeff, 2026-12-02):** anyone with the URL can read it (the page carries `noindex`), so a wrong tag leaks to anyone, not just the players. That is why Ben's check matters.
 
 ## Related
 
