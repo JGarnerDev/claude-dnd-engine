@@ -11,6 +11,11 @@ The version in [`VERSION`](./VERSION) always matches the top entry below.
 ### Added
 
 - Companion player guides: when a guide’s `pc` has no PC file, the page takes its stats from `historian/creatures/<pc>.md`. Creature files may carry the same `abilities`, `skills`, `ac` and `saves` as PC files (all four or none). With no level, the Abilities fold leaves out proficiency and the proficient-save colors. Bosco has a guide and his stats. A malformed-stats warning now names the file it read.
+- Player guides: an item's indented dash sub-bullets show as a list in its open text (search reads them too). Iggy's Celestial Revelation lists its three forms that way and spells out Inner Radiance's damage.
+
+### Fixed
+
+- Iggy's sheet: WIS save +2 (was +5 in the prose), Athletics +3.
 
 ## [0.126.0] — 2026-11-29
 
