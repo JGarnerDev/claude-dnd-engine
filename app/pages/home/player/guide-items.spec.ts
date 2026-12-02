@@ -124,6 +124,32 @@ describe("groupItems upcast", () => {
   });
 });
 
+describe("groupItems sub-bullets", () => {
+  it("lists indented bullets apart from the detail, with a trailing Tip split off", () => {
+    const [g] = groupItems({
+      title: "Turn",
+      slug: "turn",
+      body: [
+        "### Bonus action",
+        "",
+        "- **Transform:** pick one form",
+        "  for 1 minute.",
+        "  - **Wings:** fly",
+        "    speed.",
+        "  - **Shroud:** fear. Tip: round one.",
+        "- **Heal:** 2d4.",
+      ].join("\n"),
+    });
+    expect(g.items[0]).toMatchObject({
+      lead: "Transform",
+      detail: "pick one form for 1 minute.",
+      bullets: ["**Wings:** fly speed.", "**Shroud:** fear."],
+      tip: "round one.",
+    });
+    expect(g.items[1]).toMatchObject({ lead: "Heal", bullets: [] });
+  });
+});
+
 describe("splitMarkers", () => {
   it("splits Tip and Upcast in either order, each running to the next label", () => {
     expect(splitMarkers("Rules here. Tip: use it early. Upcast: +1 ally.")).toEqual({

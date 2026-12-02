@@ -7,7 +7,8 @@
 // A card's spells sit under a Spells divider, one sublist per level from cantrips up.
 // A spell's tile shows a C when it needs concentration; its open text spells out its
 // level and concentration. Its detail opens with the rules; what upcasting does and
-// the tip (when to use it) each get a line of their own.
+// the tip (when to use it) each get a line of their own. An item's indented sub-bullets
+// show as a list under its detail.
 
 import { Badge, Card } from "jeff-ui";
 import { InlineMd } from "../session/MarkdownView.js";
@@ -108,6 +109,15 @@ function OpenText({ opened, favs }: { opened: Opened; favs: StoredSet }) {
             <SpellMarks item={i} short={false} />
             <InlineMd md={i.detail} />
           </p>
+          {i.bullets.length > 0 && (
+            <ul className="pg-bullets">
+              {i.bullets.map((b, n) => (
+                <li key={n}>
+                  <InlineMd md={b} />
+                </li>
+              ))}
+            </ul>
+          )}
           {i.upcast && (
             <p className="pg-upcast">
               <strong>Upcast: </strong>

@@ -100,6 +100,16 @@ weaknesses: ""          # Narrative or mechanical vulnerabilities.
 stat_block: ""          # Link to an external stat block, or "inline" if appended to the body.
 affinity:               # Party companions only. Per-target liking, -10..+10; see meta/affinity.md.
   - "[[Owner or PC Name]] (n)"
+abilities:  str: 10 dex: 10 con: 10 int: 10 wis: 10 cha: 10
+                        # Party companions with a player guide. The six ability scores from the stat
+                        # block; the guide draws them as a radar chart. Give all four of abilities,
+                        # skills, ac and saves, or none.
+skills: {}              # Party companions with a player guide. All 18 skill modifiers (the stat
+                        # block's listed ones, the ability modifier for the rest); the guide draws
+                        # them as a radar chart.
+ac: 10                  # Party companions with a player guide. Armor class from the stat block.
+saves:  str: 0 dex: 0 con: 0 int: 0 wis: 0 cha: 0
+                        # Party companions with a player guide. The six saving throw modifiers.
 ---
 ```
 <!-- end generated -->

@@ -4,6 +4,8 @@
 // saves in the accent color) and Skills (a radar chart in sheet
 // order, grouped by ability with a colored arc each; CON has no skills). Both use
 // jeff-ui/charts RadarChart. A malformed PC file shows a warning in Abilities' place.
+// Both charts use fixed scales (abilities 0–20, skills SKILL_MIN–SKILL_MAX), the same for
+// every guide, so shapes compare across characters. Don't scale them per character (Jeff).
 
 import { Column, Disclosure, Grid, Notice, Row, Stat, Text } from "jeff-ui";
 import { RadarChart, type RadarGroup } from "jeff-ui/charts";
@@ -143,7 +145,7 @@ export function GuideAbilities({
   if (problem !== null)
     return (
       <Notice tone="warn">
-        {pc}'s stats can't be shown: {problem} (in historian/characters/pcs/{pc}.md).
+        {pc}'s stats can't be shown: {problem}.
       </Notice>
     );
   if (stats === null) return null;

@@ -113,6 +113,10 @@
 .pg-open-item .pg-tip {
   margin-top: var(--ui-space-2);
 }
+.pg-bullets {
+  margin: var(--ui-space-1) 0 0;
+  padding-inline-start: var(--ui-space-4);
+}
 /* A card's spells: a Spells divider, then one indented sublist per level. */
 .pg-tiles + .pg-spells,
 .pg-open + .pg-spells {

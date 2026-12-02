@@ -7,13 +7,13 @@ import { splitSections, type GuideSection } from "./guide-sections.js";
 export interface GuideFile {
   file: string;
   text: string;
-  /** `level` in historian/characters/pcs/<pc>.md; null if the file or field is missing. */
+  /** `level` in historian/characters/pcs/<pc>.md; null if the file or field is missing (a companion has none). */
   pcLevel: number | null;
   /** Completed sessions whose `pcs_present` lists the PC, by `session_number`, ascending. */
   sessionsPlayed: number[];
-  /** `abilities`, `skills`, `ac`, `saves` and `spellcasting` from the PC file (see `pcStats`); null or left out when it has none. */
+  /** `abilities`, `skills`, `ac`, `saves` and `spellcasting` from the PC file, or a companion's creature file (see `pcStats`); null or left out when it has none. */
   stats?: PcStats | null;
-  /** Why the PC file's stats couldn't be read, when they are there but malformed. */
+  /** Why the stats couldn't be read, when they are there but malformed, ending with the file's path. */
   statsProblem?: string | null;
 }
 

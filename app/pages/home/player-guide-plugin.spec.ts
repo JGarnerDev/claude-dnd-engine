@@ -3,6 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { loadGuides } from "./player-guide-plugin.js";
+import { SKILLS } from "./player/guide-file.js";
 
 let root = "";
 afterEach(() => rmSync(root, { recursive: true, force: true }));
@@ -54,6 +55,61 @@ describe("loadGuides", () => {
   it("gives a null level when the PC file is missing", () => {
     const r = repo({ "meta/player-guides/Shaw.md": "---\npc: Shaw\n---\n" });
     expect(loadGuides(r)[0].pcLevel).toBeNull();
+  });
+
+  it("falls back to a companion's creature file for stats, with no level", () => {
+    const pairs = (key: string, entries: [string, number][]) => [
+      `${key}:`,
+      ...entries.map(([k, v]) => `  ${k}: ${v}`),
+    ];
+    const creature = [
+      "---",
+      "ac: 13",
+      ...pairs("abilities", [
+        ["str", 3],
+        ["dex", 16],
+        ["con", 15],
+        ["int", 5],
+        ["wis", 14],
+        ["cha", 7],
+      ]),
+      ...pairs("saves", [
+        ["str", -4],
+        ["dex", 3],
+        ["con", 2],
+        ["int", -3],
+        ["wis", 2],
+        ["cha", -2],
+      ]),
+      ...pairs(
+        "skills",
+        SKILLS.map((s) => [s.key, 0]),
+      ),
+      "---",
+      "",
+    ].join("\n");
+    const r = repo({
+      "meta/player-guides/Bosco.md": '---\npc: "Bosco"\n---\n',
+      "historian/creatures/Bosco.md": creature,
+    });
+    const [g] = loadGuides(r);
+    expect(g.pcLevel).toBeNull();
+    expect(g.stats?.ac).toBe(13);
+    expect(g.stats?.abilities.dex).toBe(16);
+    expect(g.statsProblem).toBeNull();
+  });
+
+  it("prefers the PC file, and names the file whose stats are malformed", () => {
+    const r = repo({
+      "meta/player-guides/Iggy.md": '---\npc: "Iggy"\n---\n',
+      "historian/characters/pcs/Iggy.md": "---\nlevel: 6\nac: 15\n---\n",
+      "historian/creatures/Iggy.md": "---\nac: 99\n---\n",
+    });
+    const [g] = loadGuides(r);
+    expect(g.pcLevel).toBe(6);
+    expect(g.statsProblem).toMatch(
+      /^missing abilities, skills, saves .*\(in historian\/characters\/pcs\/Iggy\.md\)$/,
+    );
   });
 
   it("returns no guides when the folder is missing", () => {

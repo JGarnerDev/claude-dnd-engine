@@ -23,7 +23,7 @@ abilities:
   wis: 14
   cha: 18
 skills:
-  athletics: 1
+  athletics: 3
   acrobatics: 5
   sleight_of_hand: 3
   stealth: 3
@@ -294,8 +294,8 @@ What Jeff wants for Iggy this season, from the 2026-10-13 handout. These are wis
 Bard 3 (College of Valor) / Paladin 2 · Aasimar *(sheet re-ingested 2026-11-25)* · Entertainer · Chaotic Good · Medium.
 
 - **Defenses:** AC 17 (hide armor + shield + Defense), HP 40, Hit Dice 3d8 + 2d10, initiative +2, passive Perception 13. Resistant to radiant and necrotic damage.
-- **Ability scores:** STR 10, DEX 15 (save +5), CON 15, INT 10, WIS 14 (save +5), CHA 18 (save +7).
-- **Skills:** Performance +10, Persuasion +10, Intimidation +7, Deception +5, Acrobatics +5; Jack of All Trades on the rest.
+- **Ability scores:** STR 10, DEX 15 (save +5), CON 15, INT 10, WIS 14 (save +2), CHA 18 (save +7).
+- **Skills:** Performance +10, Persuasion +10, Intimidation +7, Deception +5, Acrobatics +5, Athletics +3; Jack of All Trades on the rest.
 - **Spellcasting:** CHA; save DC 15, spell attack +7. Slots: 4 × 1st, 3 × 2nd.
 - **Senses:** Darkvision 60 ft (Aasimar). The sheet's darkvision field reads 0, a sheet error that Jeff confirmed on 2026-10-05.
 - **Languages:** Common, Celestial, Draconic (chosen 2026-11-25). Celestial is a 2024 Rare language, which an origin normally can't grant: confirm with DM.

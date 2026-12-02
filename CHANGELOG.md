@@ -6,6 +6,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versioning rules
 
 The version in [`VERSION`](./VERSION) always matches the top entry below.
 
+## [0.127.0] — 2026-12-01
+
+### Added
+
+- Companion player guides: when a guide’s `pc` has no PC file, the page takes its stats from `historian/creatures/<pc>.md`. Creature files may carry the same `abilities`, `skills`, `ac` and `saves` as PC files (all four or none). With no level, the Abilities fold leaves out proficiency and the proficient-save colors. Bosco has a guide and his stats. A malformed-stats warning now names the file it read.
+
 ## [0.126.0] — 2026-11-29
 
 ### Added

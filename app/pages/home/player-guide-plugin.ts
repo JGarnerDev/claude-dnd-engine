@@ -1,11 +1,12 @@
 // Vite plugin: feed the player guide page (/players) every guide in
 // meta/player-guides/*.md (files starting with `_` are templates and skipped).
 //
-// Each guide comes with the PC file's current `level`, `abilities` and `skills`, read from
-// historian/characters/pcs/<pc>.md, and the completed sessions whose `pcs_present`
+// Each guide comes with the PC file's current `level` and stats, read from
+// historian/characters/pcs/<pc>.md (or, for a companion with no PC file, its creature file
+// historian/creatures/<pc>.md, which has stats but no level), and the completed sessions whose `pcs_present`
 // lists the PC (historian/sessions/), so the page can warn when the guide lags either.
-// Exposed as the virtual module `virtual:player-guides`; editing a guide or a PC
-// file reloads the page.
+// Exposed as the virtual module `virtual:player-guides`; editing a guide, a PC or
+// creature file, or a session reloads the page.
 
 import { readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -35,17 +36,35 @@ interface PcFile {
   statsProblem: string | null;
 }
 
-/** What the page needs from historian/characters/pcs/<pc>.md; bad stats are reported, not thrown. */
-function pcFile(pcsDir: string, pc: string): PcFile {
-  const text = readText(resolve(pcsDir, `${pc}.md`));
-  if (text === null) return { pcLevel: null, stats: null, statsProblem: null };
-  const raw = frontmatterValue(text, "level");
-  const pcLevel = raw !== null && /^\d+$/.test(raw) ? Number(raw) : null;
-  try {
-    return { pcLevel, stats: pcStats(text), statsProblem: null };
-  } catch (e) {
-    return { pcLevel, stats: null, statsProblem: e instanceof Error ? e.message : String(e) };
+/** Where a guide's stats can come from, first match wins (paths relative to the repo root). */
+const STAT_DIRS = [
+  ["historian", "characters", "pcs"],
+  ["historian", "creatures"],
+] as const;
+
+/**
+ * What the page needs from the PC's file (historian/characters/pcs/<pc>.md) or, failing
+ * that, a companion's creature file (historian/creatures/<pc>.md). Bad stats are
+ * reported with the file's path, not thrown.
+ */
+function pcFile(repoRoot: string, pc: string): PcFile {
+  for (const dir of STAT_DIRS) {
+    const text = readText(resolve(repoRoot, ...dir, `${pc}.md`));
+    if (text === null) continue;
+    const raw = frontmatterValue(text, "level");
+    const pcLevel = raw !== null && /^\d+$/.test(raw) ? Number(raw) : null;
+    try {
+      return { pcLevel, stats: pcStats(text), statsProblem: null };
+    } catch (e) {
+      const why = e instanceof Error ? e.message : String(e);
+      return {
+        pcLevel,
+        stats: null,
+        statsProblem: `${why} (in ${[...dir, `${pc}.md`].join("/")})`,
+      };
+    }
   }
+  return { pcLevel: null, stats: null, statsProblem: null };
 }
 
 interface PlayedSession {
@@ -88,7 +107,6 @@ function sessionsWith(sessions: readonly PlayedSession[], pc: string): number[] 
 
 export function loadGuides(repoRoot: string): GuideFile[] {
   const guidesDir = resolve(repoRoot, "meta", "player-guides");
-  const pcsDir = resolve(repoRoot, "historian", "characters", "pcs");
   const sessions = playedSessions(resolve(repoRoot, "historian", "sessions"));
   let names: string[];
   try {
@@ -99,14 +117,14 @@ export function loadGuides(repoRoot: string): GuideFile[] {
   return names.sort().map((file) => {
     const text = readText(resolve(guidesDir, file)) ?? "";
     const pc = frontmatterValue(text, "pc") ?? file.replace(/\.md$/, "");
-    return { file, text, ...pcFile(pcsDir, pc), sessionsPlayed: sessionsWith(sessions, pc) };
+    return { file, text, ...pcFile(repoRoot, pc), sessionsPlayed: sessionsWith(sessions, pc) };
   });
 }
 
 export function playerGuides(repoRoot: string): Plugin {
   const watched = [
     resolve(repoRoot, "meta", "player-guides"),
-    resolve(repoRoot, "historian", "characters", "pcs"),
+    ...STAT_DIRS.map((dir) => resolve(repoRoot, ...dir)),
     resolve(repoRoot, "historian", "sessions"),
   ];
   return {

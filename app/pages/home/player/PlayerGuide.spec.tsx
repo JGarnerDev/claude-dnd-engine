@@ -142,6 +142,30 @@ describe("PlayerGuide", () => {
     expect(left.textContent).toMatch(/12CHADC\+4CHAatk13WISDC\+5WISatk/);
   });
 
+  it("shows a companion's stats with no level: no Prof, no proficient saves, no warning", () => {
+    const skills = Object.fromEntries(SKILLS.map((sk) => [sk.key, 0])) as PcStats["skills"];
+    const stats: PcStats = {
+      abilities: { str: 3, dex: 16, con: 15, int: 5, wis: 14, cha: 7 },
+      skills: { ...skills, stealth: 5 },
+      ac: 13,
+      saves: { str: -4, dex: 3, con: 2, int: -3, wis: 2, cha: -2 },
+      spellcasting: [],
+    };
+    const bosco = guide("Bosco", 1, null, [36, 37, 38]);
+    const companion = { ...bosco, text: bosco.text.replace("level: 1\n", ""), stats };
+    const { container } = render(<PlayerGuide files={[companion]} />);
+    const left = screen.getByRole("complementary", { name: "Abilities and roleplay" });
+    expect(
+      within(left).getByRole("img", { name: /^Bosco's ability scores: STR 3 \(-4\)/ }),
+    ).toBeTruthy();
+    expect(left.textContent).toMatch(/13AC/);
+    expect(left.textContent).not.toMatch(/Prof/);
+    expect(left.querySelector("[title$='save: proficient']")).toBeNull();
+    expect(screen.getAllByRole("img", { name: /Bosco's skill modifiers/ })).toHaveLength(2);
+    // No level, so no level warning; the sessions warning still applies.
+    expect(container.querySelector(".pg-stale")?.textContent).not.toMatch(/is level/);
+  });
+
   it("shows no charts without stats, and says why when the PC file's are malformed", () => {
     const { rerender } = render(<PlayerGuide files={[guide("Iggy", 5, 5)]} />);
     expect(screen.queryByRole("img", { name: /ability scores/ })).toBeNull();

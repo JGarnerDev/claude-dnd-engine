@@ -13,8 +13,10 @@ export interface GuideItem {
   favKey: string;
   /** The bold lead ("Divine Smite", "Is an ally at 0 HP?"), or null when the bullet has none. */
   lead: string | null;
-  /** Everything after the lead, as inline markdown. */
+  /** Everything after the lead up to its first sub-bullet, as inline markdown. */
   detail: string;
+  /** The item's indented `- ` sub-bullets, each as inline markdown, in order; empty for none. */
+  bullets: string[];
   /** True when the lead's spell tags include "concentration": the spell needs concentration. */
   concentration: boolean;
   /** The spell's level from the lead's tags ("1st", "cantrip"), or null when it has none. */
@@ -51,6 +53,9 @@ export interface GroupHit {
 }
 
 const BULLET = /^(?:[-*]|\d+\.)\s+(.*)$/;
+const SUB_BULLET = /^\s+[-*]\s+(.*)$/;
+/** Where a sub-bullet starts inside an item's joined text. */
+const SUB_SPLIT = "\n- ";
 const LEAD = /^\*\*(.+?)\*\*:?\s*(.*)$/s;
 const TAGS = /^(.*?)\s*\(([^()]*)\)$/;
 const LEVELS = ["cantrip", "1st", "2nd", "3rd", "4th", "5th", "6th", "7th", "8th", "9th"];
@@ -105,6 +110,12 @@ export function splitMarkers(detail: string): {
   return out;
 }
 
+/** Split an item's text at its sub-bullets: the lines before them, then each bullet. */
+export function splitBullets(text: string): { detail: string; bullets: string[] } {
+  const [detail, ...bullets] = text.split(SUB_SPLIT);
+  return { detail, bullets };
+}
+
 function slug(s: string): string {
   return s
     .toLowerCase()
@@ -130,7 +141,7 @@ function toItem({
       id,
       favKey: id,
       lead: null,
-      detail: raw,
+      ...splitBullets(raw),
       concentration: false,
       level: null,
       upcast: null,
@@ -144,9 +155,14 @@ function toItem({
     lead: spell.name,
     concentration: spell.concentration,
     level: spell.level,
-    ...splitMarkers(m[2]),
+    ...withBullets(splitMarkers(m[2])),
     part,
   };
+}
+
+/** splitMarkers' result with the detail's sub-bullets split off. Tip and Upcast close the item. */
+function withBullets(m: ReturnType<typeof splitMarkers>) {
+  return { ...m, ...splitBullets(m.detail) };
 }
 
 interface RawGroup {
@@ -182,7 +198,10 @@ export function groupItems(section: GuideSection): GuideGroup[] {
       continue;
     }
     const b = BULLET.exec(line);
-    if (b) {
+    const sub = SUB_BULLET.exec(line);
+    if (sub && g.raw.length > 0) {
+      g.raw[g.raw.length - 1].text += SUB_SPLIT + sub[1].trim();
+    } else if (b) {
       g.raw.push({ text: b[1], part: g.part });
       if (/^\d+\./.test(line)) g.ordered = true;
     } else if (/^\s+\S/.test(line) && g.raw.length > 0) {
@@ -264,7 +283,7 @@ export function searchTree(tree: readonly TreeSection[], words: readonly string[
         : group.items.filter((i) =>
             hasAll(
               words,
-              `${i.lead ?? ""} ${i.level ?? ""} ${i.detail} ${i.upcast ?? ""} ${i.tip ?? ""}`,
+              `${i.lead ?? ""} ${i.level ?? ""} ${i.detail} ${i.bullets.join(" ")} ${i.upcast ?? ""} ${i.tip ?? ""}`,
             ),
           );
       return items.length > 0 ? [{ section: s.title, group, items }] : [];

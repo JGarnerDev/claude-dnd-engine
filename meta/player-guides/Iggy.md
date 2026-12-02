@@ -124,15 +124,16 @@ guide_confirmed: 35
 - **Healing Word (1st):** bonus action, range 60 ft, one creature you can see regains 2d4 + 3 HP
   (your CHA). Tip: how you get someone up from across the room. Upcast: +2d4 per slot level above
   1st (4d4 + 3 with a 2nd).
-- **Celestial Revelation (once per long rest):** bonus action, transform for 1 minute. Once on
-  each of your turns, one target you damage with an attack or a spell takes +3 extra damage (your
-  proficiency bonus). Pick one form each time: *Heavenly Wings* (spectral wings: a fly speed equal
-  to your speed; the extra damage is radiant), *Inner Radiance* (you shed bright light in 10 ft
-  and dim light 10 ft more, and each creature within 10 ft takes 3 radiant at the end of each of
-  your turns; the extra damage is radiant) or *Necrotic Shroud* (when you transform, each creature
-  you choose within 10 ft makes a DC 15 CHA save or is Frightened of you until the end of your
-  next turn; the extra damage is necrotic). Tip: it costs the turn's bonus action, so no Smite
-  that turn. Use it on round one of a long fight.
+- **Celestial Revelation (once per long rest):** bonus action, transform for 1 minute (10
+  rounds) in one of three forms. Every form: once per turn, the first target you damage with an
+  attack or a spell takes +3 extra damage.
+  - **Heavenly Wings:** the +3 is radiant, and you get a fly speed equal to your speed.
+  - **Inner Radiance:** the +3 is radiant. Also, at the end of your turn, everyone within 10 ft
+    takes 3 radiant, allies too. So an enemy you hit and stay next to takes 6 extra a round.
+  - **Necrotic Shroud:** the +3 is necrotic, and when you transform, creatures you choose within
+    10 ft make a DC 15 CHA save or are Frightened of you until the end of your next turn. Tip: it
+    costs the turn's bonus action, so no Smite that turn; use it round one of a long fight.
+    Radiance burns allies too: keep Bosco (2 HP) and anyone low out of 10 ft, or pick Wings.
 - **Oathcaller's call (once per short rest):** one enemy within 30 ft makes a WIS save. On a
   failure it has disadvantage attacking anyone but you until your next turn, and if it attacks
   someone else anyway, you get a reaction attack (Oathcaller's strike). Tip: call the enemy that's

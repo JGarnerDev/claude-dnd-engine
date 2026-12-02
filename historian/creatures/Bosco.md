@@ -13,6 +13,40 @@ size: tiny
 alignment: unaligned
 location: "[[The Golden Lioness]] (with the party, in Aethryn)"
 stat_block: "inline"
+ac: 13
+abilities:
+  str: 3
+  dex: 16
+  con: 15
+  int: 5
+  wis: 14
+  cha: 7
+saves:
+  str: -4
+  dex: 3
+  con: 2
+  int: -3
+  wis: 2
+  cha: -2
+skills:
+  athletics: -4
+  acrobatics: 3
+  sleight_of_hand: 3
+  stealth: 5
+  arcana: -3
+  history: -3
+  investigation: -3
+  nature: -3
+  religion: -3
+  animal_handling: 2
+  insight: 2
+  medicine: 2
+  perception: 5
+  survival: 4
+  deception: -2
+  intimidation: -2
+  performance: -2
+  persuasion: -2
 aliases:
   - "Bosco Trashborn, the Pillager"
 importance: major
