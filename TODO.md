@@ -36,6 +36,7 @@ Ordered for the first homebrew session (game night Tuesday 2026-10-06). Top item
 
 Read `scheduler/campaign/_handover.md` first.
 
+- **107.** 🙋 **Ben** — **Session 36 review and recap:** Jeff ingested S36 player-safe; check the DM-side timestamps, update your trackers and run `/recap`: [notes](tasks/session-36-ben-review.md)
 - **71.** 🤝 **Ben + Tyler** — **Shaw's letter and reward:** Tyler's [[Shaw Proudfoot]] bridges Jeff's run into Ben's; the letter's text and reward, the Bane-canon flag and the chain shirt are still open: [notes](tasks/tyler-bridge.md)
 - **88.** 🤝 **Ben + Kellan** — **Shadowless Spear sheet:** write Kellan the Shadowless Spear item sheet and move the item to the historian before Halsby's next fight: [notes](tasks/shadowless-spear.md)
 - **97.** 🙋 **Ben → Kellan, Paul, Miguel** — **Ask about PC arcs:** ask Kellan, Paul and Miguel what they want for Halsby, Luci and Odibli; their PC arcs are guesses until then: [notes](tasks/player-intent-three-pcs.md)
