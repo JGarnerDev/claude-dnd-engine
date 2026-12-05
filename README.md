@@ -97,7 +97,7 @@ Everything else is identical by design: same printed output (the slash commands 
 
 ### Markdown formatting
 
-Entity files, commands, and docs are Markdown. A `.markdownlint.json` at the repo root defines the rules (tuned for Obsidian — long lines and frontmatter-first files are allowed). `uv run scripts/setup-hooks.py` points git at `.githooks/` and installs `markdownlint-cli2@0.13.0` (the exact pin that runs on node 18). After that, a pre-commit hook auto-fixes staged `.md` files and re-stages the changes — you never format by hand. The hook is non-blocking: if a rule can't be auto-fixed (e.g. a code fence missing a language), the commit still goes through. To format the whole repo on demand: `markdownlint-cli2 --fix "*.md" "**/*.md" "!node_modules/**"`.
+Entity files, commands, and docs are Markdown. A `.markdownlint.json` at the repo root defines the rules (tuned for Obsidian — long lines and frontmatter-first files are allowed). `uv run scripts/setup-hooks.py` points git at `.githooks/` and installs `markdownlint-cli2@0.24.2`. After that, a pre-commit hook auto-fixes staged `.md` files and re-stages the changes — you never format by hand. The hook is non-blocking: if a rule can't be auto-fixed (e.g. a code fence missing a language), the commit still goes through. To format the whole repo on demand: `markdownlint-cli2 --fix "*.md" "**/*.md" "!node_modules/**"`.
 
 ### Why the semantic index?
 

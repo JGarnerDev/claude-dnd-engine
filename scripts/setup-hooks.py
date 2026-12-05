@@ -20,11 +20,11 @@ def main() -> int:
 
     npm = shutil.which("npm")
     if not npm:
-        print("npm not found; install Node.js, then run: npm install -g markdownlint-cli2@0.13.0")
+        print("npm not found; install Node.js, then run: npm install -g markdownlint-cli2@0.24.2")
         return 1
 
-    print("Installing markdownlint-cli2@0.13.0 globally (node 18 pin)...")
-    result = subprocess.run([npm, "install", "-g", "markdownlint-cli2@0.13.0"])
+    print("Installing markdownlint-cli2@0.24.2 globally...")
+    result = subprocess.run([npm, "install", "-g", "markdownlint-cli2@0.24.2"])
     return result.returncode
 
 
