@@ -29,6 +29,10 @@ const pages: Pages = {
   run: async () => ({ Component: () => <p>runner</p> }),
   players: async () => ({ Component: () => <p>guides</p> }),
   entity: () => import("./EntityPage.js"),
+  sessions: async () => ({ Component: () => null }),
+  mysteries: async () => ({ Component: () => null }),
+  reputation: async () => ({ Component: () => null }),
+  maps: async () => ({ Component: () => null }),
   entities: async () => ({
     root: "/repo",
     entities: ["Sable", "Lioness", "Marlow"].map(ref),

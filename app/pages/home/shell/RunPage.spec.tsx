@@ -18,6 +18,10 @@ const pages: Pages = {
   run: () => import("./RunPage.js"),
   players: async () => ({ Component: () => null }),
   entity: async () => ({ Component: () => null }),
+  sessions: async () => ({ Component: () => null }),
+  mysteries: async () => ({ Component: () => null }),
+  reputation: async () => ({ Component: () => null }),
+  maps: async () => ({ Component: () => null }),
   entities: async () => ({ root: "", entities: [] }),
 };
 

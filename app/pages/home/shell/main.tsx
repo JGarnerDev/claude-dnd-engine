@@ -18,6 +18,10 @@ const pages: Pages = {
   run: () => import("./RunPage.js"),
   players: () => import("./PlayersPage.js"),
   entity: () => import("./EntityPage.js"),
+  sessions: () => import("./SessionsPage.js"),
+  mysteries: () => import("./MysteriesPage.js"),
+  reputation: () => import("./ReputationPage.js"),
+  maps: () => import("./MapsPage.js"),
   entities: () => import("virtual:entity-index").then((m) => m.default),
 };
 

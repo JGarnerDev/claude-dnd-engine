@@ -88,6 +88,32 @@ function Pc({ p }: { p: PcReputation }) {
   );
 }
 
+// Party fame, then a card per PC: the slide passes the PCs who moved, the
+// Reputation page (shell/ReputationPage.tsx) every PC.
+export function ReputationBoard({ r, pcs }: { r: Reputation; pcs: PcReputation[] }) {
+  return (
+    <Column gap={4} className="rp-wrap">
+      <Text size="lg" caps strong tone="muted" className="rp-party">
+        Party fame{" "}
+        <Text as="span" numeric hue={TRACK_HUE.fame}>
+          <b>{num(r.partyFame)}</b>
+        </Text>
+        {r.partyTier && (
+          <>
+            {" "}
+            <span className="rp-party-tier">{r.partyTier}</span>
+          </>
+        )}
+      </Text>
+      <Grid min="28rem" gap={4} className="rp-grid">
+        {pcs.map((p, i) => (
+          <Pc key={i} p={p} />
+        ))}
+      </Grid>
+    </Column>
+  );
+}
+
 const moved = (t: RepTrack) => t.gain > 0 || t.up;
 
 // The reputation slide, or none when nobody gained (meta/recap-slides.md → Deck weight:
@@ -99,27 +125,7 @@ export function reputationSlides(r: Reputation | null | undefined): DeckSlide[] 
     {
       title: "Reputation",
       md: "",
-      body: (
-        <Column gap={4} className="rp-wrap">
-          <Text size="lg" caps strong tone="muted" className="rp-party">
-            Party fame{" "}
-            <Text as="span" numeric hue={TRACK_HUE.fame}>
-              <b>{num(r.partyFame)}</b>
-            </Text>
-            {r.partyTier && (
-              <>
-                {" "}
-                <span className="rp-party-tier">{r.partyTier}</span>
-              </>
-            )}
-          </Text>
-          <Grid min="28rem" gap={4} className="rp-grid">
-            {pcs.map((p, i) => (
-              <Pc key={i} p={p} />
-            ))}
-          </Grid>
-        </Column>
-      ),
+      body: <ReputationBoard r={r} pcs={pcs} />,
     },
   ];
 }

@@ -6,6 +6,17 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versioning rules
 
 The version in [`VERSION`](./VERSION) always matches the top entry below.
 
+## [0.132.0] — 2026-12-05
+
+### Added
+
+- **List pages** in the DM app, each in the Ctrl+K palette: `/<campaign>/sessions` (every session with its cliffhanger, cards, date, and a Run it link for planned ones), `/<campaign>/mysteries` (open and answered questions), `/<campaign>/reputation` (the campaign-wide reputation board) and `/<campaign>/maps` (battle and world maps from `maps/`, plus each session's handouts). This finishes the navigation rebuild.
+- `scripts/campaign-lists.py` prints the data behind them; the dev server serves it at `/__lists?world=`, and map images (from under `maps/` only) at `/__map?path=`.
+
+### Changed
+
+- The runner's reputation slide and the Reputation page share one `ReputationBoard` component.
+
 ## [0.131.1] — 2026-12-05
 
 ### Fixed

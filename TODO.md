@@ -10,7 +10,6 @@ Open work for the engine and the table, one line per item, each linking its note
 
 - [ ] Tell the collaborators about the frontmatter link-quoting rule (Jeff): [`tasks/schema-migration/TODO.md`](tasks/schema-migration/TODO.md)
 - [ ] Give every collaborator who runs the app read access to `JGarnerDev/jeff-ui-project` (Jeff): [`tasks/react-migration/TODO.md`](tasks/react-migration/TODO.md)
-- [ ] Rebuild the app's navigation (campaign hub, Ctrl+K jump, entity pages, full-screen Table and Players views), phases 1–5 done, phase 6 next (list pages): [`tasks/app-navigation/TODO.md`](tasks/app-navigation/TODO.md)
 - [ ] Home's Still open reads task entities by world instead of parsing TODO.md (`notes-kit tasks` is in the engine now): [`tasks/home-open-items.md`](tasks/home-open-items.md)
 - [ ] Player site (static timeline and guides, no DM material), live and public; Ben checks his campaign (item 108): [`tasks/player-site.md`](tasks/player-site.md)
 - [ ] `/sync` to the template, waits on a `data/` leak review and Jeff's `notes-kit` call: [`../claude-dnd-engine-template/TODO.md`](../claude-dnd-engine-template/TODO.md) (Engine Maintenance)

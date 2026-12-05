@@ -22,6 +22,7 @@ import { sessionData } from "./session-data-plugin";
 import { playerGuides } from "./player-guide-plugin";
 import { entityIndex } from "./entity-index-plugin";
 import { campaignHome } from "./campaign-home-plugin";
+import { campaignLists } from "./campaign-lists-plugin";
 
 const here = dirname(fileURLToPath(import.meta.url)); // app/pages/home
 const repoRoot = resolve(here, "..", "..", ".."); // up out of app/pages/home to the campaign repo root
@@ -36,6 +37,7 @@ export default defineConfig({
     playerGuides(repoRoot),
     entityIndex(repoRoot),
     campaignHome(repoRoot),
+    campaignLists(repoRoot),
   ],
   optimizeDeps,
   server: {

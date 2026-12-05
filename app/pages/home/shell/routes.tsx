@@ -7,6 +7,10 @@
 //   /<campaign>/timeline/tracks  the campaign tracks, under the top bar
 //   /<campaign>/run[/<n>]      the Table view: the session runner (session n, or
 //                              the default one), full screen
+//   /<campaign>/sessions       every session of the world, under the top bar
+//   /<campaign>/mysteries      the mysteries tracker's open and answered questions
+//   /<campaign>/reputation     every PC's fame and infamy, as of the latest deeds
+//   /<campaign>/maps           the map images on disk and the handout cards
 //   /<campaign>/<kind>/<slug>  an entity's page, under the top bar
 //   /players[/<pc>]            the Players view: the player guides, no DM chrome
 //
@@ -34,6 +38,7 @@ import { type Campaign, defaultCampaign } from "./campaigns.js";
 import { CampaignContext, useCampaign } from "./CampaignContext.js";
 import { type EntityIndex, type EntityTable, entityTable } from "./entities.js";
 import { fetchHome } from "./home.js";
+import { fetchLists } from "./lists.js";
 import { PaletteProvider } from "./Palette.js";
 import { RouteLink } from "./RouteLink.js";
 import { TopBar } from "./TopBar.js";
@@ -55,6 +60,11 @@ export interface Pages {
   run: LazyPage;
   players: LazyPage;
   entity: LazyPage;
+  // The list pages; their data comes from the route's loader (fetchLists).
+  sessions: LazyPage;
+  mysteries: LazyPage;
+  reputation: LazyPage;
+  maps: LazyPage;
   // Every entity, for the palette and the entity pages.
   entities: () => Promise<EntityIndex>;
 }
@@ -73,6 +83,12 @@ export function appRoutes(campaigns: Campaign[], pages: Pages): RouteObject[] {
     if (!c) throw data(null, { status: 404 });
     const [t, home] = await Promise.all([loadTable(), fetchHome(c.world, request.signal)]);
     return { table: t, home };
+  };
+  const loadLists: LoaderFunction = async ({ params, request }) => {
+    const c = campaigns.find((x) => x.id === params.campaign);
+    if (!c) throw data(null, { status: 404 });
+    const [t, lists] = await Promise.all([loadTable(), fetchLists(c.world, request.signal)]);
+    return { table: t, lists };
   };
   return [
     {
@@ -100,6 +116,10 @@ export function appRoutes(campaigns: Campaign[], pages: Pages): RouteObject[] {
                   path: "timeline/tracks",
                   element: <TimelinePage Timeline={pages.Timeline} view="tracks" />,
                 },
+                { path: "sessions", loader: loadLists, lazy: pages.sessions },
+                { path: "mysteries", loader: loadLists, lazy: pages.mysteries },
+                { path: "reputation", loader: loadLists, lazy: pages.reputation },
+                { path: "maps", loader: loadLists, lazy: pages.maps },
                 { path: ":kind/:slug", loader: loadEntity, lazy: pages.entity },
               ],
             },

@@ -6,6 +6,7 @@ import type { EntityRef } from "../session/types.js";
 import { campaignsOf, type Campaign } from "./campaigns.js";
 import type { EntityPageData } from "./EntityPage.js";
 import type { HomePageData } from "./HomePage.js";
+import type { ListPageData } from "./ListPage.js";
 import { appRoutes, type Pages } from "./routes.js";
 
 // Stand-in pages: the real ones read virtual data modules.
@@ -41,8 +42,23 @@ const pages: Pages = {
       <p data-testid="entity">entity:{(useLoaderData() as EntityPageData).entry.ref.name}</p>
     ),
   }),
+  sessions: listStub("sessions"),
+  mysteries: listStub("mysteries"),
+  reputation: listStub("reputation"),
+  maps: listStub("maps"),
   entities: async () => ({ root: "/repo", entities: ENTITIES }),
 };
+
+// A list page stub: its name and the world its loader asked /__lists for.
+function listStub(name: string) {
+  return async () => ({
+    Component: () => (
+      <p data-testid="list">
+        {name}:{(useLoaderData() as ListPageData).lists.world || "all"}
+      </p>
+    ),
+  });
+}
 
 const ref = (name: string, type: string, campaign = "", aliases: string[] = []): EntityRef => ({
   name,
@@ -215,6 +231,15 @@ describe("entity pages", () => {
     expect((await screen.findByTestId("entity")).textContent).toBe("entity:Castle Ravenloft");
   });
 
+  it("opens a campaign's list pages, scoped by its world", async () => {
+    open("/curse-of-strahd/sessions");
+    expect((await screen.findByTestId("list")).textContent).toBe("sessions:strahd");
+    expect(document.querySelector(".shell-topbar")).not.toBeNull();
+    cleanup();
+    open("/redwater/maps");
+    expect((await screen.findByTestId("list")).textContent).toBe("maps:homebrew");
+  });
+
   it("shows not-found for an unknown entity", async () => {
     open("/redwater/location/nowhere");
     expect(await screen.findByText(/No page here/)).toBeTruthy();
@@ -272,6 +297,17 @@ describe("the Ctrl+K palette", () => {
     await screen.findByTestId("run");
     press();
     expect(screen.getByRole("combobox", { name: "Go to" })).toBeTruthy();
+  });
+
+  it("opens the list pages by name", async () => {
+    const router = open("/redwater/timeline");
+    await screen.findByTestId("home");
+    press();
+    const box = screen.getByRole("combobox", { name: "Go to" });
+    fireEvent.change(box, { target: { value: "mysteries" } });
+    fireEvent.keyDown(box, { key: "Enter" });
+    expect((await screen.findByTestId("list")).textContent).toBe("mysteries:homebrew");
+    expect(where(router)).toBe("/redwater/mysteries");
   });
 
   it("isn't on the players' guide", async () => {

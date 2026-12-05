@@ -50,6 +50,10 @@ export function paletteItems({
     page("home", "Home", `/${current.id}`, ["next", "prep", "todo", "party"]),
     page("world", "World timeline", `/${current.id}/timeline`, ["timeline"]),
     page("tracks", "Campaign timeline", `/${current.id}/timeline/tracks`, ["tracks", "timeline"]),
+    page("sessions", "Sessions", `/${current.id}/sessions`, ["played", "planned", "recap"]),
+    page("mysteries", "Mysteries", `/${current.id}/mysteries`, ["questions", "answers"]),
+    page("reputation", "Reputation", `/${current.id}/reputation`, ["fame", "infamy"]),
+    page("maps", "Maps and handouts", `/${current.id}/maps`, ["battle maps", "cards"]),
     page("run", "Run session", `/${current.id}/run`, ["runner", "table"]),
     page("players", "Player guide", "/players", ["players", "pcs"]),
   ];

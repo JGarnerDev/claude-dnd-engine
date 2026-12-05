@@ -106,6 +106,10 @@ const pages: Pages = {
   run: async () => ({ Component: () => <p data-testid="run">runner</p> }),
   players: async () => ({ Component: () => <p data-testid="players">guides</p> }),
   entity: async () => ({ Component: EntityStub }),
+  sessions: async () => ({ Component: () => null }),
+  mysteries: async () => ({ Component: () => null }),
+  reputation: async () => ({ Component: () => null }),
+  maps: async () => ({ Component: () => null }),
   entities: async () => ({
     root: "/repo",
     entities: [
