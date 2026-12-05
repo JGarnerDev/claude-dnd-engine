@@ -1,3 +1,11 @@
+---
+type: task
+summary: "Re-ingest Odibli's Roll20 sheet (on file: level 4; now Wizard 5)"
+status: backlog
+next_by: jeff
+updated: 2026-12-05
+---
+
 # Re-ingest Odibli's Roll20 sheet (on file: level-4 values (slots 4/3, HP 22, 4d6 hit dice, DC 15 / +7); now Wizard 5)
 
 TODO item (⚪ Backlog). Who acts: 🙋 **Jeff** (with Miguel).

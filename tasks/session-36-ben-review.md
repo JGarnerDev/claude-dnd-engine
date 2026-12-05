@@ -1,3 +1,11 @@
+---
+type: task
+summary: "Check Session 36's DM-side timestamps, update Ben's trackers and run /recap"
+status: open
+next_by: ben
+updated: 2026-12-05
+---
+
 # Review Session 36's inbox note for DM-side items, then run /recap
 
 TODO item (Ben's run — handed over 2026-11-25). Who acts: 🙋 **Ben**.

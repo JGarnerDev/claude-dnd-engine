@@ -1,3 +1,12 @@
+---
+type: task
+summary: "Fill Halsby's race and background (still TBD) when Kellan has them"
+status: waiting
+next_by: ben
+waits_on: ["Kellan's race and background for Halsby"]
+updated: 2026-12-05
+---
+
 # Fill Halsby's race and background (still TBD) when Kellan has them
 
 TODO item (Ben's run — handed over 2026-11-25). Who acts: 🙋 **Ben**.

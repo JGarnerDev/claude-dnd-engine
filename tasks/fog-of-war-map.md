@@ -1,3 +1,11 @@
+---
+type: task
+summary: "Roll20 region map with fog of war, revealed as the party travels"
+status: open
+next_by: jeff
+updated: 2026-12-05
+---
+
 # Roll20 region map with fog of war, revealed as the party travels
 
 TODO item (Session 34 prep — cards and the region map). Who acts: 🙋 **Jeff**.

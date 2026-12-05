@@ -1,3 +1,11 @@
+---
+type: task
+summary: "FYI: session-state.py lists acts from both campaigns; fix before the act count grows"
+status: open
+next_by: anyone
+updated: 2026-12-05
+---
+
 # Session-state.py lists acts from both campaigns; fix before the act count grows
 
 TODO item (New from the branch-merge pass (2026-10-01)). Who acts: ⚪ **anyone** (FYI).

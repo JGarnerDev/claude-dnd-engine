@@ -1,3 +1,11 @@
+---
+type: task
+summary: "Tell the collaborators about the frontmatter link-quoting rule"
+status: open
+next_by: jeff
+updated: 2026-12-05
+---
+
 # TODO: schema migration
 
 Plan: [PLAN.md](PLAN.md). Claude keeps this list current.

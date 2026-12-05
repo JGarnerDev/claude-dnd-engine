@@ -1,3 +1,11 @@
+---
+type: task
+summary: "Backfill daypart and order on 23 historian events from a confirm-list Claude proposes"
+status: open
+next_by: claude
+updated: 2026-12-05
+---
+
 # Backfill daypart + order on 23 historian events; Claude proposes a confirm-list
 
 TODO item (New from the branch-merge pass (2026-10-01)). Who acts: 🤖 **Claude**.

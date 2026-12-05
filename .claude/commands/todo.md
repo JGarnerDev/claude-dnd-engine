@@ -36,7 +36,22 @@ Three groups, in this order. One line per item: plain-language what + why it mat
 
 Format per line: `- **N.** <emoji> **<Person>** — **<Headline>:** <what + why>`. The headline is a bold 2–5 word name for the item (`**Shaw's letter:**`, `**Skill Challenge DCs:**`); the campaign home shows it as the item's line, so it must say what the item is on its own. Without one the home falls back to the text's first clause.
 
-**In `TODO.md`, an item is one line, never a paragraph.** The line says what to do and its status in one sentence, then links its notes: `- **N.** <emoji> **<Person>** — **<Headline>:** <what + status>: [notes](tasks/<slug>.md)` (a backlog item's notes are in `tasks/backlog/<slug>.md`). Detail, history, sub-points and "still open" lists go in the notes file (`# <title>`, a `TODO item (<section>). Who acts: <emoji> <Person>.` line, then the detail). An item that fits in one sentence needs no notes file. The slug names the thing, never the number, so renumbering never renames files. Context that is not open work (how the season got here, past rulings) lives in `docs/homebrew-season-background.md`, linked once under the legend.
+**In `TODO.md`, an item is one line, never a paragraph.** The line says what to do and its status in one sentence, then links its notes: `- **N.** <emoji> **<Person>** — **<Headline>:** <what + status>: [notes](tasks/<slug>.md)` (a backlog item's notes are in `tasks/backlog/<slug>.md`). Detail, history, sub-points and "still open" lists go in the notes file: task frontmatter (below), `# <title>`, a `TODO item (<section>). Who acts: <emoji> <Person>.` line, then the detail. An item that fits in one sentence needs no notes file. The slug names the thing, never the number, so renumbering never renames files. Context that is not open work (how the season got here, past rulings) lives in `docs/homebrew-season-background.md`, linked once under the legend.
+
+**Every notes file starts with task frontmatter**, which the pre-commit hook checks (`notes-kit tasks --check`). Keep it in step with the item's line whenever you write or move one, and set `updated` to today:
+
+```yaml
+---
+type: task
+summary: "<the item's what, one line, at most 150 characters>"
+status: open        # open; active once started; waiting when parked or held by someone outside; backlog under tasks/backlog/ only
+next_by: ben        # the item's person in lower case: jeff, ben, kellan, claude, party; anyone for ⚪ FYI
+waits_on: ["Redwater resuming"]   # only with status waiting: who or what it waits on ("parked with Redwater" becomes this)
+updated: YYYY-MM-DD
+---
+```
+
+A waiting item that waits on another task uses `blocked_by: [<slug>]` instead of, or as well as, `waits_on`. The check also fails when a notes file has no line linking it in `TODO.md`, or a backlog note is linked outside `## Backlog` (or the other way round), so move the note and its line together.
 
 **Write the number as literal bold text inside a bullet — never as a real ordered-list marker (`N.` at line start).** `TODO.md` numbers items continuously across section headings, which markdownlint reads as a restarted ordered list (MD029). The pre-commit hook in `.githooks/pre-commit` runs `markdownlint-cli2 --fix` on staged Markdown, so real ordered-list markers get silently renumbered per section on commit — which breaks the "do N" references this command depends on. A literal-numbered bullet is inert to the fixer and survives.
 

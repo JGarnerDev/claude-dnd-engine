@@ -1,3 +1,11 @@
+---
+type: task
+summary: "Finish the lived-time timeline: confirm the sync rule, check Aethryn's ruler, label overlap"
+status: backlog
+next_by: jeff
+updated: 2026-12-05
+---
+
 # Finish the lived-time timeline: confirm the sync rule, check Aethryn's ruler, label overlap
 
 TODO item (⚪ Backlog). Who acts: 🤝 **Jeff** (engine).

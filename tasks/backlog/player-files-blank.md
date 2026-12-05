@@ -1,3 +1,11 @@
+---
+type: task
+summary: "The Ben, Jeff, Miguel and Paul player files in meta/players/ are still blank templates"
+status: backlog
+next_by: jeff
+updated: 2026-12-05
+---
+
 # The Ben, Jeff, Miguel and Paul player files in meta/players/ are still blank templates
 
 TODO item (⚪ Backlog). Who acts: 🙋 **Jeff**.

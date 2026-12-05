@@ -1,3 +1,11 @@
+---
+type: task
+summary: "Fill the example passages in meta/prose-style.md"
+status: backlog
+next_by: jeff
+updated: 2026-12-05
+---
+
 # Fill the example passages in meta/prose-style.md
 
 TODO item (⚪ Backlog). Who acts: 🙋 **Jeff + the group**.

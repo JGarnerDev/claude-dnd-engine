@@ -1,3 +1,11 @@
+---
+type: task
+summary: "Label the rivers and Orrend in Inkarnate in one export, then re-export"
+status: backlog
+next_by: jeff
+updated: 2026-12-05
+---
+
 # Label the rivers and Orrend in Inkarnate in one export, then re-export
 
 TODO item (⚪ Backlog). Who acts: 🙋 **Jeff**.

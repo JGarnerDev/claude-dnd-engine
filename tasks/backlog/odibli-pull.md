@@ -1,3 +1,11 @@
+---
+type: task
+summary: "Odibli's pull and his wariness of the Lioness hearth, to be settled in play"
+status: backlog
+next_by: jeff
+updated: 2026-12-05
+---
+
 # Odibli's pull and his wariness of the Lioness hearth, to be settled in play
 
 TODO item (⚪ Backlog). Who acts: 🤝 **Jeff** (parked with Redwater).

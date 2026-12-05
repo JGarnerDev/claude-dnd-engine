@@ -1,3 +1,11 @@
+---
+type: task
+summary: "Shaw's letter and reward bridging Jeff's run into Ben's: the letter, the reward, the Bane-canon flag, the chain shirt"
+status: open
+next_by: ben
+updated: 2026-12-05
+---
+
 # Tyler's Shaw Proudfoot bridges Jeff's run into Ben's; the letter's text and reward, the Bane-canon flag and the chain shirt are still open
 
 TODO item (Ben's run — handed over 2026-11-25). Who acts: 🤝 **Ben + Tyler**.

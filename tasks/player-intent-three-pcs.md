@@ -1,3 +1,11 @@
+---
+type: task
+summary: "Ask Kellan, Paul and Miguel what they want for Halsby, Luci and Odibli; their PC arcs are guesses until then"
+status: open
+next_by: ben
+updated: 2026-12-05
+---
+
 # Ask Kellan, Paul and Miguel what they want for Halsby, Luci and Odibli; their PC arcs are guesses until then
 
 TODO item (Ben's run — handed over 2026-11-25). Who acts: 🙋 **Ben → Kellan, Paul, Miguel**.

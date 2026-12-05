@@ -1,3 +1,11 @@
+---
+type: task
+summary: "FYI: Kellan's season-length vote never happened; worth saying at the table"
+status: open
+next_by: anyone
+updated: 2026-12-05
+---
+
 # Kellan's season-length vote never happened; worth saying at the table
 
 TODO item (Rulings — one pin left open). Who acts: ⚪ **anyone** (FYI).

@@ -1,3 +1,11 @@
+---
+type: task
+summary: "FYI: 15 broken cross-references, all placeholder geography names"
+status: backlog
+next_by: anyone
+updated: 2026-12-05
+---
+
 # 15 broken cross-references, all placeholder geography names
 
 TODO item (⚪ Backlog). Who acts: ⚪ **anyone** (FYI).

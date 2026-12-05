@@ -1,3 +1,11 @@
+---
+type: task
+summary: "Place Ashford on the world grid at the Calenmere /region pass"
+status: backlog
+next_by: jeff
+updated: 2026-12-05
+---
+
 # Place Ashford on the world grid at the Calenmere /region pass
 
 TODO item (⚪ Backlog). Who acts: 🤝 **Jeff**.

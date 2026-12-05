@@ -1,3 +1,11 @@
+---
+type: task
+summary: "Re-ingest Luci's Roll20 sheet (on file: four levels; now Monk 3 (Sun Soul) / Warlock 1 / Transcendent 1)"
+status: backlog
+next_by: jeff
+updated: 2026-12-05
+---
+
 # Re-ingest Luci's Roll20 sheet (on file: Monk 2 / Warlock 1 / Transcendent 1 (four levels); now level 5, fifth class level unrecorded)
 
 TODO item (⚪ Backlog). Who acts: 🙋 **Jeff** (with Paul).

@@ -1,3 +1,12 @@
+---
+type: task
+summary: "Stake terms card for the party, handed out at Sable's bigger-share talk"
+status: waiting
+next_by: jeff
+waits_on: ["Redwater resuming"]
+updated: 2026-12-05
+---
+
 # Stake terms card for the party, handed out at Sable's bigger-share talk
 
 TODO item (Session 34 prep — cards and the region map). Who acts: 🤝 **Jeff** (parked with Redwater).

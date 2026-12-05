@@ -1,3 +1,11 @@
+---
+type: task
+summary: "Heat-score the PC antagonist slates in spitball/unassigned/; Odibli, Luci and Halsby's slates are still to come"
+status: open
+next_by: ben
+updated: 2026-12-05
+---
+
 # Heat-score the PC antagonist slates in spitball/unassigned/; Odibli, Luci and Halsby's slates are still to come
 
 TODO item (Ben's run — handed over 2026-11-25). Who acts: 🙋 **Ben**.

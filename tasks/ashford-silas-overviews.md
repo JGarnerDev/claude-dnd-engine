@@ -1,3 +1,11 @@
+---
+type: task
+summary: "Build the two Inkarnate overviews: Ashford town and Silas's road sketch"
+status: open
+next_by: jeff
+updated: 2026-12-05
+---
+
 # Build the two Inkarnate overviews: Ashford town and Silas's road sketch
 
 TODO item (Session 35 carry-over — open prep from its `_tasks.md` (recap 2026-11-25)). Who acts: 🙋 **Jeff**.

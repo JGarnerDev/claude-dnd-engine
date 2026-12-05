@@ -1,3 +1,11 @@
+---
+type: task
+summary: "Write Kellan the Shadowless Spear item sheet and move the item to the historian before Halsby's next fight"
+status: open
+next_by: ben
+updated: 2026-12-05
+---
+
 # Write Kellan the Shadowless Spear item sheet and move the item to the historian before Halsby's next fight
 
 TODO item (Ben's run — handed over 2026-11-25). Who acts: 🤝 **Ben + Kellan**.

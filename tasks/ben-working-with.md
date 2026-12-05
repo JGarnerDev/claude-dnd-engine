@@ -1,3 +1,11 @@
+---
+type: task
+summary: "Fill the Working with section of meta/players/Ben.md"
+status: open
+next_by: ben
+updated: 2026-12-05
+---
+
 # Fill the ## Working with section of meta/players/Ben.md
 
 TODO item (Ben's run — handed over 2026-11-25). Who acts: 🙋 **Ben**.

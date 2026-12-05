@@ -1,3 +1,11 @@
+---
+type: task
+summary: "Answer the rest of the history questions (22 open, 5 required); data/lore/history.md waits on them"
+status: open
+next_by: jeff
+updated: 2026-12-05
+---
+
 # Answer the rest of the history questions (22 open, 5 required); data/lore/history.md waits on them
 
 TODO item (🟡 Waiting on Jeff's calls). Who acts: 🤝 **Jeff**.

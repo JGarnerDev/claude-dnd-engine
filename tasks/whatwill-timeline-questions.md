@@ -1,3 +1,11 @@
+---
+type: task
+summary: "Answer the Whatwill timeline dating (14 open) and two calendar side questions"
+status: open
+next_by: jeff
+updated: 2026-12-05
+---
+
 # Answer the Whatwill timeline dating (14 open) and two calendar side questions
 
 TODO item (🟡 Waiting on Jeff's calls). Who acts: 🤝 **Jeff**.

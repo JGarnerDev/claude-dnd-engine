@@ -1,3 +1,11 @@
+---
+type: task
+summary: "Finish the PC backstory passes; only Halsby's appearance is left"
+status: active
+next_by: jeff
+updated: 2026-12-05
+---
+
 # PC backstory passes nearly done; only Halsby's appearance is left
 
 TODO item (Graduation — one step left). Who acts: 🤝 **Jeff** (nearly done).

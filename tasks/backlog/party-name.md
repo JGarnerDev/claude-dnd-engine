@@ -1,3 +1,11 @@
+---
+type: task
+summary: "The group is still The Party; get them to pick a name"
+status: backlog
+next_by: party
+updated: 2026-12-05
+---
+
 # The group is still "The Party"; get them to pick a name
 
 TODO item (⚪ Backlog). Who acts: 🙋 **The party**.

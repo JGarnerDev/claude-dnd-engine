@@ -1,3 +1,11 @@
+---
+type: task
+summary: "Optionally ask Miguel for his two calendar files"
+status: open
+next_by: jeff
+updated: 2026-12-05
+---
+
 # Optionally ask Miguel for his two calendar files
 
 TODO item (🟡 Waiting on Jeff's calls). Who acts: 🤝 **Jeff + Miguel**.

@@ -1,3 +1,11 @@
+---
+type: task
+summary: "Send MacLeod the cameo questionnaire before the Tassad crusade beat"
+status: backlog
+next_by: jeff
+updated: 2026-12-05
+---
+
 # Send MacLeod the cameo questionnaire before the Tassad crusade beat
 
 TODO item (⚪ Backlog). Who acts: 🙋 **Jeff**.

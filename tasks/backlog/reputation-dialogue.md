@@ -1,3 +1,11 @@
+---
+type: task
+summary: "Give each PC's reputation enough detail for NPCs to bring it up in dialogue"
+status: backlog
+next_by: jeff
+updated: 2026-12-05
+---
+
 # Give each PC's reputation enough detail for NPCs to bring it up in dialogue
 
 TODO item (⚪ Backlog). Who acts: 🤝 **Jeff** (engine).

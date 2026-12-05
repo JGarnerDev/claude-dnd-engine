@@ -1,3 +1,12 @@
+---
+type: task
+summary: "Put the base-building proposition on a readable card so Sable's offer lands concrete"
+status: waiting
+next_by: jeff
+waits_on: ["Redwater resuming"]
+updated: 2026-12-05
+---
+
 # Put the base-building proposition on a readable card so Sable's offer lands concrete
 
 TODO item (Build — needed at the table). Who acts: 🤝 **Jeff** (parked with Redwater).

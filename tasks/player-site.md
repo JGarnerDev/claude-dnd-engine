@@ -1,3 +1,12 @@
+---
+type: task
+summary: "Player site (static timeline and guides, no DM material), live and public; open: Ben's check and when it rebuilds"
+status: waiting
+next_by: jeff
+blocked_by: ["player-site-ben-review"]
+updated: 2026-12-05
+---
+
 # Player site
 
 A static build of the app that players can browse with no DM material in it. Built

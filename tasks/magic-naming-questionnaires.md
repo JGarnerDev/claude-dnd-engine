@@ -1,3 +1,11 @@
+---
+type: task
+summary: "Create the world magic and world naming question sets; naming-status.py errors until the naming set exists"
+status: open
+next_by: jeff
+updated: 2026-12-05
+---
+
 # Create the world magic and world naming question sets; naming-status.py errors until the naming set exists
 
 TODO item (🟡 Waiting on Jeff's calls). Who acts: 🤝 **Jeff**.

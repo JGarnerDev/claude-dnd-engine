@@ -1,3 +1,11 @@
+---
+type: task
+summary: "A quick way for Claude to read the live Roll20 character sheets"
+status: backlog
+next_by: jeff
+updated: 2026-12-05
+---
+
 # A quick way for Claude to read the live Roll20 character sheets
 
 TODO item (⚪ Backlog). Who acts: 🤝 **Jeff** (engine).

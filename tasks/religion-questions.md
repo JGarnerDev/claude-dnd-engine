@@ -1,3 +1,11 @@
+---
+type: task
+summary: "Answer the religion questions (19 open, 5 required); the religion lore doc waits on them"
+status: open
+next_by: jeff
+updated: 2026-12-05
+---
+
 # Answer the religion questions (19 open, 5 required); the religion lore doc waits on them
 
 TODO item (🟡 Waiting on Jeff's calls). Who acts: 🤝 **Jeff**.

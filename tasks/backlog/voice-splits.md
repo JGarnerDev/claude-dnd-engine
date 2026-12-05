@@ -1,3 +1,11 @@
+---
+type: task
+summary: "Better voice splits on shared mics; --refs voiceprints in progress, blocked on the Session 30 answer key"
+status: backlog
+next_by: jeff
+updated: 2026-12-05
+---
+
 # Better voice splits on shared mics; --refs voiceprints in progress, blocked on the Session 30 answer key
 
 TODO item (⚪ Backlog). Who acts: 🤝 **Jeff** (engine).

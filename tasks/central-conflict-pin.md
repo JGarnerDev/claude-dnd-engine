@@ -1,3 +1,12 @@
+---
+type: task
+summary: "Reconcile the campaign's central_conflict (Whatwill) with Act 1's Cael-Marlow feud, after the group talks"
+status: waiting
+next_by: jeff
+waits_on: ["Redwater resuming", "the group talking it over"]
+updated: 2026-12-05
+---
+
 # PINNED: reconcile the campaign's central_conflict (Whatwill) with Act 1's Cael–Marlow feud; don't edit it before the group talks
 
 TODO item (Rulings — one pin left open). Who acts: 🤝 **Jeff + the group** (parked with Redwater).

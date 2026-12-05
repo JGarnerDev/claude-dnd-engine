@@ -1,3 +1,11 @@
+---
+type: task
+summary: "Nine map regions still need /region detailing passes; Continent C needs naming before The Ashwall's link resolves"
+status: backlog
+next_by: jeff
+updated: 2026-12-05
+---
+
 # /region detailing passes
 
 TODO item (Backlog). Who acts: 🤝 **Jeff**.

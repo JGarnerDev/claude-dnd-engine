@@ -1,3 +1,11 @@
+---
+type: task
+summary: "FYI: the Davian seed debt and six Barovian threads wait for the Strahd season"
+status: backlog
+next_by: anyone
+updated: 2026-12-05
+---
+
 # The Davian seed debt and six Barovian threads wait for the Strahd season
 
 TODO item (⚪ Backlog). Who acts: ⚪ **anyone** (FYI).

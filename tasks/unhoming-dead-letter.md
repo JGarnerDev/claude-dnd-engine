@@ -1,3 +1,11 @@
+---
+type: task
+summary: "FYI: topics/the-unhoming.md is a dead-letter design doc; don't plan off it"
+status: open
+next_by: anyone
+updated: 2026-12-05
+---
+
 # Topics/the-unhoming.md is a dead-letter design doc; don't plan off it
 
 TODO item (🟢 Stale records to correct). Who acts: ⚪ **anyone** (FYI).

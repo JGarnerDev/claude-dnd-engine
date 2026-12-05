@@ -1,3 +1,11 @@
+---
+type: task
+summary: "Decide the two party secrets (Odibli + Halsby + Dip; Luci + Iggy)"
+status: backlog
+next_by: jeff
+updated: 2026-12-05
+---
+
 # Decide the two party secrets (Odibli + Halsby + Dip; Luci + Iggy)
 
 TODO item (⚪ Backlog). Who acts: 🤝 **Jeff** (parked with Redwater).

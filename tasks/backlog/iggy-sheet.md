@@ -1,3 +1,11 @@
+---
+type: task
+summary: "Re-ingest Iggy's Roll20 sheet (on file: Paladin 1; now Bard 3 / Paladin 2)"
+status: backlog
+next_by: jeff
+updated: 2026-12-05
+---
+
 # Re-ingest Iggy's Roll20 sheet (on file: Paladin 1; now Bard 3 / Paladin 2)
 
 TODO item (⚪ Backlog). Who acts: 🙋 **Jeff**.

@@ -1,3 +1,11 @@
+---
+type: task
+summary: "Look over The Northward Pilgrimage's timeline on the live player site; fix any wrongly tagged event in its frontmatter"
+status: open
+next_by: ben
+updated: 2026-12-05
+---
+
 # Player site: Ben checks The Northward Pilgrimage
 
 TODO item 108 (Ben's run). Who acts: 🙋 **Ben**.

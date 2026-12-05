@@ -1,3 +1,11 @@
+---
+type: task
+summary: "Clean the .template-sync manifest: drop the deleted .ps1 entries, add their .py ports"
+status: backlog
+next_by: jeff
+updated: 2026-12-05
+---
+
 # Clean the .template-sync manifest: drop the deleted .ps1 entries, add their .py ports
 
 TODO item (⚪ Backlog). Who acts: 🤝 **Jeff** (engine QA).

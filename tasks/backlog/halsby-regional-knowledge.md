@@ -1,3 +1,11 @@
+---
+type: task
+summary: "Kellan does Halsby's backstory homework, then Jeff writes a handout of what Halsby knows"
+status: backlog
+next_by: kellan
+updated: 2026-12-05
+---
+
 # Kellan does Halsby's backstory homework, then Jeff writes a handout of what Halsby knows
 
 TODO item (⚪ Backlog). Who acts: 🤝 **Kellan → Jeff** (parked with Redwater).

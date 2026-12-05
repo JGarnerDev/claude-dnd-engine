@@ -6,6 +6,17 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versioning rules
 
 The version in [`VERSION`](./VERSION) always matches the top entry below.
 
+## [0.131.0] — 2026-12-05
+
+### Added
+
+- **Task frontmatter** on every notes file in `tasks/` and `tasks/backlog/`: `type: task`, `summary`, `status` (open, active, waiting, backlog), `next_by` (who acts next, in lower case), `waits_on` or `blocked_by` when waiting, `updated`. `/todo` writes it with each item (`.claude/commands/todo.md`). "Parked with Redwater" is now `status: waiting` with `waits_on: ["Redwater resuming"]`.
+- The pre-commit hook runs `notes-kit tasks --check`: it blocks a commit when a task note's frontmatter is wrong, or a note has no line linking it in the right `TODO.md` section. Run `uv sync` once to get it.
+
+### Changed
+
+- notes-kit pinned at `v0.6.2` (was `v0.5.0`), which adds `notes-kit tasks`.
+
 ## [0.130.0] — 2026-12-02
 
 ### Added

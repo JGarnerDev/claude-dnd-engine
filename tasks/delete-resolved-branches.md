@@ -1,3 +1,11 @@
+---
+type: task
+summary: "Delete the resolved branches; outward-facing, so it waits on Jeff's word"
+status: open
+next_by: jeff
+updated: 2026-12-05
+---
+
 # Delete the resolved branches; outward-facing, so it waits on Jeff's word
 
 TODO item (New from the branch-merge pass (2026-10-01)). Who acts: 🤝 **Jeff**.

@@ -1,3 +1,12 @@
+---
+type: task
+summary: "Check the Lioness upgrade gold and material costs in handouts/while-away.html before the build is played"
+status: waiting
+next_by: jeff
+waits_on: ["Redwater resuming"]
+updated: 2026-12-05
+---
+
 # Check the Lioness upgrade gold and material costs in handouts/while-away.html before the build is played
 
 TODO item (Session 35 carry-over — open prep from its `_tasks.md` (recap 2026-11-25)). Who acts: 🤝 **Jeff** (parked with Redwater).

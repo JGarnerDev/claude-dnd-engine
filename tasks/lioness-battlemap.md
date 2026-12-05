@@ -1,3 +1,11 @@
+---
+type: task
+summary: "Build the Golden Lioness battlemap in Roll20, interior plus the exterior yard"
+status: open
+next_by: jeff
+updated: 2026-12-05
+---
+
 # Build the Golden Lioness battlemap in Roll20, interior plus the exterior yard
 
 TODO item (Build — needed at the table). Who acts: 🙋 **Jeff**.

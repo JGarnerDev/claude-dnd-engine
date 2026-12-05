@@ -1,3 +1,11 @@
+---
+type: task
+summary: "FYI: the raid roster needs no retune; five PCs at level 4 is what it assumes"
+status: open
+next_by: anyone
+updated: 2026-12-05
+---
+
 # The raid roster needs no retune: five PCs at level 4 is what it assumes
 
 TODO item (Build — needed at the table). Who acts: ⚪ **anyone** (FYI).

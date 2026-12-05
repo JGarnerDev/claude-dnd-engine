@@ -1,3 +1,11 @@
+---
+type: task
+summary: "Build the Stonemarch/Duskwater regional map in Inkarnate (the Session 2 pursuit route)"
+status: backlog
+next_by: jeff
+updated: 2026-12-05
+---
+
 # Build the Stonemarch/Duskwater regional map in Inkarnate (the Session 2 pursuit route)
 
 TODO item (⚪ Backlog). Who acts: 🙋 **Jeff**.

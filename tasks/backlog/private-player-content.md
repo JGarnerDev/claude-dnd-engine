@@ -1,3 +1,11 @@
+---
+type: task
+summary: "A private channel for player content only the active DM sees"
+status: backlog
+next_by: jeff
+updated: 2026-12-05
+---
+
 # A private channel for player content only the active DM sees
 
 TODO item (⚪ Backlog). Who acts: 🤝 **Jeff + Ben** (engine).

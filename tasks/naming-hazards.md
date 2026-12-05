@@ -1,3 +1,11 @@
+---
+type: task
+summary: "FYI: Sah and Shar are different gods one letter apart; Halsby's source_session forms no graph edge"
+status: open
+next_by: anyone
+updated: 2026-12-05
+---
+
 # Sah and Shar are different gods one letter apart; Halsby's source_session forms no graph edge
 
 TODO item (New from the branch-merge pass (2026-10-01)). Who acts: ⚪ **anyone** (FYI).

@@ -1,3 +1,11 @@
+---
+type: task
+summary: "FYI: the Unhoming's cross-DM flag is dissolved; Kellan's live constraint is the three seeds"
+status: open
+next_by: anyone
+updated: 2026-12-05
+---
+
 # The Unhoming's cross-DM flag is dissolved; Kellan's live constraint is the three seeds
 
 TODO item (🟢 Stale records to correct). Who acts: ⚪ **anyone** (FYI).

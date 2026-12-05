@@ -1,3 +1,11 @@
+---
+type: task
+summary: "The old .git/hooks/pre-commit never runs; fold its check into .githooks/pre-commit or delete it"
+status: backlog
+next_by: jeff
+updated: 2026-12-05
+---
+
 # The old .git/hooks/pre-commit never runs; fold its check into .githooks/pre-commit or delete it
 
 TODO item (⚪ Backlog). Who acts: 🤝 **Jeff** (engine QA).

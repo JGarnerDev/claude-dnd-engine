@@ -1,3 +1,11 @@
+---
+type: task
+summary: "Re-ingest Halsby's Roll20 sheet (on file: level 4; now Sorcerer 5)"
+status: backlog
+next_by: jeff
+updated: 2026-12-05
+---
+
 # Re-ingest Halsby's Roll20 sheet (on file: level-4 values (slots 4/3, 4 sorcery points, HP 26, 4d6 hit dice); now Sorcerer 5)
 
 TODO item (⚪ Backlog). Who acts: 🙋 **Jeff** (with Kellan).
