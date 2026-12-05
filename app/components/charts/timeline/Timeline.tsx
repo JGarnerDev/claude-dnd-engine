@@ -53,6 +53,7 @@ function TimelineChart({
   className,
   ref,
   idx,
+  openOn,
 }: ChartProps & { idx: Index }) {
   const cal = data.calendar || DEFAULT_CALENDAR;
   const chartRef = useRef<TimeChartHandle>(null);
@@ -98,7 +99,11 @@ function TimelineChart({
       visible={visible}
       initialZoom={initialState?.zoomLevel}
       initialScroll={initialState?.scrollLeft}
-      focus={recentRange(beats, { breaks: idx.breaks.map((b) => b.idx) })}
+      focus={
+        openOn === "whole"
+          ? undefined
+          : recentRange(beats, { breaks: idx.breaks.map((b) => b.idx) })
+      }
     >
       <ChartSettings slot={settingsSlot} sections={sections} />
     </TimeChart>

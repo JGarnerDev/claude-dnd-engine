@@ -18,7 +18,13 @@ export interface ChartProps {
   settingsSlot: HTMLElement | null;
   className?: string; // added to the chart's root (.chart-root)
   ref?: Ref<ChartHandle>;
+  // Where the chart opens without a loaded view: zoomed on the most recent beats
+  // (the default), or the whole span. Only the World chart has a recent range;
+  // the Campaign chart always opens on the whole span.
+  openOn?: OpenOn;
 }
+
+export type OpenOn = "recent" | "whole";
 
 export function ChartSettings({
   slot,

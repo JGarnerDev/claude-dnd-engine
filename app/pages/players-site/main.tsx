@@ -12,7 +12,8 @@ import { campaignsOf } from "../home/shell/campaigns.js";
 import { playerRoutes, type PlayerPages } from "./routes.js";
 
 const pages: PlayerPages = {
-  Timeline: (props) => <TimelineView data={data} {...props} />,
+  // Players open on the whole timeline, not zoomed on the latest beats.
+  Timeline: (props) => <TimelineView data={data} openOn="whole" {...props} />,
   players: () => import("../home/shell/PlayersPage.js"),
 };
 

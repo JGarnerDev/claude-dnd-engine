@@ -18,7 +18,6 @@ Live at <https://aethryn-players.j-garner200.workers.dev>, public with no login 
 2026-12-02). Jeff chose to publish before Ben's check. Open:
 
 - [ ] Ben looks over The Northward Pilgrimage's part of the live site; anything wrong is fixed in frontmatter and redeployed (todo 108, [notes](player-site-ben-review.md))
-- [ ] The timeline opens scrolled to the far left, away from the beats; maybe open at the latest session
 - [ ] Decide whether a rebuild runs after each `/recap`, or by hand
 
 ## How to build

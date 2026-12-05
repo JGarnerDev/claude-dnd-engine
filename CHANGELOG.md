@@ -6,6 +6,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versioning rules
 
 The version in [`VERSION`](./VERSION) always matches the top entry below.
 
+## [0.131.1] — 2026-12-05
+
+### Fixed
+
+- The player site's timeline opens on the whole span instead of scrolled to the far left, away from the beats. Charts take `openOn` (`"recent"`, the DM app's default, or `"whole"`).
+
 ## [0.131.0] — 2026-12-05
 
 ### Added

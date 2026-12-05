@@ -14,7 +14,7 @@ import { useRef, useState } from "react";
 import { Box, Column, Row, Tabs } from "jeff-ui";
 import { Timeline } from "../../components/charts/timeline/Timeline.js";
 import { Swimlane } from "../../components/charts/swimlane/Swimlane.js";
-import type { ChartHandle } from "../../components/charts/_common/ChartSettings.js";
+import type { ChartHandle, OpenOn } from "../../components/charts/_common/ChartSettings.js";
 import { SavedViews } from "../../components/charts/_common/SavedViews.js";
 import { TimelineEmpty } from "./TimelineEmpty.js";
 import { campaignScope } from "./scope.js";
@@ -42,6 +42,8 @@ export interface TimelineViewProps {
   // The beat tag to scope the World view by; null shows every beat. Left out,
   // it is the active campaign's (or the first campaign's) world.
   world?: string | null;
+  // Where a chart opens: on the most recent beats (the DM app) or the whole span.
+  openOn?: OpenOn;
 }
 
 export function TimelineView({ data, ...rest }: TimelineViewProps) {
@@ -49,7 +51,13 @@ export function TimelineView({ data, ...rest }: TimelineViewProps) {
   return <ChartHost data={data} {...rest} />;
 }
 
-function ChartHost({ data, view, onView, world }: TimelineViewProps & { data: TimelineData }) {
+function ChartHost({
+  data,
+  view,
+  onView,
+  world,
+  openOn,
+}: TimelineViewProps & { data: TimelineData }) {
   const scope = campaignScope(data);
   const campaign = world === undefined ? scope.initial : world;
   const [shown, setShown] = useState<Shown>({ key: 0 });
@@ -93,6 +101,7 @@ function ChartHost({ data, view, onView, world }: TimelineViewProps & { data: Ti
           data={viewData}
           initialState={initialState}
           settingsSlot={settingsSlot}
+          openOn={openOn}
         />
       </Column>
     </Column>

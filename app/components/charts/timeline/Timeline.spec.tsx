@@ -4,6 +4,7 @@ import { fireEvent } from "@testing-library/react";
 import { Timeline } from "./Timeline.js";
 import { mountChart, wheel, px, stubResize } from "../_common/chart.test-helper.js";
 import type { ChartState, TimelineData } from "../_common/types.js";
+import type { ChartProps } from "../_common/ChartSettings.js";
 
 const data: TimelineData = {
   calendar: null,
@@ -62,6 +63,18 @@ describe("Timeline", () => {
     };
     const fit = mount(old).width();
     expect(mount(old, null).width()).toBeGreaterThan(fit * 4);
+  });
+
+  it("opens on the whole span with openOn whole and no saved view", () => {
+    const old: TimelineData = {
+      calendar: null,
+      events: [{ date: "1000", label: "long ago" }, ...dense.events.slice(0, 5)],
+    };
+    const fit = mount(old).width();
+    const Whole = (p: ChartProps) => <Timeline {...p} openOn="whole" />;
+    expect(
+      px(mountChart(Whole, old).container.querySelector<HTMLElement>(".ui-chart-canvas")),
+    ).toBe(fit);
   });
 
   it("renders one marker per event", () => {
