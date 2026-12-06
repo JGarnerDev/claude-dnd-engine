@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """plant-check.py -- check a session plan's plants against its payoffs.
-consumers: .claude/commands/review.md, .claude/commands/session.md
+consumers: .claude/commands/review.md, .claude/commands/session.md, meta/plan-format.md
 -- update those if usage, flags, or output change.
 
 A plan marks a set-up with a keyed bold label and its pay-off the same way:

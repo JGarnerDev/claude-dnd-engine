@@ -70,6 +70,9 @@ meta/flow-graphs.md
 meta/player-agency.md
 meta/spitball.md
 meta/recap-slides.md
+meta/plan-format.md
+meta/plan-combat.md
+meta/session-transition.md
 
 # Subdirectory CLAUDE.md files
 data/CLAUDE.md
@@ -79,6 +82,7 @@ maps/battlemaps/CLAUDE.md
 recaps/CLAUDE.md
 scheduler/CLAUDE.md
 tests/CLAUDE.md
+scripts/CLAUDE.md
 
 # Maps — structural scaffolds only (built into index.md / city-registry.md per campaign)
 maps/map-request-template.md

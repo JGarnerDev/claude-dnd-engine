@@ -84,3 +84,9 @@ before planning on it. `scripts/spotlight-balance.py` flags it.
 PC arcs live in `scheduler/arcs/` as long as the PC plays. They never move to `historian/`. A
 PC arc that finished or was dropped goes `state: retired` and stays put, so its Shifts log
 remains readable. A retired PC's arc retires with them. An `away` PC's arc stays `active` but pauses: the briefs list it as paused, and `/recap` restamps it without proposing shifts until the PC returns.
+
+## At /recap
+
+Phase 5, after the voice shifts, both campaigns.
+
+For each active PC arc in `scheduler/arcs/`, propose a shift only with a cause from this session: a choice that leaned toward growth or fall, a player saying what they want, a hook paid (`/recap` Phase 5's hook advance). Number them `A1.`, `A2.`: `A1. Dip — walked out of the council vote (S{nn}): Fall leans closer. Next step stays. OK?` A next-step hook paid this session always gets an item proposing a new Next step from the PC's open hooks. The Logline shifts only when the DM calls it. Never shift for want of a better idea. On approval, edit the section, keep `next_step:` word for word with the PC's hooks, and append `- S{nn} — cause — what changed` to `## Shifts`. Then set `arc_checked: {session_number}` on **every active PC arc, even with no change**, including a PC who missed the session. If no PC arcs exist yet, skip silently.

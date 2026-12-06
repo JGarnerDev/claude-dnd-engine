@@ -3,7 +3,7 @@
 // runner can't button). /review Pass 1 → Check the dice reads its output.
 // It is a lister, not a gate: a player's roll needs only a DC, so some "no dice" lines are fine.
 // Usage: node scripts/roll-check.ts --session <n> | <plan.md>
-// consumers: .claude/commands/review.md, .claude/commands/session.md
+// consumers: .claude/commands/review.md, .claude/commands/session.md, meta/plan-format.md
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { rollTokens, type RollToken } from "../app/pages/home/session/dice-roll.ts";

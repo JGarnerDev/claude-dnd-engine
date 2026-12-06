@@ -135,3 +135,9 @@ index and the inventory. Not an entity, no frontmatter, no `[[wikilinks]]`.
 
 Written by `/recap` after the DM approves the list. The slides appear on the *next* session's
 "Previously on…" deck, after "The party" and before the stats slides.
+
+## At /recap
+
+Phase 5, after reputation, homebrew only.
+
+Read the ledger `historian/sessions/_achievements.md`, its `## Tallies` first. From `/recap` Phase 2 question 11, run every candidate against **The bar** before showing it, and expect most to fail: zero or one card per PC is normal. Draft per PC as numbered items, `A1.`, `A2.`, grouped under the PC's name: the title in bold, then the description. Then propose tally increments as `T1.`, `T2.`, each citing the moment, and flag any tally that would reach a threshold (3, 5, 10, 20) along with the card it unlocks. Run the names check in `meta/recap-slides.md` on the draft. The DM answers from a phone ("cut A3", "A5 funnier"). On approval, update `## Tallies` in place and append `## Session {nn}` to the ledger in its shape. If the DM skips, write nothing.

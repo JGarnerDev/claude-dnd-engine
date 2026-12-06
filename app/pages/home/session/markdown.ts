@@ -179,7 +179,7 @@ export function nodeHeadings(md: string): Map<string, string> {
   return out;
 }
 
-// Table-time callouts filed in a node's prose (`/session` Phase 6), lifted onto the
+// Table-time callouts filed in a node's prose (`meta/plan-format.md`), lifted onto the
 // card so the DM never has to open the scene notes for them:
 //   - **Introduce:** Mara Tull        -> one intro per character, at first appearance;
 //     - **Look:** … / **Sound:** … / **Impression:** …   (its nested bullets)

@@ -101,10 +101,7 @@ line) is still read. The next `/recap` or `/voice` to touch that NPC proposes up
 
 ## Adjustment surface
 
-`/recap` is the structured path, in Phase 5's voice-shifts step, run after the affinity
-nudges because it uses their band crossings. It proposes lines, now changes, core changes and
-new voices as a numbered confirm-list, and writes only what the DM approves. It restamps
-`voice_confirmed` on every NPC with a voice who appeared, even when nothing changed.
+`/recap` is the structured path: see **At /recap** below.
 
 ## Staleness
 
@@ -118,3 +115,16 @@ after the stamp. Never trust the old now lines.
 - `/voice` builds its brief from the section, and caches a new one in this shape
 - `/session` NPC Quick-Reference and `/review` sample lines take the core as fixed and play
   the now layer
+
+## At /recap
+
+Phase 5, after the affinity nudges (it uses their band crossings). Input: Phase 2 question 9 (lines).
+
+Cover every NPC or antagonist who spoke on screen this session, plus every `key_npcs` entry that already has a `## Voice` section. For each, propose only what this session gives evidence for:
+
+- **Lines** — up to 3 verbatim lines for `Said at the table`, from Phase 2 question 9. Never write a line nobody said
+- **Now** — a change only with a cause from this session: a band crossing, a state change, a betrayal, a loss, a rescue, a choice that hit them. Show it as `old → new (S{nn}: cause)`
+- **Core** — only for a **correction** (the table played them against their file) or an **arc shift** the DM calls. A now change that would break their Never line is an arc shift by definition: flag it and ask, do not write it as now
+- **New voice** — an NPC who spoke and has no section: draft the core from their lines and `personality`, marked as a draft for the DM to confirm
+
+Present one numbered item per NPC, so the DM can answer from a phone ("2 ok, cut 4's line"). On approval, write the `## Voice` section at the end of the body in the `meta/voice.md` shape. Set `voice:` when the core is new or changed, and log an arc shift's old core under `### Arc`. Then set `voice_confirmed: {session_number}` on **every NPC in the list, even with no change**. A legacy single-line `## Voice` gets an upgrade proposed in the same list. Propose nothing for an NPC with no line and no cause.

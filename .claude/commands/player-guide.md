@@ -57,7 +57,10 @@ Write `meta/player-guides/<PC>.md` with the template's frontmatter (`pc`, `playe
 sections: `## Turn`, `## Combos`, `## Strategies`, `## Build`, then `## Notes` (`### To do`,
 `### Remember` and `### Currently`), then `## Roleplay` (`### Your tells`, then one `###` per party member or
 companion: hooks that work with them). The page makes one tab per `##` except Notes and Roleplay,
-which it shows as panels beside them. Roleplay draws only on table-visible events and behaviour,
+which it shows as panels beside them. The side rails show the PC file's stats (a companion with
+no PC file, like Bosco, takes them from its `historian/creatures/` file; a Stats fold on a phone):
+Abilities (a radar chart, then proficiency, `ac`, `spellcasting` DC and attack, and `saves`) at the
+left above Roleplay, Skills (a radar chart) at the right above Notes. Roleplay draws only on table-visible events and behaviour,
 never other PCs' private backstories or DM-only material.
 
 - **Rules accuracy over flavor.** Use the chosen edition's rules exactly: action costs, the

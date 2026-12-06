@@ -228,7 +228,7 @@ saying so. Every quality is shown through something the party can see, hear or f
   nothing the party feels or decides. The length allowance is for the boss only, once per fight.
   Bloodied and death beats go back to two to four sentences.
 - **Cue the table on its last line:** title card and HP bar, on the same moment
-  (usually its first scream, roar or strike). Name them on the beat (`/session` Phase 6 → Boss
+  (usually its first scream, roar or strike). Name them on the beat (`meta/plan-combat.md` → Boss
   blocks).
 
 See the Tithe example under Table examples → Good.

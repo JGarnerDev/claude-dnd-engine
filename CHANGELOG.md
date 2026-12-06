@@ -6,6 +6,15 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versioning rules
 
 The version in [`VERSION`](./VERSION) always matches the top entry below.
 
+## [0.133.0] — 2026-12-06
+
+### Changed
+
+- **Leaner instruction files.** Always-loaded instructions shrink from 113 KB to 79 KB with no rule lost. Root `CLAUDE.md` keeps the hard rules and a Topic Rules list naming each topic's meta file; code style and `run.ts` details move to new `scripts/CLAUDE.md` and `app/CLAUDE.md`.
+- **Plan rules move out of `/session`.** Plan format (scene header, node bullets, Say blocks, Private, loot, cues, dice, plants) is now `meta/plan-format.md`, fights (kits, labels, markers, boss blocks) `meta/plan-combat.md`, and the season-swap planning steps `meta/session-transition.md`. `/session` and `/review` read them.
+- **`/recap` Phase 5 steps point to meta files.** Affinity, voice, stat blocks, PC arcs, stats, reputation and achievements each keep their recap rules in an `## At /recap` section of their meta file.
+- `/recap` Phase 2 asks one question per message, matching Working Rules.
+
 ## [0.132.0] — 2026-12-05
 
 ### Added

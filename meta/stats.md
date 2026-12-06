@@ -103,3 +103,9 @@ so one shared ledger fits both. Not an entity, no frontmatter, no `[[wikilinks]]
 
 Written by `/recap` after the DM confirms the list. A session with no confirmed stats gets no
 section. That's not a zero, so it doesn't break personal-best history.
+
+## At /recap
+
+Phase 5, after the voice shifts, both campaigns.
+
+From `/recap` Phase 2 question 10, present one numbered line per PC, catalog labels, rough sums as `~n`: `3. Iggy — heals cast 4, HP healed ~31, performances 2`. The DM answers from a phone ("3: healed 38", "ok"). A corrected sum drops the `~`; a sum the DM confirms as-is stays `~`. Leave out zeros and ids not in the catalog. On approval, append `## Session {nn}` to `historian/sessions/_stats.md` in the ledger shape. If the DM skips stats, write nothing. Then run `uv run scripts/stats-standings.py --session {nn}` and show the awards, flagging any `!` warnings.

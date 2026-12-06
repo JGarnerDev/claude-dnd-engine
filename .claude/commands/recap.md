@@ -22,7 +22,7 @@ Read the session file fully: note `session_number`, `mission`, `locations`, `key
 
 ## Phase 2 — Gather What Happened
 
-**If an inbox notes file was found in Phase 1:** mine it for all the answers below first, then ask the DM only what the notes don't answer — in one batched message. Do not re-ask anything the notes already cover.
+**If an inbox notes file was found in Phase 1:** mine it for all the answers below first, then ask the DM only what the notes don't answer, one question per message (`CLAUDE.md` → Working Rules → Asking the DM). Do not re-ask anything the notes already cover.
 
 Otherwise, ask the DM the following. Keep it conversational — rough notes are fine.
 
@@ -97,14 +97,7 @@ Report findings before proceeding:
 
 Before writing, run `/check <recap summary>` to flag any historian conflicts in the DM's account. Surface CONFLICT and POSSIBLE results to the DM; do not silently canonize content that contradicts existing canon. If the DM confirms the new account supersedes old canon, note the discrepancy in `table_notes`.
 
-**Reliability flags:** in this session record and in any historian content written during this recap (Phase 5 included), add a `> **Reliability:**` blockquote whenever:
-
-- a detail is inferred rather than stated in the notes
-- the source used a nickname or abbreviation instead of a confirmed name
-- two sources conflict with each other
-- the notes are ambiguous about mechanics vs. fiction
-
-End each flag with an explicit "Confirm with DM" or "Confirm with [player name]" so it's clear who verifies it. Err on the side of flagging — unconfirmed details are cheap to mark now and expensive to untangle later.
+**Reliability flags:** the session record and all historian content written during this recap (Phase 5 included) follow `CLAUDE.md` → Working Rules → Reliability flags. Err on the side of flagging.
 
 Update the session file with the following historian fields (do not remove any existing frontmatter fields):
 
@@ -112,7 +105,7 @@ Update the session file with the following historian fields (do not remove any e
 exists: true
 state: completed
 played_date: "{date from Phase 2}"
-in_world_end_date: "{in-world calendar date the session ended, e.g. 0735-11-03 — set this always}"
+in_world_end_date: "{in-world date the session ended, e.g. 0735-11-03 — ALWAYS set (the timeline plots sessions by it): prior session date + days elapsed, or any event dated in the session; flag to the DM if unknown}"
 in_world_end_time: "{HH:MM the session ended in-world, homebrew — from the Sky Clock step; omit for Strahd}"
 recap: "{synthesized from DM's notes — concise, past tense, third person}"
 cliffhanger: "{from Phase 2}"
@@ -131,7 +124,7 @@ pcs_present:            # PCs at the table this session — from the Phase 2.5 a
   - "PC Name"
 ```
 
-**Always set `in_world_end_date`** (the in-world calendar date the session ended, from Phase 2's timing). The campaign timeline plots sessions by this field; without it the extractor pins the session to the previous session's in-world date and warns (it only falls back to the real-world `played_date` for a campaign with no in-world session dates at all). Derive it from the prior session's date plus the days elapsed this session, or from any event dated during the session. Flag to the DM if the in-world date can't be determined. For homebrew, also set `in_world_end_time`: the recap deck's sky slide (`meta/recap-slides.md`) draws the sky at that hour.
+For homebrew, `in_world_end_time` also feeds the recap deck's sky slide (`meta/recap-slides.md`).
 
 Write `beats:` as one quoted line per tagged beat in the `classification: weight` form (see
 `meta/schemas/session.md` → Spotlight Beats). Write `pcs_present:` as the DM-confirmed list of
@@ -158,40 +151,23 @@ For each entity flagged for canonization in Phase 3:
 
 - Update the relevant field (`state`, `location`, `last_updated`, etc.) in its `historian/` file
 
-**Level restamp (every recap, even with no level-up):** for each active PC in `historian/characters/pcs/`, set `level_confirmed: {session_number}` — updating `level` first if the DM reported a change in Phase 2. The stamp records "level verified as of session N"; skipping it is what makes levels go silently stale.
+**Level restamp (every recap, even with no level-up):** for each active PC in `historian/characters/pcs/`, set `level_confirmed: {session_number}` — updating `level` first if the DM reported a change in Phase 2.
 
 **Spotlight hook advance (from Phase 2.5):** for each hook flagged as landed, edit that PC's `spotlight_hooks:` entry from `status: seeded` to `status: paid`. Only advance hooks whose beat actually paid off this session — a seeded hook that didn't land stays `seeded` and carries forward. Do not invent or add hooks here; new hooks come only from `.claude/commands/pc-backstory.md`.
 
-**Affinity nudges (from Phase 2 relationship shifts):** read `meta/affinity.md` once (scale, magnitudes, bands, scope). Translate this session's relationship shifts into proposed nudges and surface them as a confirm-list before writing — `subject → target, ±n, one-line reason` (e.g. `Dip → Ireena +2 — shielded her from the specter`). On DM approval, add or update the `[[Target]] (n)` entry in each **subject's** `affinity:` field, clamped. Not mirrored: write a reverse entry only if the session evidenced the target's feeling too. Propose nothing for pairs with no shift this session; never invent a number.
+**Affinity nudges (from Phase 2 relationship shifts):** read `meta/affinity.md` once and follow its **At /recap**. Carry every band crossing to Phase 5.5.
 
-For each confirmed nudge, check whether it **crosses a band** (an unrecorded prior value counts as neutral). A crossing is a relationship turning point. Note every crossing and carry the list to Phase 5.5 — the beat that caused it is an automatic event-promotion candidate there.
+**Voice shifts (after the affinity nudges — uses their band crossings):** read `meta/voice.md` once and follow its **At /recap**.
 
-**Voice shifts (after the affinity nudges — uses their band crossings):** read `meta/voice.md` once (layers, rules, section shape). Cover every NPC or antagonist who spoke on screen this session, plus every `key_npcs` entry that already has a `## Voice` section. For each, propose only what this session gives evidence for:
+**Stat blocks (after the voice shifts):** read `meta/npc-stats.md` once and follow its **At /recap**.
 
-- **Lines** — up to 3 verbatim lines for `Said at the table`, from Phase 2 question 9. Never write a line nobody said
-- **Now** — a change only with a cause from this session: a band crossing, a state change, a betrayal, a loss, a rescue, a choice that hit them. Show it as `old → new (S{nn}: cause)`
-- **Core** — only for a **correction** (the table played them against their file) or an **arc shift** the DM calls. A now change that would break their Never line is an arc shift by definition: flag it and ask, do not write it as now
-- **New voice** — an NPC who spoke and has no section: draft the core from their lines and `personality`, marked as a draft for the DM to confirm
+**PC arc shifts (after the voice shifts, both campaigns):** read `meta/pc-arcs.md` once and follow its **At /recap**.
 
-Present one numbered item per NPC, stable numbers, so the DM can answer from a phone ("2 ok, cut 4's line"). On approval, write the `## Voice` section at the end of the body in the `meta/voice.md` shape. Set `voice:` when the core is new or changed, and log an arc shift's old core under `### Arc`. Then set `voice_confirmed: {session_number}` on **every NPC in the list, even with no change** — the restamp is what keeps `todo-brief.py` from flagging them stale. A legacy single-line `## Voice` gets an upgrade proposed in the same list. Propose nothing for an NPC with no line and no cause.
+**Stats (after the voice shifts, both campaigns):** read `meta/stats.md` once and follow its **At /recap**.
 
-**Stat blocks (after the voice shifts):** read `meta/npc-stats.md` once (who gets one, shape, what's locked). Cover every NPC or antagonist who fought this session, plus every `key_npcs` entry that already has a `## Stat block`. Number the items `S1.`, `S2.` and keep the numbers stable. For each NPC, propose only:
+**Reputation (after stats):** read `meta/reputation.md` once and follow its **At /recap** (homebrew scores deeds; Strahd gets prose fame beats only).
 
-- **Shown** — what the table saw them use for the first time this session (an attack, a spell, a trait that fired, a movement mode), each with `(S{nn})`. Leave out anything the notes don't show was used. Add a reliability note when it's unclear
-- **Current** — the block as this session's plan ran it, if it differs from the section, as `old → new` lines for Changes
-- **New section** — a recurring NPC with a custom block and no section (survived the fight, or set up to fight again): the plan's block as Current, plus what this session showed
-
-On approval, write the section in the `meta/npc-stats.md` shape. Then set `stats_confirmed: {session_number}` on **every NPC with a section who appeared, even with no change**. Propose nothing for an NPC who didn't fight and has no section.
-
-**PC arc shifts (after the voice shifts, both campaigns):** read `meta/pc-arcs.md` once (parts, shift rules). For each active PC arc in `scheduler/arcs/`, propose a shift only with a cause from this session: a choice that leaned toward growth or fall, a player saying what they want, a hook paid (Phase 5's hook advance). Number them `A1.`, `A2.`, stable: `A1. Dip — walked out of the council vote (S{nn}): Fall leans closer. Next step stays. OK?` A next-step hook paid this session always gets an item proposing a new Next step from the PC's open hooks. The Logline shifts only when the DM calls it. Never shift for want of a better idea. On approval, edit the section, keep `next_step:` word for word with the PC's hooks, and append `- S{nn} — cause — what changed` to `## Shifts`. Then set `arc_checked: {session_number}` on **every active PC arc, even with no change**, including a PC who missed the session. If no PC arcs exist yet, skip silently.
-
-**Stats (after the voice shifts, both campaigns):** read `meta/stats.md` once (catalog, count vs sum, ledger shape). From Phase 2 question 10, present one numbered line per PC, stable numbers, catalog labels, rough sums as `~n`: `3. Iggy — heals cast 4, HP healed ~31, performances 2`. The DM answers from a phone ("3: healed 38", "ok"). A corrected sum drops the `~`; a sum the DM confirms as-is stays `~`. Leave out zeros and ids not in the catalog. On approval, append `## Session {nn}` to `historian/sessions/_stats.md` in the ledger shape. If the DM skips stats, write nothing. Then run `uv run scripts/stats-standings.py --session {nn}` and show the awards, flagging any `!` warnings.
-
-**Reputation (after stats, homebrew):** read `meta/reputation.md` once (scoring, cap, ledger shape). From the inbox note's `### Reputation` tracker candidates and the standout moments (a ⭐ personal best, a killing blow on a named foe, a crowd that saw it), propose up to 3 deeds per PC, stable numbered: `F1.` for fame, `I1.` for infamy. Each one gives PC, what happened, the scope place, size, multipliers, level (the PC's `level` unless it changed this session), and the points worked out: `F1. Dip — felled the raider captain in the square · Ashford · notable × named-foe × witnesses · lvl 5 = 8,475`. Never invent a deed to fill a slot. The DM answers from a phone ("F1 major", "cut I2"). With the deeds, propose a **known-for** line (ten words at most) for each PC and track the new deeds change, as `K1.`, `K2.`, and show the current line it replaces. Keep a line that still fits. On approval, append `## Session {nn}` to `historian/sessions/_reputation.md` in the ledger shape, known-for lines included, then run `uv run scripts/reputation-standings.py --session {nn}`, show the totals, and flag every `!` warning. For each tier crossing, follow `scheduler/campaign/_reputation.md` (reward proposal, log, restamp). Carry approved deeds to Phase 5.5 as event candidates. When the deed is already an event, add a `Fame:` consequence to it instead. If the DM skips, write nothing.
-
-**Fame (after stats, Strahd):** no score. From the standout moments, propose up to three prose fame beats as `F1.`, `F2.`: what happened and who would hear of it (`F1. Dip's killing blow on the drake — word reaches Vallaki?`). Nothing is fame without DM approval. Approved ones go to Phase 5.5 the same way. Propose none when nothing stood out.
-
-**Achievements (after reputation, homebrew only):** read `meta/achievements.md` once (the bar, tallies, voice, ledger shape), then the ledger `historian/sessions/_achievements.md`, its `## Tallies` first. From Phase 2 question 11, run every candidate against **The bar** before showing it, and expect most to fail: zero or one card per PC is normal. Draft per PC as stable numbered items, `A1.`, `A2.`, grouped under the PC's name: the title in bold, then the description. Then propose tally increments as `T1.`, `T2.`, each citing the moment, and flag any tally that would reach a threshold (3, 5, 10, 20) along with the card it unlocks. Run the names check in `meta/recap-slides.md` on the draft. The DM answers from a phone ("cut A3", "A5 funnier"). On approval, update `## Tallies` in place and append `## Session {nn}` to the ledger in its shape. If the DM skips, write nothing.
+**Achievements (after reputation, homebrew only):** read `meta/achievements.md` once and follow its **At /recap**.
 
 **If an entity is missing (no file anywhere):**
 
@@ -232,7 +208,7 @@ Read the active campaign file (`state: active` in `scheduler/campaign/`). Propos
 - Any active afflictions or ongoing conditions
 - Any resolved or newly opened threads
 
-**Rest Clock (every recap, never skipped):** update the `### Rest Clock` block from Phase 2's rests-and-rounds answer, then restamp the header to `(as of: Session {NN})` even if nothing changed — the stamp is what `session-brief.py` checks for staleness:
+**Rest Clock (every recap, never skipped):** update the `### Rest Clock` block from Phase 2's rests-and-rounds answer, then restamp the header to `(as of: Session {NN})` even if nothing changed (`session-brief.py` checks it):
 
 - Always update `In-world time now` to where the party ends, and recompute `Hours since last long rest` and `Long rest available` (≥24h since last + safe location + no PC at 0 HP) from it — these drive the long-rest gate in `meta/difficulty.md`
 - Long rest taken → reset: new `Last long rest (in-world)` anchor, `Hours since last long rest` to 0, rounds and short rests to 0, clear notable burns
@@ -311,7 +287,7 @@ A recap always writes indexed files (the session record, plus any canonized enti
 For a `campaign: homebrew` session, draft its party-facing deck. Read `meta/recap-slides.md` once for deck weight, the slide order, the size limit, what each slide is built from, and what counts as party-safe. Strahd sessions skip this step.
 
 1. **Propose the deck weight.** Gather the story-change signals already in hand: mission resolved or act advanced (Phase 6), a PC death, `choices:` that changed where the story goes (not how the party did something), level-ups and conditions (`uv run scripts/party-status.py`), Phase 5.5 events that changed canon, `arc`-weight beats (Phase 2.5). Map them to light, medium or heavy per `meta/recap-slides.md` → Deck weight and propose one line: *"Deck weight: medium — Odibli level 5; turned back for Ashford. OK?"* Ask whether any reveal was critical only when a heavy call hinges on it. The DM confirms or overrides.
-2. Draft the deck to that weight's budget as a **numbered list**, one item per slide: the headline in bold, then the body. Orientation leads (Title, Last time…, Where you stand), Mysteries & Loose Ends follows on every deck (eight party-safe questions and loose ends, carried forward from the last deck's list and re-ranked; then update the answer key `scheduler/campaign/_mysteries.md` per its `## Engine` section), and Next closes. No fact on two slides. Keep the numbers stable so the DM can answer "cut 4" or "reword 6" from a phone.
+2. Draft the deck to that weight's budget as a **numbered list**, one item per slide: the headline in bold, then the body. Orientation leads (Title, Last time…, Where you stand), Mysteries & Loose Ends follows on every deck (eight party-safe questions and loose ends, carried forward from the last deck's list and re-ranked; then update the answer key `scheduler/campaign/_mysteries.md` per its `## Engine` section), and Next closes. No fact on two slides.
 3. Run the **names check** in `meta/recap-slides.md` before showing the draft, act and mission names included. The `recap:` field names people the party has only seen. Under the deck, list every proper noun you kept, for the DM to confirm, and anything you left out because you weren't sure the party knew it.
 4. Apply the DM's edits and show the deck again. Repeat until the DM approves it.
 5. Write `_slides.md` into the session's folder, now in `historian/sessions/`: a one-line DM note naming the deck weight, then one `##` heading per slide. No frontmatter, no `[[wikilinks]]`. Set `deck_weight:` on the session record.

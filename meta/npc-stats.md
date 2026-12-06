@@ -69,3 +69,15 @@ Frontmatter `stats_confirmed:` stamps the last played session the section was ch
   appeared. It also proposes a section for a new recurring NPC.
 - **`scripts/todo-brief.py`** prints `--- NPC STAT BLOCKS ---`. It flags a section whose stamp
   lags the NPC's last `key_npcs` appearance, or one with no stamp.
+
+## At /recap
+
+Phase 5, after the voice shifts.
+
+Cover every NPC or antagonist who fought this session, plus every `key_npcs` entry that already has a `## Stat block`. Number the items `S1.`, `S2.`. For each NPC, propose only:
+
+- **Shown** — what the table saw them use for the first time this session (an attack, a spell, a trait that fired, a movement mode), each with `(S{nn})`. Leave out anything the notes don't show was used. Add a reliability note when it's unclear
+- **Current** — the block as this session's plan ran it, if it differs from the section, as `old → new` lines for Changes
+- **New section** — a recurring NPC with a custom block and no section (survived the fight, or set up to fight again): the plan's block as Current, plus what this session showed
+
+On approval, write the section in the `meta/npc-stats.md` shape. Then set `stats_confirmed: {session_number}` on **every NPC with a section who appeared, even with no change**. Propose nothing for an NPC who didn't fight and has no section.

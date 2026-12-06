@@ -1,34 +1,44 @@
 # CLAUDE.md
 
-This file provides operational guidance to Claude Code (claude.ai/code) for working with this campaign engine.
-
-**For project overview, quick start, and user-facing documentation:** See [README.md](./README.md)
-
----
+Working rules for Claude Code in this campaign engine. Overview and quick start: [README.md](./README.md).
 
 ## Project
 
 This engine generates D&D sessions by synthesizing creative material, campaign history, design principles, and session planning into coherent, playable content.
 
-**Roles:** Kellan DMs Curse of Strahd. The homebrew DM rotates: Jeff ran the first Aethryn campaign (Redwater), and Ben runs the next one. The active DM is the `dm:` field on the active campaign file in `scheduler/campaign/`. Everyone at the table contributes creative material as seeds. Generation rules for writing for a player versus a DM live in `meta/worldbuilding-approach.md`.
-
 **Know who you're working with.** Identify the person at the keyboard (they say so, or `git config user.name`) and read the `## Working with` section of their `meta/players/<name>.md` once per conversation, if it has one. If they are a player in the active campaign rather than its DM, don't surface DM-only material (scheduler plans, `DM-only` blocks, `scheduler/campaign/_*.md` trackers): give them seeds, not solutions.
+
+## Campaigns and Roles
+
+This repo spans two campaigns: `strahd` (Curse of Strahd) and `homebrew` — the world **Aethryn**, where the campaign **Redwater** is the first season. The group **alternates** between them like TV seasons — swapping back and forth, not a one-way handoff. Kellan DMs every Strahd season. The homebrew DM rotates: Jeff ran Redwater, Ben runs the next one, with Tyler's character as the bridge (todo 71). The active DM is the `dm:` field on the active campaign file in `scheduler/campaign/`. Everyone at the table contributes creative material as seeds; writing for a player versus a DM: `meta/worldbuilding-approach.md`. The party of characters persists across both worlds and shifts between them via a shallow in-narrative device (a deliberate story beat, not a soft drift). The two worlds stay mostly separate.
+
+**Engine role differs by campaign:**
+
+- **`strahd`** — record-only. Kellan DMs and plans Strahd sessions *outside* this repo. Here, the engine only canonizes what was played: `/recap` → historian. Do **not** run `/session` planning for Strahd, and do not expect scheduler planning artifacts for it.
+- **`homebrew`** — full engine. The active DM plans and records here: `/session` planning, scheduler acts/missions, plus `/recap` canonization.
+
+**`campaign` field** — historian and scheduler entities carry `campaign: strahd` or `campaign: homebrew`. The value names the **season axis**, not the world or the campaign document: everything set in Aethryn is tagged `homebrew` regardless of which campaign runs there, so a second Aethryn campaign after Redwater reuses the same tag. Data entities are campaign-agnostic by default (no tag) unless they are explicitly tied to one world.
+
+**Session planning rules:**
+
+- Identify the active campaign from `scheduler/campaign/` — the campaign file with `state: active`
+- Do not pull `campaign: strahd` entities into new-world sessions unless the DM explicitly requests a crossover
+- Strahd-tagged entities are still visible and searchable — they just don't surface automatically in new-world content
+- Crossover is always allowed when the DM asks for it (throwbacks, callbacks, deliberate bleed)
+
+**New entities** created during a homebrew season carry that world's campaign tag. Entities created now, during seeding, are untagged (agnostic) unless clearly Strahd-specific. Because seasons alternate, a swap is never final — the party will return to the other world later, so preserve the shared party roster across every swap.
 
 ## Folder Roles
 
 - `./data` — Creative source material (lore, worldbuilding, inspiration). Informational "food" that shapes story flavor and content, but is not authoritative.
 - `./historian` — The authoritative record of the campaign. Past and current in-world facts (events, NPCs, locations, outcomes) live here. When `data` and `historian` conflict, `historian` wins.
 - `./meta` — Principles, guidelines, and rules governing the campaign design (e.g. challenge/reward balance, pacing, tone). These govern *how* sessions are constructed, not *what* happened.
-- `./spitball` — Loose story ideas, captured without commitment and kept searchable so they can be mined later. **Never canon**, never a source of fact; excluded from `validate.py`'s link check so an idea may name things that do not exist. See `meta/spitball.md`.
+- `./spitball` — Loose story ideas (Spitballs below). **Never canon**, never a source of fact; excluded from `validate.py`'s link check so an idea may name things that do not exist.
 - `./scheduler` — The active story layer. Contains the campaign document, acts, missions, and session plans. Files here have `exists: false` and move to `historian/` when completed or played.
 
-## Story Hierarchy
-
-Documented in `scheduler/CLAUDE.md` — auto-loaded when working with scheduler files.
+Folders carry their own `CLAUDE.md`, auto-loaded when you work there: `scheduler/` (story hierarchy), `data/` (entity selection: free entity rule, data transparency, contribution balance), `recaps/`, `maps/`, `tests/`, `scripts/`, `app/`. Don't load or re-derive them otherwise.
 
 ## Working Protocol
-
-**Progressive disclosure:** This project uses subdirectory `CLAUDE.md` files to load domain rules only when relevant. Root CLAUDE.md stays lean. Do not load or re-derive subdirectory rules unless the task touches that domain. Trust that the right rules are in context when you need them.
 
 **Reading** — read in this order, stopping as soon as the task is satisfied:
 
@@ -56,10 +66,34 @@ House rules for working in this repo, whoever the DM is:
 - **Working docs stay lean.** A progress file holds only what is still open (checklist, questions, next step); decisions and facts go in their own docs (`DECISIONS.md`, `FACTS.md`, topic files), cross-linked. A README is a cold-start entry point: what this is, current state, how to resume, file map.
 - **Rules fit every session.** Planning and review rules are written for sessions in general, never for one kind of episode (no finale rules). Music is not a planning concern: plan a cue or a track only when the DM asks for one.
 - **Reliability flags.** In historian files, add a `> **Reliability:**` note when a detail is inferred, comes from a nickname, conflicts with another source, or is ambiguous between mechanics and fiction, ending "Confirm with DM" or "Confirm with `<player>`".
+- **Enemy HP** is always noted the moment it is given, somewhere a misclick can't erase. In the session runner, every HP entry is kept in a change log (enemy, input, before → after) that **Reset HP** does not clear, and Reset itself can be undone. Never hold HP only as the live current value. When a fight carries over between sessions, the next plan's stat line writes the known HP as `HP 10/27` (current/max); the runner starts each enemy there, and **Reset HP** returns to it rather than to full. In chat, when the DM reports enemy damage mid-session, keep a running tally per enemy and show it back, rather than just acknowledging the number.
 
-## Player Guides
+## Topic Rules
 
-Each player can have a guide to their own PC in `meta/player-guides/<PC>.md`, shown at `/players/<pc>`: Turn, Combos, Strategies, Build, Notes and Roleplay, with the PC file's stats in the side rails (a companion with no PC file, like Bosco, takes them from its `historian/creatures/` file) (a Stats fold on a phone): Abilities (a radar chart, then proficiency, `ac`, `spellcasting` DC and attack, and `saves`) at the left above Roleplay, Skills (a radar chart) at the right above Notes. Guides are **player-safe**: never put DM-only material or other PCs' secrets in one. `/player-guide <PC>` writes or fully refreshes a guide; `/recap` Phase 6.5 proposes small updates after each session the PC plays and restamps `guide_confirmed`. The page warns when the PC levels past the guide or plays two sessions past its stamp.
+When a task touches one of these, read its file once per task. The line here is only enough to know when.
+
+- **Prose style** — every task that writes or edits prose (read-aloud text, plans, historian records, player-facing notes, lore): `meta/prose-style.md`, and run its **While drafting** checklist before prose goes to disk. An anti-slop pass: no stock AI phrasing, no stock fantasy tells, register matched to the audience, voice kept rather than flattened. `/review` Pass 6 checks plans against it, Pass 7 checks scene order against its Scene flow rules.
+- **Plans for the table** — plans are read cold at the table: Say blocks, `**Time passes:**` lines, Summaries that say only what the scene is for, copyable loot lists, and a `Private (<PC>):` block with one ready-to-copy message per outcome whenever a plan gives one player something private: `meta/plan-format.md` (fights: `meta/plan-combat.md`). `/review` Pass 1 checks them, Pass 2 fills in missing Private blocks.
+- **Player agency** — each plan carries about two or three `Choice (party):` and one `Choice (<PC>):`; each act at least one choice that changes where the story goes; committed beats stay and choices are added around them: `meta/player-agency.md`.
+- **PC arcs** (`scheduler/arcs/`, DM-facing, shared by both seasons) — always "PC arc", never bare "arc", which means four other things here: `meta/pc-arcs.md`.
+- **NPC voice** (`## Voice`, `voice:`, `voice_confirmed:`): `meta/voice.md`.
+- **NPC stat blocks** (`## Stat block`, `stats_confirmed:`) — what the table has seen is canon and locked: a later plan copies the block from the historian file, never from the last plan, and tunes only what is unshown: `meta/npc-stats.md`.
+- **Affinity** (`affinity:`, a per-target liking −10..+10, distinct from `relates_to` and `disposition`): `meta/affinity.md`.
+- **Stats** (table-side: killing blows, nat 1s, HP healed; mechanical, never spotlight, never a perk; ledger `historian/sessions/_stats.md`, both campaigns): `meta/stats.md`.
+- **Achievements** (homebrew snarky "New achievement!" cards; no rewards, never padded): `meta/achievements.md`.
+- **Reputation** (homebrew fame and infamy scores; what a tier unlocks stays DM-only in `scheduler/campaign/_reputation.md`): `meta/reputation.md`.
+- **Player guides** (`meta/player-guides/<PC>.md`, shown at `/players/<pc>`) — **player-safe**: never DM-only material or other PCs' secrets. `/player-guide <PC>` writes or refreshes one; `/recap` Phase 6.5 proposes updates and restamps `guide_confirmed`.
+- **Flow graphs** (an act's mermaid maps, nodes marked `[x]`/`[-]`/`[?]` plus an id) — **never flip a node to `[x]` on your own judgment**: the engine proposes, the DM commits: `meta/flow-graphs.md`.
+- **Narration** (`/narrate`, audiobook MP3s of a planned scene; DM-only, never canon, only `narration/cast.md` committed): `meta/narration.md`.
+- **DM rotation** (`/handover`; a world passing to a new DM, not a season swap) — the active campaign's `dm:` is the only record of who the DM is; instructions say "the DM", never a name: `meta/dm-rotation.md`.
+- **New campaign:** `meta/new-campaign-setup.md` before generating any content.
+- **New type, subtype or entity folder:** `meta/graph-settings.md` before touching any config files.
+- **Command audits:** `tests/CLAUDE.md` before running or writing one. Files in `tests/` are never entities; they are excluded from `validate.py` and the semantic index.
+- **World and battle maps:** rules auto-load from `maps/` (`maps/CLAUDE.md`, `maps/world/CLAUDE.md`, `maps/battlemaps/CLAUDE.md`).
+
+## Spitballs
+
+`spitball/` holds loose story ideas — things that might become an act, a session, an encounter, a twist, or nothing. Filed by `/spitball`, usually from a phone over `claude remote-control`, so the capture rule is **file first, develop second**: the idea hits disk on the first turn, before any riffing, and follow-up turns update that same file. Do not interrogate the DM for fields — infer `subtype`, `campaign` and `target`, and be wrong cheaply. **One exception to file-first:** a bare entity name (`/spitball Nella`) is a lookup, not an idea — answer with about four lines on where that entity stands, ask what to explore, and write nothing until the next message. **A spitball is never canon** and is never consulted by `/recap`, `/check`, `/voice` or anything else that speaks about what is true. **Spitball documents may be deleted at any time - do not rely on linking them. If the information seems important, suggest relocating it.** Read `meta/spitball.md` once per task when writing, developing or mining them.
 
 ## Engine TODO
 
@@ -69,118 +103,9 @@ Each player can have a guide to their own PC in `meta/player-guides/<PC>.md`, sh
 
 Blank or incomplete files (meta templates, draft lore, unfilled player files) are intentional placeholders the group fills later. When an audit or task surfaces one, the only required action is ensuring `TODO.md` (`/todo`) carries an entry for filling it — as a backlog item with a note on what degrades until then. Don't flag them as defects, don't propose detection heuristics or workarounds to skip them, and don't score them as gaps beyond the todo entry.
 
-## Entity Selection
-
-Entity protocol (free entity rule, data transparency, contribution balance) documented in `data/CLAUDE.md` — auto-loaded when working with data files.
-
-## Campaign Separation
-
-This repo spans two campaigns: `strahd` (Curse of Strahd) and `homebrew` — the world **Aethryn**, where the campaign **Redwater** is the first season. The group **alternates** between them like TV seasons — swapping back and forth, not a one-way handoff. Kellan DMs every Strahd season; the homebrew DM rotates (Jeff for Redwater, Ben next, with Tyler's character as the bridge: todo 71). The party of characters persists across both worlds and shifts between them via a shallow in-narrative device (a deliberate story beat, not a soft drift). The two worlds stay mostly separate.
-
-**Engine role differs by campaign:**
-
-- **`strahd`** — record-only. Kellan DMs and plans Strahd sessions *outside* this repo. Here, the engine only canonizes what was played: `/recap` → historian. Do **not** run `/session` planning for Strahd, and do not expect scheduler planning artifacts for it.
-- **`homebrew`** — full engine. The active-DM (Jeff first, then rotating) plans and records here: `/session` planning, scheduler acts/missions, plus `/recap` canonization.
-
-**`campaign` field** — historian and scheduler entities carry `campaign: strahd` or `campaign: homebrew`. The value names the **season axis**, not the world or the campaign document: everything set in Aethryn is tagged `homebrew` regardless of which campaign runs there, so a second Aethryn campaign after Redwater reuses the same tag. Data entities are campaign-agnostic by default (no tag) unless they are explicitly tied to one world.
-
-**Session planning rules:**
-
-- Identify the active campaign from `scheduler/campaign/` — the campaign file with `state: active`
-- Do not pull `campaign: strahd` entities into new-world sessions unless the DM explicitly requests a crossover
-- Strahd-tagged entities are still visible and searchable — they just don't surface automatically in new-world content
-- Crossover is always allowed when the DM asks for it (throwbacks, callbacks, deliberate bleed)
-
-**New entities** created during a homebrew season carry that world's campaign tag. Entities created now, during seeding, are untagged (agnostic) unless clearly Strahd-specific. Because seasons alternate, a swap is never final — the party will return to the other world later, so preserve the shared party roster across every swap.
-
-## Command Audits
-
-`tests/` holds command audit specs, rubrics, and run logs — engine QA, not campaign content. Read `tests/CLAUDE.md` before running or writing a command audit. Files in `tests/` are never entities; they are excluded from `validate.py` and the semantic index.
-
-## New Campaign Setup
-
-When starting a new campaign, read `meta/new-campaign-setup.md` before generating any content.
-
 ## Entity Creation
 
 When creating any entity, read `meta/entity-creation.md` before proceeding. It contains the full protocol, known schemas, Obsidian frontmatter rules, and gameplay mechanics guidance. Three rules in short: quote every frontmatter link (`"[[Name]]"`); run `uv run scripts/validate.py` after creating an entity; change a type's fields or states in `meta/schemas/<type>.schema.yaml` and run `uv run scripts/gen-schema-docs.py`, never by hand-editing the generated blocks in `meta/schemas/<type>.md`.
-
-## Prose Style
-
-Generated prose (read-aloud text, plans, historian records, player-facing notes, lore) follows an anti-slop pass: no stock AI phrasing, no stock fantasy tells, register matched to the audience, and voice kept rather than flattened. Read `meta/prose-style.md` once per task whenever a task writes or edits prose, and run its **While drafting** checklist before prose goes to disk. `/session`, `/recap`, `/transcript` (Drive notes) and `/pitch` load it at their writing step; `/review` Pass 6 checks plans against it, and Pass 7 checks scene order against its Scene flow rules.
-
-## Plans for the table
-
-Session plans are read cold at the table, so the voice of each bullet matters (Jeff, 2026-11-22). Party-facing description and every NPC–PC interaction go in **Say** blocks; every in-world clock jump gets a `**Time passes:**` line; a scene's Summary says only what the scene is for; loot is a flat, copyable fenced list with hidden or roll-gated items in their own bullet. Full rules: `/session` Phase 6 (Labels set the voice and after). `/review` Pass 1 checks them.
-
-## Affinity
-
-PC/NPC files carry an optional `affinity:` field — a per-target liking score (integer −10..+10) toward specific characters, distinct from `relates_to` and `disposition`. When working with character sentiment (proposing nudges, reading relationships, backfilling), read `meta/affinity.md` once per task for scale, bands, scope, and frontmatter shape. `/recap` proposes nudges; `scripts/entity-graph.py` reads them.
-
-## Stats
-
-Table-side **stats** (killing blows, nat 1s, HP healed, songs performed) celebrate what each PC did, as award and standings slides in the recap deck. They're mechanical, never spotlight, and never a perk. `/transcript` mines them (sums are rough, `~n`), `/recap` confirms them into one ledger, `historian/sessions/_stats.md`, for both campaigns, and proposes in-world **fame** that the DM must approve. Read `meta/stats.md` once per task for the catalog, rules and ledger shape.
-
-## Achievements
-
-Homebrew recap decks carry one **achievement** slide per PC: short, snarky "New achievement!" cards for in-fiction deeds, addressed to the PC as "you", with running jokes drawn from each PC's history. No rewards, no perks, never padded. `/transcript` spots candidates, `/recap` drafts them for DM approval into `historian/sessions/_achievements.md`, and the runner builds the slides. Read `meta/achievements.md` once per task.
-
-## Reputation
-
-Homebrew PCs carry two scored tracks, **fame** and **infamy**: big, odd arcade numbers built from DM-approved **deeds** (size × level² × multipliers), with world and local scores and 10 named tiers. The recap deck shows a reputation slide (party fame, scores, top deeds, tier-ups). What a tier unlocks stays DM-only in `scheduler/campaign/_reputation.md`. `/recap` scores deeds into `historian/sessions/_reputation.md`; `scripts/reputation-standings.py` adds them up. Read `meta/reputation.md` once per task.
-
-## NPC Voice
-
-NPC and antagonist files can carry a `## Voice` section: a **core** (how they speak, which changes only by correction or a DM-called arc shift) and a **now** layer (what sessions have done to them, every line citing its cause), plus lines actually said at the table. Frontmatter `voice:` holds the core in one line; `voice_confirmed:` stamps it. When writing, updating or playing a voice, read `meta/voice.md` once per task. `/recap` proposes voice shifts after the affinity nudges; `/voice` caches new ones; `todo-brief.py` flags stale stamps.
-
-## NPC Stat Blocks
-
-A recurring NPC or antagonist with a custom stat block keeps it in a `## Stat block` section of their historian file (current block, **Shown at the table**, changes), stamped by `stats_confirmed:`. What the table has seen is canon and locked: a later plan copies the block from the historian file, never from the last plan, and tunes only what is unshown. `/session` copies it, `/review` flags a plan that changes a shown item, `/recap` records what was shown and restamps, `todo-brief.py` flags stale stamps. Read `meta/npc-stats.md` once per task when writing, planning or recapping one.
-
-## PC Arcs
-
-Each PC has a **PC arc** in `scheduler/arcs/`: a provisional direction (logline, growth and fall, the next one or two `spotlight_hooks:` to seed), DM-facing and shared by both seasons. Always "PC arc", never bare "arc", which means four other things here. `/session` reaches for the overdue PC's Next step first, `/review` notes a present PC whose arc nothing touches, `/recap` proposes shifts and restamps `arc_checked`, and `scripts/spotlight-balance.py` prints them in the briefs. Read `meta/pc-arcs.md` once per task when writing, shifting or planning from one.
-
-## Player Agency
-
-The party should steer the story, not ride it. Each session plan carries a few **real choices**, about two or three for the party and one for a single character, marked `Choice (party):` / `Choice (<PC>):`. Each act carries at least one choice that changes where the story goes. Committed beats stay; choices are added around them (how, at what cost, a visible way to beat a set outcome). `/session` plans them, `/review` Pass 5 checks for railroading, and `/recap` records what was chosen in the session's `choices:` field so later sessions can pay it off. Read `meta/player-agency.md` once per task when planning, reviewing or recapping.
-
-## Enemy HP
-
-Enemy HP is always noted the moment it is given, somewhere a misclick can't erase. In the session runner, every HP entry is kept in a change log (enemy, input, before → after) that **Reset HP** does not clear, and Reset itself can be undone. Never hold HP only as the live current value. When a fight carries over between sessions, the next plan's stat line writes the known HP as `HP 10/27` (current/max); the runner starts each enemy there, and **Reset HP** returns to it rather than to full. In chat, when the DM reports enemy damage mid-session, keep a running tally per enemy and show it back, rather than just acknowledging the number.
-
-## Private Moments
-
-Whenever a plan gives one player something private (a secret roll, a vision, a whisper, a note), the plan carries the player-facing message ready to copy: a `Private (<PC>):` block with one complete message per outcome (each roll band, choice or situation). The session runner shows each outcome with a Copy button so the DM can send it straight to that player. Format: `/session` Phase 6 → Private. `/review` Pass 2 fills in any that are missing.
-
-## Spitballs
-
-`spitball/` holds loose story ideas — things that might become an act, a session, an encounter, a twist, or nothing. Filed by `/spitball`, usually from a phone over `claude remote-control`, so the capture rule is **file first, develop second**: the idea hits disk on the first turn, before any riffing, and follow-up turns update that same file. Do not interrogate the DM for fields — infer `subtype`, `campaign` and `target`, and be wrong cheaply. **One exception to file-first:** a bare entity name (`/spitball Nella`) is a lookup, not an idea — answer with about four lines on where that entity stands, ask what to explore, and write nothing until the next message. **A spitball is never canon** and is never consulted by `/recap`, `/check`, `/voice` or anything else that speaks about what is true. **Spitball documents may be deleted at any time - do not rely on linking them. If the information seems important, suggest relocating it.** Read `meta/spitball.md` once per task when writing, developing or mining them.
-
-## Flow Graphs
-
-An act can carry a **flow graph set** — a folder of mermaid maps, one graph per file, showing the
-act's sessions, the beats inside each, the real branches, and which beats are committed enough to
-run. Every node prints a commitment marker and its own id (`[x]`/`[-]`/`[?]` plus `S1_EXAMPLE`), so
-beats can be named in conversation and found with a grep. When building or editing one, read
-`meta/flow-graphs.md` once per task. **Never flip a node to `[x]` on your own judgment** — the
-engine proposes, the DM commits. Built by `/flow`; coverage reported by `scripts/flow-status.py`.
-
-## Narration
-
-`/narrate <scene>` turns one scene or beat of a planned homebrew session into an audiobook-style
-MP3 the DM reviews by ear: a narrator plus a cast voice per NPC (Chatterbox, on the local GPU),
-the likely path told as story and each other outcome as a short "If instead…" aside. DM-only,
-never canon; only `narration/cast.md` is committed. Read `meta/narration.md` once per task when
-writing an ear script or casting a voice.
-
-## Graph Configuration
-
-When adding a new type, subtype, or entity folder, read `meta/graph-settings.md` before touching any config files.
-
-## World Map
-
-Map rules auto-load from `maps/`: shared rules in `maps/CLAUDE.md`, the world map (tiles, grid, climate, crop and region scripts) in `maps/world/CLAUDE.md`, battle maps and Roll20 kits in `maps/battlemaps/CLAUDE.md`.
 
 ## Session Start
 
@@ -188,32 +113,32 @@ A SessionStart hook (`.claude/settings.json`) runs `scripts/session-start.py` an
 
 ## Scripts
 
-Helper scripts in `./scripts/` replace repetitive multi-file reads. **Run these via Bash before manual file reads — they collapse 5–10 tool calls into one.** Run them with `uv run` (Python 3.14); the three `.ps1` files are the last PowerShell holdouts.
+Helper scripts in `./scripts/` replace repetitive multi-file reads. **Run these via Bash before manual file reads — they collapse 5–10 tool calls into one.** Run them as `uv run scripts/<script>` (Python 3.14); the three `.ps1` files are the last PowerShell holdouts.
 
 Only cross-cutting scripts are listed here. Scripts that one command or domain uses are named where they are used: each command's `*-brief.py` in its command file, map and region scripts in `maps/world/CLAUDE.md`, the battlemap renderer in `maps/battlemaps/CLAUDE.md`, transcription scripts in `recaps/CLAUDE.md`. For anything else, each script's header carries a `# Usage:` line.
 
-| Script | When to use | Usage |
-|---|---|---|
-| `session-brief.py` | Start of every `/session` | `uv run scripts/session-brief.py` |
-| `session-state.py` | Quick campaign/act/mission check | `uv run scripts/session-state.py` |
-| `prep-status.py` | What is left before a planned session can run: placeholders, draft beats, loot, maps, tokens, levels, `_tasks.md` | `uv run scripts/prep-status.py [--session <n>]` |
-| `party-status.py` | PC stats + afflictions | `uv run scripts/party-status.py` |
-| `free-entities.py` | Find available entities by type or player | `uv run scripts/free-entities.py [--type <type>] [--player <name>]` |
-| `contribution-balance.py` | Player contribution counts (pool vs. canonized) | `uv run scripts/contribution-balance.py` |
-| `entity-graph.py` | 1-hop relations for any entity | `uv run scripts/entity-graph.py --name "<name>"` |
-| `location-entities.py` | All historian entities near a location | `uv run scripts/location-entities.py --location "<name>"` |
-| `monster-lookup.py` | Find monsters by CR, creature type, or habitat | `uv run scripts/monster-lookup.py [--type <type>] [--cr-min <n>] [--cr-max <n>] [--habitat <name>]` |
-| `questions-brief.py` | Open world-design questions in `questionnaires/`, counted by topic and priority. The tree is one question per file in topic subfolders, and gitignored — ripgrep tools can't see it | `uv run scripts/questions-brief.py [--topic <prefix>] [--required] [--list]` |
-| `index-entities.py` | Build/rebuild the semantic vector index (run after adding new entities) | `uv run scripts/index-entities.py [--reset]` |
-| `semantic-search.py` | Semantic similarity search — find entities by meaning, not keywords | `uv run scripts/semantic-search.py "<text>" [--type <type>] [--subtype <sub>] [--exists true\|false] [--source data\|historian\|scheduler] [-k <n>]` |
-| `session-start.py` | Start-of-conversation orientation (run by the SessionStart hook) | `uv run scripts/session-start.py` |
-| `version-check.py` | Before a bump — engine changes since the last version bump (see `meta/versioning.md`) | `uv run scripts/version-check.py` |
-| `validate.py` | Graph integrity check — dangling `[[links]]`, missing/invalid `exists`/`name`/`type`, duplicate filenames, broken canon, schema violations, stale generated schema docs. Run after creating an entity, before canonizing, or after bulk edits | `uv run scripts/validate.py [--scope all\|links\|frontmatter] [--quiet]` |
-| `gen-schema-docs.py` | Rewrite the generated blocks (state table, frontmatter template) of `meta/schemas/*.md` from their `.schema.yaml`. Run after editing a schema | `uv run scripts/gen-schema-docs.py [--check]` |
-| `validate-refs.ps1` | Instruction-file reference lint — finds path refs in CLAUDE.md files, commands, meta, tests, and todo files that point at renamed/deleted files. Run after renaming, moving, or deleting any instruction file or script | `.\scripts\validate-refs.ps1 [-Quiet]` |
-| `refs.ps1` | Reverse dependency lookup — every file:line that references a target file. Run before renaming a file or changing a script's flags/output format, then update what it lists | `.\scripts\refs.ps1 -Target <path-or-filename>` |
+| Script and flags | When to use |
+|---|---|
+| `session-state.py` | Quick campaign/act/mission check |
+| `prep-status.py [--session <n>]` | What is left before a planned session can run: placeholders, draft beats, loot, maps, tokens, levels, `_tasks.md` |
+| `party-status.py` | PC stats + afflictions |
+| `free-entities.py [--type <type>] [--player <name>]` | Find available entities by type or player |
+| `contribution-balance.py` | Player contribution counts (pool vs. canonized) |
+| `entity-graph.py --name "<name>"` | 1-hop relations for any entity |
+| `location-entities.py --location "<name>"` | All historian entities near a location |
+| `monster-lookup.py [--type <type>] [--cr-min <n>] [--cr-max <n>] [--habitat <name>]` | Find monsters by CR, creature type, or habitat |
+| `questions-brief.py [--topic <prefix>] [--required] [--list]` | Open world-design questions in `questionnaires/`, counted by topic and priority. The tree is one question per file in topic subfolders, and gitignored — ripgrep tools can't see it |
+| `index-entities.py [--reset]` | Build/rebuild the semantic vector index (run after adding new entities) |
+| `semantic-search.py "<text>" [--type <type>] [--subtype <sub>] [--exists true\|false] [--source data\|historian\|scheduler] [-k <n>]` | Semantic similarity search — find entities by meaning, not keywords |
+| `version-check.py` | Before a bump — engine changes since the last version bump (see `meta/versioning.md`) |
+| `validate.py [--scope all\|links\|frontmatter] [--quiet]` | Graph integrity check — dangling `[[links]]`, missing/invalid `exists`/`name`/`type`, duplicate filenames, broken canon, schema violations, stale generated schema docs. Run after creating an entity, before canonizing, or after bulk edits |
+| `gen-schema-docs.py [--check]` | Rewrite the generated blocks (state table, frontmatter template) of `meta/schemas/*.md` from their `.schema.yaml`. Run after editing a schema |
+| `.\scripts\validate-refs.ps1 [-Quiet]` | Instruction-file reference lint — finds path refs in CLAUDE.md files, commands, meta, tests, and todo files that point at renamed/deleted files. Run after renaming, moving, or deleting any instruction file or script |
+| `.\scripts\refs.ps1 -Target <path-or-filename>` | Reverse dependency lookup — every file:line that references a target file. Run before renaming a file or changing a script's flags/output format, then update what it lists |
 
-**Long-running processes go through `node scripts/run.ts`** (Node 24, `scripts/run.json`): `npm --prefix app run app` starts the DM pages at `http://localhost:5177/` or reuses the running server; `job transcribe|diarize|narrate -- <args>` runs that script unless it's already running (add `--detach` before `--` for a long run that must survive a Claude Code restart, then `wait <name>`); `list` shows what's running; `stop <name>` stops one. A PreToolUse hook (`.claude/settings.json`) blocks the direct forms (`npx vite`, `uv run scripts/transcribe.py` …) and names the `run.ts` form. When the session ends, a hook stops the servers it started (`npm --prefix app run app -- --keep` survives). A new server or long job goes in `run.json` with a fixed port and a guard pattern; test with `node --test scripts/run.test.ts`. `run.ts` is the hub starter's shared copy: change it there first.
+`session-brief.py` (start of `/session`) and `session-start.py` (the hook above) are covered where they run.
+
+**Long-running processes** (the DM pages at `http://localhost:5177/` via `npm --prefix app run app`, transcribe/diarize/narrate jobs) go through `node scripts/run.ts`; details in `scripts/CLAUDE.md`.
 
 **Script dependents:** each consumed script carries a `# consumers:` header line listing the instruction files that reference it. When changing a script's usage, flags, or output format, update those files in the same change.
 
@@ -221,13 +146,11 @@ Scripts output plain text; parse with your own judgment. They read frontmatter o
 
 **Semantic index:** `vector-index/` (gitignored, rebuilt from source). Build once with `uv run scripts/index-entities.py`, re-run after bulk entity additions. Use `semantic-search.py` to surface entities by thematic relevance — betrayal arcs, forgotten NPCs, callback hooks, contradiction checks. Staleness is computed in `scripts/lib/common.py` (`INDEXED_DIRS` must match the indexer's dirs) and reported at session start, by `session-brief.py` and by `todo-brief.py`. Commits that touch only non-indexed files (`CLAUDE.md`, `README.md`) do not stale it. Never rebuild automatically; prompt the user.
 
-## Code Style
-
-Scripts and app code are hard to misuse: build from small single-purpose functions with obvious names, then compose them. Keyword-only arguments when two or more share a type; units in names (`timeout_s`); type hints always; return the detail, not just the total; validate the whole input at the boundary (match all of it, never search it for valid pieces) and reject the rest with a clear error. If a caller could easily get it wrong (call once and multiply, swap arguments), change the API and add a test showing correct use. Don't wrap trivial code.
+Code style for scripts and app code: `scripts/CLAUDE.md`, `app/CLAUDE.md`.
 
 ## Stamp Pattern
 
-Recurring engine idiom for drift-prone state: stamp the state with the marker it was last confirmed at (session number or git SHA), restamp on every `/recap` even when nothing changed, and let a script flag when the stamp lags the latest played session. A stale stamp means reconstruct-with-DM — never trust the old numbers. Current instances: `vector-index/.index-built` (git SHA), PC `level_confirmed`, NPC `voice_confirmed` and `stats_confirmed`, the campaign Rest Clock header, campaign tracker headers (`scheduler/campaign/_*.md`, e.g. the Citadel Clock), player guide `guide_confirmed`, the project `VERSION` (last bump commit — see Versioning below). Use this pattern for any new state that can go silently stale.
+Recurring engine idiom for drift-prone state: stamp the state with the marker it was last confirmed at (session number or git SHA), restamp on every `/recap` even when nothing changed, and let a script flag when the stamp lags the latest played session. A stale stamp means reconstruct-with-DM — never trust the old numbers. Current instances: `vector-index/.index-built` (git SHA), PC `level_confirmed`, NPC `voice_confirmed` and `stats_confirmed`, PC arc `arc_checked`, the campaign Rest Clock header, campaign tracker headers (`scheduler/campaign/_*.md`, e.g. the Citadel Clock), player guide `guide_confirmed`, the project `VERSION` (last bump commit — see Versioning below). Use this pattern for any new state that can go silently stale.
 
 ## Versioning
 
@@ -239,11 +162,10 @@ The project carries a single semver `MAJOR.MINOR.PATCH` in root `VERSION`; notab
 
 ## Session Notes and Recordings
 
-Pipeline rules (speaker labels, shared mics, detached runs) live in `recaps/CLAUDE.md`, auto-loaded when working in `recaps/`. Triggers that can fire from anywhere:
+Pipeline rules (speaker labels, shared mics, detached runs, transcripts as sources) live in `recaps/CLAUDE.md`, auto-loaded when working in `recaps/`. Triggers that can fire from anywhere:
 
 - **Recap inbox:** any markdown file in `recaps/inbox/` is raw session notes awaiting canonization. When the session-start orientation or `session-brief.py` flags one (or a session whose `planned_date` passed with no historian record), offer `/recap` with that file as the what-happened notes. Never canonize without the DM walking the `/recap` flow; `/recap` deletes the inbox file when it finishes
 - **Untranscribed recording:** a folder or audio file in `recaps/audio/` with no matching transcript in `recaps/transcripts/`. Offer `/transcript <n> --transcribe`; never start a transcription unprompted — a four-hour session is 15–25 minutes of GPU time
-- **A transcript is a source, not canon.** Never canonize straight from one; confidence marks (`(?)`, `(??)`) carry into the inbox note and the DM resolves them at `/recap`
 - **Google Drive notes:** when the DM asks for "google drive notes" (or notes to share with the table), read `/transcript` Phase 6 first. They are written **for the players to read**: no spoilers, no conclusions drawn for the party, built fresh from the ledger, not copied from the DM-facing inbox note. Published as a Google-Docs-pasteable artifact: light theme only, top heading `H3`, Docs-available typefaces
 
 ## PC Backstory Ingestion
@@ -256,10 +178,6 @@ Pipeline rules (speaker labels, shared mics, detached runs) live in `recaps/CLAU
 Read `.claude/commands/pc-backstory.md` for the full ingestion flow, gap analysis, and entity sourcing rules. **Do not write anything until DM confirms.**
 
 **Exception: Roll20 character sheets** (PDF exports) are the source of truth for PC mechanics and the facts on them. Ingest them straight into the PC file, even where a sheet overrides earlier canon, with no confirm-every-change diff. Ask only about real ambiguity or a likely typo. Details in `pc-backstory.md` → Character Sheets.
-
-## DM Rotation
-
-When a world passes to a new DM (Jeff → Ben in Aethryn), that is a **DM rotation**, not a season swap: `/handover` sets the new `dm:`, steps the incoming DM's PC out as `state: away`, asks what DM-only truths pass on, re-owns the dashboard, and writes the incoming DM a one-page `scheduler/campaign/_handover.md`. The active campaign's `dm:` is the only record of who the DM is; instructions say "the DM", never a name. Read `meta/dm-rotation.md` once per task when rotating, or when wording touches who the DM is.
 
 ## Campaign Transition Detection
 

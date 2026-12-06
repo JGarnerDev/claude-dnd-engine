@@ -46,10 +46,18 @@ The band lets the DM read stance without memorizing numbers. The raw number is a
 
 ## Adjustment surface
 
-`/recap` is the structured path. When canonizing a session it translates the Phase 2 "relationship shifts" answer into **proposed** affinity nudges (`subject → target, ±n, one-line reason`), surfaces them as a confirm-list, and writes only what the DM approves — clamping to the range. Manual edits remain possible but are not the primary flow. No staleness stamp — affinity is soft by nature.
+`/recap` is the structured path (**At /recap** below). Manual edits remain possible but are not the primary flow. No staleness stamp — affinity is soft by nature.
 
 **Band-crossing → timeline.** A nudge is just a scalar update, not a timeline event — the *beat* that caused it earns the event, not the number. But when a nudge moves a pair into a **different band** (e.g. neutral→warm, cool→hostile; an unrecorded prior counts as neutral), that crossing is a relationship turning point. `/recap` flags the causing beat as an automatic event-promotion candidate in Phase 5.5 so it always reaches the campaign chart. This keeps the timeline relationship-aware without plotting every minor ±1 — only band changes surface, and the DM still confirms.
 
 ## Read surface
 
 `uv run scripts/entity-graph.py --name "<entity>"` prints an **Affinity** block under the entity's relations: each recorded target with its number and band.
+
+## At /recap
+
+Phase 5, after the hook advance. Input: the Phase 2 relationship shifts.
+
+Translate this session's relationship shifts into proposed nudges and surface them as a confirm-list before writing — `subject → target, ±n, one-line reason` (e.g. `Dip → Ireena +2 — shielded her from the specter`). On DM approval, add or update the `[[Target]] (n)` entry in each **subject's** `affinity:` field, clamped. Not mirrored: write a reverse entry only if the session evidenced the target's feeling too. Propose nothing for pairs with no shift this session; never invent a number.
+
+For each confirmed nudge, check whether it **crosses a band** (an unrecorded prior value counts as neutral). A crossing is a relationship turning point. Note every crossing and carry the list to `/recap` Phase 5.5 — the beat that caused it is an automatic event-promotion candidate there.

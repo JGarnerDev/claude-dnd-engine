@@ -1,7 +1,7 @@
 """Party-facing combatant labels, read from a session plan, a token manifest and battlemap layouts.
 
 The label is the one-to-three-word name the party uses for a combatant before it learns the real
-one (`/session` Phase 6, Encounters). It appears in four places that must agree: the plan's
+one (`meta/plan-combat.md` → Encounters). It appears in four places that must agree: the plan's
 `Label (party-facing):` lines and its Combatants "At a glance" list, the role column of
 `tokens.txt` (lowercase, hyphenated, lookalike numbers dropped), and the first words of each
 layout token line. Used by scripts/label-check.py and scripts/prep-status.py.

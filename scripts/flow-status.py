@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # flow-status.py -- commitment coverage for flow graph sets (see meta/flow-graphs.md)
-# consumers: CLAUDE.md, .claude/commands/flow.md -- update these if usage, flags, or output format change.
+# consumers: .claude/commands/flow.md, meta/flow-graphs.md -- update these if usage, flags, or output format change.
 # Scans flow graph folders for mermaid nodes carrying a [x]/[-]/[?] marker, reports coverage per
 # file, and flags integrity problems: a printed id that does not match its mermaid node id, and a
 # committed node sitting downstream of one that is not committed. Then checks beat order in every
