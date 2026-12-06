@@ -4,7 +4,7 @@
 
 Entities in `./data` with `exists: false` are **free** — available to be used in session content. Entities that get played and canonized move to `./historian` with `exists: true`.
 
-**Carve-out — reference catalogs are not the free pool.** Core D&D / published material (monsters, spells, deities, official items, feats, races, classes, backgrounds, skills) carries `exists: true` even while living in `./data`, because those things are real in the world and are a *reusable reference library*, not one-time creative drafts. They are not "free entities," do not get consumed or moved to historian on use, and do not count toward contribution balance. The Free Entity Rule below applies only to homebrew creative-pool entities (`exists: false`). Encounter/lookup tooling (e.g. `monster-lookup.py`) reads the catalog directly and ignores `exists`.
+**Carve-out — reference catalogs are not the free pool.** Core D&D / published material (monsters, spells, deities, official items, feats, races, classes, backgrounds, skills) carries `exists: true` even while living in `./data`, because those things are real in the world and are a *reusable reference library*, not one-time creative drafts. They are not "free entities," do not get consumed or moved to historian on use, and do not count toward contribution balance. The Free Entity Rule below applies only to creative-pool entities (`exists: false`). Encounter/lookup tooling (e.g. `monster-lookup.py`) reads the catalog directly and ignores `exists`.
 
 **When generating or planning content that requires an entity:**
 
@@ -78,7 +78,7 @@ Any entity type can spawn children if the narrative warrants it. The paths above
 
 Every entity has an optional `contributed_by` field (values: `paul`, `ben`, `miguel`, `jeff`). Use this to keep player contributions roughly equal over time.
 
-**When choosing between comparable free entities of the same type**, prefer the one whose `contributed_by` player has the fewest entries in `./historian`. If contributions are unequal, note it briefly: *"Pulling from Paul's pool — Ben and Miguel are underrepresented."*
+**When choosing between comparable free entities of the same type**, prefer the one whose `contributed_by` player has the fewest entries in `./historian`. If contributions are unequal, note it briefly: *"Pulling from `<player>`'s pool — `<player>` and `<player>` are underrepresented."*
 
 **When planning a session**, if one player's entities dominate the candidate pool, flag it and suggest pulling from another player's material where the story permits.
 

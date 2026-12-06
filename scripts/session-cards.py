@@ -25,17 +25,17 @@ The page itself reads each scene's header bullets and the `## Combatants` stat b
                                              # achievements: lib/achievements.py, one entry per
                                              # PC (meta/achievements.md), or null when unledgered
                                              # reputation: lib/reputation.py standings for that
-                                             # session (meta/reputation.md), or null when Strahd
-                                             # or no deed is ledgered yet
+                                             # session (meta/reputation.md), or null outside the
+                                             # reputation world or before any deed
                                              # sky: lib/sky.py, the in-world moment the session
-                                             # ended (data/lore/calendar.md), or null when Strahd
-                                             # or undated
+                                             # ended (data/lore/calendar.md), or null outside a
+                                             # `sky` world or undated
     nodes:   [{id, marker, kind, scene, title, lines, notes}],
     edges:   [{from, to, label, dashed}],
     scenes:  [{id, key, title, md}],         # flow subgraph + matching `### Scene <key>` prose
     sections:[{title, md}],                  # the plan's other `##` sections (Orientation, Rewards...)
     mysteries:[{title, md}],                 # `###` under `## Answers` in scheduler/campaign/_mysteries.md:
-                                             # DM answer key to the deck's Mysteries slide (homebrew only)
+                                             # DM answer key to the deck's Mysteries slide (`mysteries` worlds)
     established:[{title, md}],               # `##` sections of the folder's optional _established.md
                                              # (town / region / world facts, table-safe)
     quickRefs: {entity name: md},            # `## NPC Quick-Reference` subsections
@@ -71,6 +71,7 @@ from lib.common import (  # noqa: E402
     get_frontmatter_from_text,
     parse_party_table,
     read_text_no_bom,
+    tags_with_feature,
     try_int,
 )
 from lib.reputation import reputation  # noqa: E402
@@ -323,9 +324,12 @@ MYSTERIES_FILE = Path("scheduler") / "campaign" / "_mysteries.md"
 def mysteries(root: Path, campaign: str) -> list:
     """The DM's answer key to the recap deck's Mysteries slide: each `###` under `## Answers`
     in the mysteries tracker, its heading the question and its body the answer
-    (meta/recap-slides.md -> Mysteries slide). Homebrew only; [] when the file is missing."""
+    (meta/recap-slides.md -> Mysteries slide). Only for a world with the `mysteries` feature;
+    [] when the file is missing."""
     f = root / MYSTERIES_FILE
-    if not ci_eq(campaign, "homebrew") or not f.exists():
+    if (campaign or "").strip().lower() not in tags_with_feature(
+        root, "mysteries"
+    ) or not f.exists():
         return []
     answers = next(
         (md for t, md in split_headings(read_text_no_bom(f), 2) if t.lower() == "answers"), ""

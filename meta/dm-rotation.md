@@ -10,10 +10,10 @@ points here for the rules.
 
 ## What a rotation is
 
-A **DM rotation** passes the same world, and the same `campaign:` tag, to a new DM: Jeff ran
-Redwater in Aethryn, and Ben runs the next Aethryn campaign. It is not a **season swap**, where the
+A **DM rotation** passes the same world, and the same `campaign:` tag, to a new DM: one player runs
+the world's first campaign, another runs its next. It is not a **season swap**, where the
 party moves between worlds (`/transition`, which the engine calls the "handoff"). The two can meet:
-if a Strahd season sits between two Aethryn DMs, the rotation happens when the party swaps back, and
+if another world's season sits between two DMs of one world, the rotation happens when the party swaps back, and
 `/transition` hands off to `/handover` then.
 
 ## Who the DM is
@@ -24,14 +24,14 @@ only record of who the DM is. The session-start orientation and `session-brief.p
 
 - **Instructions use role wording.** Commands, meta rules and scripts say "the DM", never a name, so
   they stay right through every rotation.
-- **History names stay.** A name and date on a decision (`Jeff, 2026-10-07`), a player's name on
+- **History names stay.** A name and date on a decision (`<name>, 2026-10-07`), a player's name on
   their own character, a speaker label, a changelog entry. These record who did what and never get
   rewritten.
 
 ## The incoming DM's PC
 
 A player who takes over as DM usually steps their PC out of the story. Set that PC `state: away`
-(`meta/schemas/character-pc.md`) with a one-line reason in the body (Dip leaves on pilgrimage).
+(`meta/schemas/character-pc.md`) with a one-line reason in the body (`<PC>` leaves on pilgrimage).
 The briefs and spotlight skip an `away` PC, and its PC arc pauses (`meta/pc-arcs.md`). Set it back to
 `active` when the PC returns.
 
@@ -61,7 +61,7 @@ The outgoing DM may keep a DM-only truth for when they run the world again: an a
 a tracker is building to. A held-back entry gets one marker line in its own file:
 
 ```markdown
-**Held back** (Jeff, 2026-11-24): ask before using.
+**Held back** (`<DM>`, `<date>`): ask before using.
 ```
 
 `handover-brief.py` counts these, and the page names only the count. **This is a courtesy, not

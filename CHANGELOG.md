@@ -6,6 +6,18 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versioning rules
 
 The version in [`VERSION`](./VERSION) always matches the top entry below.
 
+## [0.134.0] — 2026-12-06
+
+### Added
+
+- **Campaign features.** Campaign files carry `engine_role: full | record-only`, `features:` (`sky`, `reputation`, `mysteries`, `maps`) and an optional `away_title:` for the runner's last-season standings. The sky slide, reputation, the mysteries and maps pages and the session cards turn on per campaign tag from these fields instead of hardcoded tags.
+- `validate.py` checks every `campaign:` tag against the campaign files and every `contributed_by` against `meta/players/`.
+
+### Changed
+
+- **Instruction files are campaign-neutral.** Synced commands, meta rules and schemas say "record-only", "full-engine campaign", "the DM", `<PC>` and `<campaign>`. This group's campaigns, DMs, tag values and features live in `meta/campaigns.md`, which is not synced to the template.
+- The runner's provenance stripping removes any "(Name, date)" note, with no list of names.
+
 ## [0.133.0] — 2026-12-06
 
 ### Changed

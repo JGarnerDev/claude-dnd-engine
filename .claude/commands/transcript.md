@@ -41,7 +41,7 @@ node scripts/run.ts job transcribe -- --list
 
 Read the transcript's frontmatter only at this stage. Report to the DM: session slug, duration, word count, speaker list, and any name fixups the script applied. If `device` reads `cpu`, mention it — a CPU run is far slower and slightly less accurate, and the DM may want to rerun on GPU.
 
-**A track labelled with two names is a shared microphone** (`Jeff (Iggy) + Paul (Luci)`) — two players sat together and spoke through one mic, so the track cannot be split on voice alone by the transcriber. Check the frontmatter for a `# diarized:` line under that track:
+**A track labelled with two names is a shared microphone** (`Alex (Brin) + Sam (Tamsin)`) — two players sat together and spoke through one mic, so the track cannot be split on voice alone by the transcriber. Check the frontmatter for a `# diarized:` line under that track:
 
 - **Present** — `diarize-track.py` has split it by voiceprint and each line carries one name. Treat those labels as strong but not certain, and keep `(?)` on any attribution that decides something mechanical (who cast what, who took damage)
 - **Absent** — every line on that track is genuinely ambiguous between the two players. Attribute by content only where a line is decisive (class vocabulary, the DM naming someone in the preceding line) and mark everything else `(?)`. Do **not** guess from turn order alone; measured on session 27, text-side signals resolve only ~20% of such a track
@@ -63,15 +63,15 @@ For each chunk record only:
 - **Named entities** — every person, place, faction, or item named aloud, with the timestamp of first mention
 - **Mechanics** — combats (rough round count), rests (short or long), level-ups, damage taken, resources burned
 - **Stats** — per PC, each moment that fits a category in the `meta/stats.md` catalog (killing blows, crits, nat 1s, heals cast, songs performed, unarmed hits...), using the catalog ids. Add up spoken numbers for sums (damage, HP healed) and write them `~n`: many rolls are never said aloud, so a sum from a transcript is always rough. Read `meta/stats.md` once
-- **Achievement candidates** (homebrew only) — per PC, in-fiction moments where a deliberate action caused a big, visible result (a spectacular success or backfire), plus quirky habits the PC repeated (for tallies). Deeds, not dice; skip routine actions, good rolls that only revealed lore, and things that happened *to* the scene. Read `meta/achievements.md` once
-- **Trackers** (homebrew only) — for each campaign tracker (`scheduler/campaign/_*.md` with an `(as of: Session NN)` header), whatever its `## Engine` section says `/transcript` mines. Read each tracker's `## Engine` section once
+- **Achievement candidates** (full-engine campaigns only) — per PC, in-fiction moments where a deliberate action caused a big, visible result (a spectacular success or backfire), plus quirky habits the PC repeated (for tallies). Deeds, not dice; skip routine actions, good rolls that only revealed lore, and things that happened *to* the scene. Read `meta/achievements.md` once
+- **Trackers** (full-engine campaigns only) — for each campaign tracker (`scheduler/campaign/_*.md` with an `(as of: Session NN)` header), whatever its `## Engine` section says `/transcript` mines. Read each tracker's `## Engine` section once
 - **In-world time** — any stated time of day, date, or elapsed-travel reference
 - **Quotable lines** — verbatim NPC or PC lines worth keeping, with speaker and timestamp
 - **Table talk** — out-of-character reactions worth noting; keep these separate from in-fiction events
 
 Discard: rules arguments, snack logistics, side conversations, and repeated crosstalk. A multi-track recording captures everything anyone said, and most of it is not the session.
 
-**Attribution discipline.** The transcript labels the *player*, not the *character*. Kellan's track speaking as an NPC is still Kellan's track. When a line is in-fiction, attribute it to the character; when you cannot tell whether a line was in-character or table talk, mark it uncertain rather than guessing.
+**Attribution discipline.** The transcript labels the *player*, not the *character*. The DM's track speaking as an NPC is still the DM's track. When a line is in-fiction, attribute it to the character; when you cannot tell whether a line was in-character or table talk, mark it uncertain rather than guessing.
 
 ---
 
@@ -100,9 +100,9 @@ Under-marking is the failure mode that matters. A machine transcript mishears na
 
 1. **The session plan** (`scheduler/sessions/<n> …/`): the beat being played, its `Private (<PC>):` blocks (a private roll the DM sent maps to one of its outcome bands; give the band for the total, or every band if no total was said), its combatant roster, and its stated rules (rests, levels, loot)
 2. **The previous session's historian record**: its recap, roster and loose threads. "The big one" or "that guy from the raid" usually names someone in it
-3. **The files of the PCs and NPCs in the moment**, and each campaign tracker's rule. A roll the DM asks for without saying why usually belongs to a PC's hook or a tracker (a d6 on Odibli's magic is the Citadel Clock or his gnome hearth-channel)
+3. **The files of the PCs and NPCs in the moment**, and each campaign tracker's rule. A roll the DM asks for without saying why usually belongs to a PC's hook or a tracker (a d6 on a PC's magic is usually a tracker or that PC's hook)
 
-What was said at the table outranks the plan. When play diverged from the plan (the fox met Halsby at a bridge, not the ford), record what was played and note the plan's version in passing; that is not a question. Raise it as `(??)` only when the divergence has a mechanical knock-on downstream, such as a long rest the plan's later fights were sized without.
+What was said at the table outranks the plan. When play diverged from the plan (the fox met the PC at a bridge, not the ford), record what was played and note the plan's version in passing; that is not a question. Raise it as `(??)` only when the divergence has a mechanical knock-on downstream, such as a long rest the plan's later fights were sized without.
 
 Run a contradiction check on the synthesized recap before writing:
 
@@ -160,9 +160,9 @@ Fill every section. Leave `Open questions for the DM` as a short numbered list o
 
 `Stats` holds one `### <PC>` per PC with `- <id>: <n>` lines in the `meta/stats.md` ledger shape. Sums are `~n`; a count you're unsure of gets `(?)`. `/recap` confirms these with the DM before anything goes in the ledger.
 
-`Achievement candidates` holds one `### <PC>` per PC with one bullet per moment: what happened, with a timestamp. Just the deed, not a drafted title; `/recap` writes the snark against the PC's achievement history. Leave a PC out when nothing fits. Skip the section for a Strahd session.
+`Achievement candidates` holds one `### <PC>` per PC with one bullet per moment: what happened, with a timestamp. Just the deed, not a drafted title; `/recap` writes the snark against the PC's achievement history. Leave a PC out when nothing fits. Skip the section for a record-only session.
 
-`Trackers` holds one `### <tracker name>` per campaign tracker, in the shape its `## Engine` section asks for. Skip the section for a Strahd session, or when no tracker applies.
+`Trackers` holds one `### <tracker name>` per campaign tracker, in the shape its `## Engine` section asks for. Skip the section for a record-only session, or when no tracker applies.
 
 `Quotable lines` holds verbatim lines with speaker and timestamp. `/recap` files the NPC lines into each speaker's `## Voice` section (`meta/voice.md`), so name the character, not the player, and favour lines that show how an NPC talks over lines that only carry plot. They are the one part of the note where exact wording matters more than summary.
 
@@ -208,7 +208,7 @@ Report what happened; let the party interpret it:
 
 - What an NPC said is a claim, not a fact: "Asher said the debt was paid", never "the debt was paid"
 - No motives, no reading of NPC intent, no "this suggests" or "it seems that"
-- Party theories stay attributed to whoever voiced them: "Iggy suspects the crystals are being overheard". Never promote one to the narrative
+- Party theories stay attributed to whoever voiced them: "`<PC>` suspects the crystals are being overheard". Never promote one to the narrative
 - Open questions are listed as the party left them, unanswered and unranked
 - Use the characters' names, not the players', in narration
 

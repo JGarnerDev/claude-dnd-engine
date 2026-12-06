@@ -49,7 +49,7 @@ tags:
 
 # --- OPTIONAL (entity base) ---
 aliases: []             # Other names or titles this is known by.
-campaign: homebrew      # The campaign this belongs to; acts and the party link the campaign entry.
+campaign: <tag>         # The campaign this belongs to; acts and the party link the campaign entry.
 importance: major
 contributed_by: pending  # A player handle, party, or pending.
 description: ""

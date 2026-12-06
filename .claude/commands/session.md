@@ -1,5 +1,5 @@
 ---
-description: "Plan the next homebrew session from campaign state, threads, and the scheduler: a beat spine the DM edits first, then the full plan."
+description: "Plan the next session of a full-engine campaign from campaign state, threads, and the scheduler: a beat spine the DM edits first, then the full plan."
 argument-hint: "[--depth narrated|notes] [--scope inline|linked]"
 ---
 
@@ -50,7 +50,7 @@ Always:
 
 Conditional:
 
-- `meta/rewards.md` — only if the session will include treasure, magic items, or a level-up. If it draws on `meta/loot-options/`, name only `status: confirmed` items in the plan, and refer to drafts by character and slot ("a Common from Dip's folder")
+- `meta/rewards.md` — only if the session will include treasure, magic items, or a level-up. If it draws on `meta/loot-options/`, name only `status: confirmed` items in the plan, and refer to drafts by character and slot ("a Common from `<PC>`'s folder")
 - `meta/players/*.md` (excluding `player-template.md`) — TRANSITION mode, roleplay-heavy shape, or the hook centers on a specific player's PC
 - `meta/party-relationships.md` — only when planning scenes with PC-to-PC stakes
 - `meta/campaign-design-preferences.md` — TRANSITION mode, or a CONTINUATION session that introduces a new antagonist, event, or mission element; note which items have `Deployed: —` (not yet used)
@@ -63,7 +63,7 @@ Conditional:
 - Party level and size (from PC frontmatter `level` fields — `party-status.py` or a quick frontmatter scan) — ask the DM to confirm or correct; the confirmed level feeds the RTD math in `meta/difficulty.md`. If any PC's `level_confirmed` is older than the last played session number (party-status flags this as LEVEL STALE), call it out explicitly — it means a `/recap` skipped the level question and a level-up may have been missed
 - Rest Clock state (from the session brief): in-world time now, rounds and short rests since the last long rest, and whether a long rest is currently available. If the brief shows REST CLOCK STALE or NOT INITIALIZED, reconstruct it with the DM now — three questions ("what's the in-world date/time? when did they last long rest? roughly how many rounds since?"), write the answers back to the campaign file's `### Rest Clock` block with the current stamp, then continue
 - Long-rest availability (`meta/difficulty.md` → Long Rest Rules): compute from the clock — a long rest is offerable only if ≥24 in-world hours have passed since the last one started, the party can reach a safe spot for 8 uninterrupted hours, and no PC is at 0 HP. State this plainly ("party long-rested ~14h ago — no fresh reset available this session without 10h more in-world") so it shapes pacing before any beats are written
-- Campaign trackers (homebrew): for each `scheduler/campaign/_*.md` file with an `(as of: Session NN)` header, read its `## Engine` section and state its current state in one line. If its stamp is older than the last played session, say so and reconstruct with the DM, as for the Rest Clock. Do what its `## Engine` section says `/session` checks
+- Campaign trackers (full-engine campaigns): for each `scheduler/campaign/_*.md` file with an `(as of: Session NN)` header, read its `## Engine` section and state its current state in one line. If its stamp is older than the last played session, say so and reconstruct with the DM, as for the Rest Clock. Do what its `## Engine` section says `/session` checks
 - What the current act is (or "no act defined yet")
 - What active mission(s) exist (or "no active mission")
 - What the last session ended on (cliffhanger or final recap note)
@@ -139,7 +139,7 @@ After the hook is chosen (or confirmed in CONTINUATION mode), do the **Elaborati
 4. **Depth** — (only if `--depth` not provided) `narrated` (read-aloud blockquotes for key moments) or `notes` (DM bullet notes only)?
 5. **Scope** — (only if `--scope` not provided) `inline` (single file) or `linked` (folder with separate encounter files)?
 6. **Elaboration decisions** — for each sparse key entity: draft the elaboration, or leave it to the DM?
-7. At most **one** hook-specific question, only if something genuinely warrants it (e.g. "Is the party expected to find Strahd's location this session, or is that still a mystery to preserve?").
+7. At most **one** hook-specific question, only if something genuinely warrants it (e.g. "Is the party expected to find the villain's lair this session, or is that still a mystery to preserve?").
 
 Do not ask questions that the established context already answers.
 
@@ -187,7 +187,7 @@ uv run scripts/party-status.py
 **Frontmatter fields to populate:**
 
 - **Session name** — the name from the spine (the DM can change it)
-- **Key locations** — use `[[wiki-link]]` to entities in `historian/locations/` or `data/locations/` only; not factions (e.g., `[[Domain of Barovia]]` is a faction; the region is `[[Barovia]]`)
+- **Key locations** — use `[[wiki-link]]` to entities in `historian/locations/` or `data/locations/` only; not factions (e.g., a realm's ruling faction is not the region it rules: link the region's location file)
 - **Key NPCs** — note if free (`data/`) or canon (`historian/`)
 - **Encounters** — for a roleplay-only shape, write `none planned` and stop; never invent encounters to satisfy a budget. Otherwise, list planned encounters sized to the resolved attrition tier (encounter count, round budget) and lethality tier (CR targets, tactics note per encounter); state the DMG XP band, then sanity-check with RTD and RTC math per `meta/difficulty.md`. RTC counts area spells per body they reach in the plan's own positions, and takes round 0 (readied actions, surprise, the party's planned opener) off monster HP first. The attrition budget belongs to the **adventuring day**, not the session: subtract the Rest Clock's rounds-since-long-rest from the tier budget and size to the remainder. If the remainder is near zero, the long rest is the content — plan it as a scene, or flag that pushing past budget bumps effective lethality a tier. Kits, labels, stat blocks and fight markers: `meta/plan-combat.md`
 - **Loose threads** — unresolved promises, player action items, or dangling beats from prior sessions

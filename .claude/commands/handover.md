@@ -42,7 +42,7 @@ goes `state: away` (`meta/schemas/character-pc.md`), with the reason in the body
 
 ## Phase 4 — What passes on
 
-For each DM-only truth (each answer-key entry, and each tracker's secrets: what the Citadel Clock is
+For each DM-only truth (each answer-key entry, and each tracker's secrets: what a campaign clock is
 building to, what reputation tiers unlock, any `DM-only` block the brief surfaced), ask once, as a
 list the outgoing DM answers by number: pass on (default) or hold back. A held-back entry gets the
 marker line from `meta/dm-rotation.md` → Held back in its own file. Say plainly that holding back is a

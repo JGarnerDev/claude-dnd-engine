@@ -75,6 +75,16 @@ description: ""
 current_act: "[[Act Name]]"  # An act link, or a placeholder note ("TBD — ...").
 acts:
   - "[[Act Name]]"
+engine_role: full | record-only  # full (sessions are planned here) or record-only (planned
+                                 # elsewhere; the engine only canonizes what was played). See
+                                 # meta/campaigns.md.
+features: []            # World features the engine shows for this campaign's tag (any campaign file
+                        # with the tag switching one on turns it on for the tag). sky = the recap
+                        # deck's sky slide; reputation = fame and infamy (one tag only); mysteries =
+                        # the deck's Mysteries slide; maps = world maps on the campaign home.
+away_title: ""          # Recap-deck title for this season's standings when the party comes back
+                        # from it (e.g. "While you were in the mists…"). Default "Last season's
+                        # standings".
 ---
 ```
 <!-- end generated -->

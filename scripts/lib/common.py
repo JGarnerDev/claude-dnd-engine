@@ -311,6 +311,58 @@ def get_active_campaign(root) -> dict | None:
     return None
 
 
+# World features a campaign file switches on with `features:` (meta/schemas/campaign.md).
+CAMPAIGN_FEATURES = ("sky", "reputation", "mysteries", "maps")
+
+
+def campaign_files(root) -> list:
+    """Frontmatter of every campaign file in scheduler/campaign/ (trackers, the `_*.md`
+    files, skipped), in filename order."""
+    camp_dir = Path(root) / "scheduler" / "campaign"
+    if not camp_dir.exists():
+        return []
+    return [get_frontmatter(f) for f in sorted(camp_dir.glob("*.md")) if not f.name.startswith("_")]
+
+
+def _tag(fm: dict) -> str:
+    return (fm.get("campaign") or "").strip().lower()
+
+
+def tags_with_feature(root, feature: str) -> set:
+    """Campaign tags (season axes) that switch `feature` on: any campaign file carrying the
+    tag lists it under `features:`. Raises on a feature name the engine doesn't know."""
+    if feature not in CAMPAIGN_FEATURES:
+        raise ValueError(
+            f"unknown campaign feature {feature!r}; known: {', '.join(CAMPAIGN_FEATURES)}"
+        )
+    return {
+        _tag(fm)
+        for fm in campaign_files(root)
+        if _tag(fm) and feature in {f.strip().lower() for f in fm.get("_list_features", [])}
+    }
+
+
+def single_tag_with_feature(root, feature: str) -> str | None:
+    """The one campaign tag with `feature` on, for features kept in one repo-wide ledger
+    (reputation). None when no tag has it; raises when two do, since one ledger can't
+    tell their deeds apart."""
+    tags = sorted(tags_with_feature(root, feature))
+    if len(tags) > 1:
+        raise ValueError(
+            f"feature {feature!r} is on for {', '.join(tags)}; it keeps one ledger, so only one tag may"
+        )
+    return tags[0] if tags else None
+
+
+def away_title(root, tag: str) -> str | None:
+    """The recap deck's title for a past season's standings (`away_title:` on a campaign
+    file with that tag, e.g. "While you were in the mists…"), or None for the default."""
+    for fm in campaign_files(root):
+        if _tag(fm) == (tag or "").strip().lower() and (fm.get("away_title") or "").strip():
+            return fm["away_title"].strip()
+    return None
+
+
 # -- Numeric coercion + formatting --------------------------------------------
 _DIGITS_RE = re.compile(r"[^0-9]")
 

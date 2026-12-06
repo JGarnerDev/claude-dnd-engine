@@ -52,8 +52,8 @@ judgment.
 
 **A draft item is never named outside `meta/loot-options/`.** That covers session plans, flow
 graphs, missions, acts, the todo dashboard, questionnaires, task notes, and anything else
-written to disk. Refer to a draft by its character and slot instead: "a Common from Dip's
-folder", "one of Iggy's misc options". A name in a plan reads as a decision, and gets carried
+written to disk. Refer to a draft by its character and slot instead: "a Common from `<PC>`'s
+folder", "one of `<PC>`'s misc options". A name in a plan reads as a decision, and gets carried
 forward as one. Naming items is fine in chat with the DM while picking, because a pick happens
 in conversation. Writing a pick down outside this folder waits until the DM confirms it.
 
@@ -76,7 +76,7 @@ style.
 
 **A card carries the item's rules and its origin, and nothing else from play.** Origin means who
 made it, who gave it, and where it came from. Leave out what happened with it since ("Nella
-heard Halsby's"), even as an example of a rule. A card is a reference the player keeps across
+heard `<PC>`'s"), even as an example of a rule. A card is a reference the player keeps across
 sessions; what happened at the table belongs in the historian. Like any player-facing text, a
 card names only what the party knows ([[prose-style]]).
 
@@ -103,12 +103,8 @@ Plus a constraint: **nothing here is a flat numerical upgrade with no character 
 
 ## A note on the player half
 
-`meta/players/` holds five profiles that are still blank templates (dashboard item 42), so the "how this player plays" reads are derived from **observed table behavior** in the historian session records, not from stated preferences. That is evidence, but it is inference — check each one against the actual person before spending it. The reads are stated explicitly in each character README so they can be corrected rather than silently trusted.
+While a player's `meta/players/` profile is still a blank template, the "how this player plays" reads are derived from **observed table behavior** in the historian session records, not from stated preferences. That is evidence, but it is inference — check each one against the actual person before spending it. The reads are stated explicitly in each character README so they can be corrected rather than silently trusted.
 
 ## Characters
 
-- [Iggy](./Iggy/README.md) — Jeff · Aasimar Bard 3 / Paladin 1
-- [Dip](./Dip/README.md) — Ben · Half-Orc Barbarian
-- [Luci](./Luci/README.md) — Paul · Aasimar (Scourge) Monk
-- [Odibli](./Odibli/README.md) — Miguel · Gnome Wizard
-- [Halsby](./Halsby/README.md) — Kellan · Shadow Magic Sorcerer
+One folder per PC, `./<PC>/README.md`, named after the PC; its README opens with the player, race and class.

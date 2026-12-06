@@ -19,8 +19,9 @@ prints the standings; `scripts/session-cards.py` hands them to the runner's slid
 
 ## Rules
 
-- **Homebrew only.** Strahd is record-only, so it keeps the old prose-only fame beat in `/recap`
-  and gets no score.
+- **Homebrew only.** Scores run only in the campaign tag whose campaign files list the `reputation`
+  feature (`features:`, `meta/campaigns.md`); one tag at most. Strahd is record-only, so it keeps
+  the old prose-only fame beat in `/recap` and gets no score.
 - **DM-approved.** `/recap` proposes deeds with the points worked out. Nothing counts until the
   DM approves it.
 - **Two tracks, both up-only.** Fame and infamy never offset each other: a PC can be both

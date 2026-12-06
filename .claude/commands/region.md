@@ -158,7 +158,7 @@ Write `data/locations/regions/{region}.md`.
 
 5. **Military Overview** — brief relative ranking of all locations by defensive/offensive capacity. One line per location. Derive entirely from terrain and resource access.
 
-6. **Open questions** — things geography can't answer that questionnaires will resolve (region name, political structure, non-human presence, Whatwill activity, etc.)
+6. **Open questions** — things geography can't answer that questionnaires will resolve (region name, political structure, non-human presence, etc.)
 
 Do not invent proper nouns (city names, faction names, NPC names). Use working labels and numbered markers only. Naming belongs to the DM and players.
 
@@ -212,7 +212,7 @@ Treat results with score > 0.35 as additional anchoring candidates. Then also sc
 
 Combine both sources — semantic results for thematic fit, free-entities output for explicit type filtering.
 
-Prioritize player-contributed entities. Flag if one player's material dominates the anchoring candidates — include the contribution balance output. Flag if Miguel or Ben have no pool at all and note that their entities can't be balanced here.
+Prioritize player-contributed entities. Flag if one player's material dominates the anchoring candidates — include the contribution balance output. Flag any player with no pool at all and note that their entities can't be balanced here.
 
 Attach suggestions inline in the draft as a new section per location:
 

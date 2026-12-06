@@ -3,7 +3,7 @@ description: "Narrate one scene or beat of a planned session as an audiobook-sty
 argument-hint: "<scene number | beat id> [--session <n>] [--force]"
 ---
 
-Turn one scene (or beat) of a planned homebrew session into a spoken MP3: narrator plus cast NPC
+Turn one scene (or beat) of a planned session into a spoken MP3: narrator plus cast NPC
 voices, branches told as asides. Rules: `meta/narration.md` (read once).
 
 **Arguments:**
@@ -18,7 +18,7 @@ voices, branches told as asides. Rules: `meta/narration.md` (read once).
 
 - **DM only.** If the person at the keyboard is a player in the active campaign rather than its
   DM, stop: takes carry the whole plan. Say so in one line.
-- **Homebrew only.** Strahd sessions have no plans here (root `CLAUDE.md` → Campaign Separation).
+- **Full-engine campaigns only.** Record-only campaigns have no plans here (root `CLAUDE.md` → Campaigns and Roles).
 - Run the brief:
 
 ```powershell

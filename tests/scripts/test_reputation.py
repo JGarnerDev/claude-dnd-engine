@@ -57,6 +57,11 @@ def make_repo(tmp_path: Path) -> Path:
     shutil.copy(REPO / "meta" / "reputation.md", tmp_path / "meta" / "reputation.md")
     s = tmp_path / "historian" / "sessions"
     write(s / "_reputation.md", LEDGER)
+    camp = tmp_path / "scheduler" / "campaign"
+    write(camp / "Home.md", "---\nname: Home\ncampaign: homebrew\nfeatures: [reputation]\n---\n")
+    write(
+        camp / "Strahd.md", "---\nname: Strahd\ncampaign: strahd\nengine_role: record-only\n---\n"
+    )
     write(s / "Session 29.md", session(29, "homebrew"))
     write(s / "Session 30.md", session(30, "homebrew"))
     write(s / "Session 31.md", session(31, "strahd"))

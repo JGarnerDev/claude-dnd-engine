@@ -10,7 +10,7 @@ x-doc:
   fields:
     name: {x-placeholder: '"World {Domain}"'}
     exists: {description: true once the DM ratifies it.}
-    campaign: {x-placeholder: homebrew}
+    campaign: {x-placeholder: '<tag>'}
     importance: {x-placeholder: major}
     contributed_by: {x-placeholder: pending, description: 'A player handle, party, or pending.'}
 required: [subtype, state]

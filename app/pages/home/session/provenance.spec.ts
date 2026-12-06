@@ -14,11 +14,16 @@ describe("stripProvenance", () => {
     expect(stripProvenance("**Tactics (Jeff, 2026-10-07): wound and pin.**")).toBe(
       "**Tactics: wound and pin.**",
     );
+    // Any DM's name works: the runner keeps no list of players.
+    expect(stripProvenance("the bell rings (Ben, 2026-11-30)")).toBe("the bell rings");
   });
 
   it("keeps parentheticals that are not provenance", () => {
     expect(stripProvenance("Arcana (DC 13) reads it.")).toBe("Arcana (DC 13) reads it.");
     expect(stripProvenance("the fox (Halsby has met it)")).toBe("the fox (Halsby has met it)");
+    expect(stripProvenance("the feast (Halsby, on 2026-10-07)")).toBe(
+      "the feast (Halsby, on 2026-10-07)",
+    );
   });
 
   it("drops a provenance-only bullet and trims a provenance lead", () => {

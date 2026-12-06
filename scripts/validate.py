@@ -6,7 +6,9 @@
 #              exists:false in historian/ (canon must be real); historian files (except
 #              sessions) missing provenance (source_session/confirmed_date); two entities
 #              sharing a filename; frontmatter that isn't valid YAML; schema docs whose
-#              generated blocks are stale (scripts/gen-schema-docs.py).
+#              generated blocks are stale (scripts/gen-schema-docs.py); a `campaign:` tag no
+#              campaign file in scheduler/campaign/ carries; a `contributed_by:` that names
+#              no meta/players/ file (party and pending are allowed).
 #   WARNINGS - core reference-catalog type marked exists:false (should be true);
 #              name != filename; frontmatter [[links]] not echoed in body (Foam graph gap).
 # Scope, skips and link targets are configured under [tool.notes-kit] in pyproject.toml.
@@ -25,7 +27,7 @@ from notes_kit import Config, Problem, validate
 from notes_kit.validate import WIKILINK, link_target
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from lib.common import ROOT, cwrite
+from lib.common import ROOT, campaign_files, cwrite
 
 # Reference-catalog types are campaign-agnostic stat libraries; their schemas omit `exists`.
 REF_TYPES = {"monster", "spell", "deity", "feat", "race", "class", "background", "skill"}
@@ -48,9 +50,27 @@ def links(text: str) -> list:
     return [t for t in (link_target(raw) for raw in WIKILINK.findall(text)) if t]
 
 
+def campaign_tags() -> set:
+    """Tags the campaign files in scheduler/campaign/ carry: the only valid `campaign:` values."""
+    return {
+        str(fm.get("campaign")).strip().lower()
+        for fm in campaign_files(ROOT)
+        if not blank(fm.get("campaign"))
+    }
+
+
+def contributors() -> set:
+    """Valid `contributed_by:` values: each meta/players/ file's lower-case name, plus party and pending."""
+    players = ROOT / "meta" / "players"
+    names = {f.stem.lower() for f in players.glob("*.md")} if players.exists() else set()
+    return (names - {"player-template"}) | {"party", "pending"}
+
+
 def engine_checks(notes: dict) -> list:
-    """The engine's rules on top of notes-kit: mandatory fields, `exists`, provenance, echoed links."""
+    """The engine's rules on top of notes-kit: mandatory fields, `exists`, provenance, echoed
+    links, and `campaign:` / `contributed_by:` values that name a real campaign tag or player."""
     problems = []
+    tags, people = campaign_tags(), contributors()
     for note in notes.values():
         rel, fm = note.rel, note.meta
         top = rel.split("/")[0]
@@ -77,6 +97,17 @@ def engine_checks(notes: dict) -> list:
             for req in ("source_session", "confirmed_date"):
                 if blank(fm.get(req)):
                     add(f"historian file missing '{req}'", "provenance")
+        tag = fm.get("campaign")
+        if (
+            isinstance(tag, str)
+            and not blank(tag)
+            and not WIKILINK.search(tag)
+            and tag.strip().lower() not in tags
+        ):
+            add(f"campaign '{tag}' is no campaign file's tag (scheduler/campaign/)", "campaign")
+        by = fm.get("contributed_by")
+        if isinstance(by, str) and not blank(by) and by.strip().lower() not in people:
+            add(f"contributed_by '{by}' names no meta/players/ file", "contributed_by")
         name = fm.get("name")
         if not blank(name) and str(name).strip().lower() != note.stem.lower():
             add(f"name '{name}' != filename '{note.stem}'", "name", "warning")

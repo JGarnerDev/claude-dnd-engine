@@ -90,7 +90,7 @@ properties:
     type: string
     pattern: '^-?\d+(-\d{1,2}(-\d{1,2})?)?$'
   in_world_end_time:
-    description: HH:MM the session ended in-world (homebrew; drives the recap sky slide).
+    description: HH:MM the session ended in-world (campaigns with the sky feature; drives the recap sky slide).
     type: string
     pattern: '^\d{2}:\d{2}$'
   recap:
@@ -129,7 +129,7 @@ properties:
       - '"party: what they chose → what it set in motion"'
       - '"PC Name: what they chose → what it set in motion"'
   deck_weight:
-    description: Light | medium | heavy — recap deck size (meta/recap-slides.md → Deck weight); homebrew, written by /recap Phase 8; missing = heavy.
+    description: Light | medium | heavy — recap deck size (meta/recap-slides.md → Deck weight); full-engine campaigns, written by /recap Phase 8; missing = heavy.
     enum: [light, medium, heavy]
     x-placeholder: light
 unevaluatedProperties: false

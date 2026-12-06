@@ -5,7 +5,7 @@ tags: [guideline]
 
 # Plan Format
 
-How a session plan is written so the DM can run it cold at the table. Session plans are read cold at the table, so the voice of each bullet matters (Jeff, 2026-11-22). `/session` Phase 6 writes plans to it and `/review` checks them against it. A plan with a fight also follows `meta/plan-combat.md`.
+How a session plan is written so the DM can run it cold at the table. Session plans are read cold at the table, so the voice of each bullet matters. `/session` Phase 6 writes plans to it and `/review` checks them against it. A plan with a fight also follows `meta/plan-combat.md`.
 
 ## Scene header
 
@@ -13,7 +13,7 @@ Each scene block opens with the **scene header**, the bullets the session runner
 
 - **Summary:** 1–2 plain sentences on what the scene is **for**: what it pays off, sets up or decides. The DM reads this cold mid-game, so state the point outright. Never put a crucial step, line or description here; the DM skims the header and will miss it. Those go in the nodes, descriptions as Say blocks
 - **Where:** `[[wiki-link]]` plus one line on what the space looks and feels like. Keep long terrain and Roll20 rulings out of it and put them in their own setup bullet (e.g. `- **The ground:**`), which the runner folds under "Scene notes"
-- **Cast:** everyone present, separated by ` · `, wikilinked when they have a file (`[[Sable Wren]] · [[Mara Tull]] · Dunny Marsh`). Goals and voice notes stay in the NPC Quick-Reference and in the nodes
+- **Cast:** everyone present, separated by ` · `, wikilinked when they have a file (`[[Wren Halloway]] · [[Mara Tull]] · Dunny Marsh`). Goals and voice notes stay in the NPC Quick-Reference and in the nodes
 - **Enemies:** the combat labels with real names in parentheses, separated by ` · ` (`Archer Rider (Ilsa Hask) · Wolf (Cinder)`), or `none`. Each must match a stat block in `## Combatants`, either by its real name in the block's `###` title or by its `Label (party-facing):` line. The runner turns them into compact rows that expand to the stat block. An enemy who joins mid-fight ends its entry `arrives round N` (`Relief Captain (Garran Vey) arrives round 3`): the runner holds it greyed out until its round counter reaches N
 - **DCs:** every roll the scene asks for, separated by ` · `, each as `<check> <DC> — <what it's for>` (`Arcana 13 — read the charm · DEX 13 save — half damage`), or `none`. If a DC sits in a node, it goes here too
 - **Tactics:** combat scenes only. One line: how the enemies fight and when they break
@@ -45,7 +45,7 @@ The runner turns a roll into a button when its bonus or dice are written out: `C
 
 ## Party-facing text is a Say block
 
-Anything the party hears goes in a Say, so the DM knows at a glance to read it out (Jeff, 2026-11-22):
+Anything the party hears goes in a Say, so the DM knows at a glance to read it out:
 
 - **Description and narration** the party should hear (a place, a creature, a magic effect, what an NPC does) is a `- **Say:**` bullet followed by a `> *"…"*` quote, or a `- **Say:** *"…"*` line.
 - **Every NPC–PC interaction and line of dialogue** is a Say: `- **Say (<NPC>):** *"…"*`, or `- **Say (<NPC>, to <PC>):**`. Never bury a line in a DM bullet.
@@ -68,7 +68,7 @@ These let the runner's trackers light the notes:
 
 ## No provenance in scenes
 
-Who decided a beat and when (`(Jeff, 2026-10-07)`, `Engine, …; committed …`) goes in the Engine notes, not in scene prose. The runner strips any it finds, but a beat should read clean in the file too.
+Who decided a beat and when (`(<name>, 2026-10-07)`, `Engine, …; committed …`) goes in the Engine notes, not in scene prose. The runner strips any it finds, but a beat should read clean in the file too.
 
 ## Plants and payoffs
 

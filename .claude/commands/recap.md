@@ -36,8 +36,8 @@ Otherwise, ask the DM the following. Keep it conversational — rough notes are 
 8. **Choices** — What did the party (or one player) decide that should matter later? Propose the list yourself from the recap and the plan's `Choice (...)` bullets, and let the DM confirm, cut or add. One line each: who chose, what, and what it set in motion. (`meta/player-agency.md` → Remember what they chose.)
 9. **Lines** — Any NPC line worth keeping word for word, or an NPC who came across differently from their file? Take the inbox note's `Quotable lines` first and ask only about NPCs it misses. Rough wording is fine; mark it `(?)`. This feeds the voice-shifts step in Phase 5.
 10. **Stats** — Take the inbox note's `Stats` first. Without a note, ask: who landed killing blows, crits, nat 20s or 1s, who healed, performed, punched or cast the most? Rough numbers are fine. This feeds the stats step in Phase 5 (`meta/stats.md`).
-11. **Achievements** (homebrew only) — Take the inbox note's `Achievement candidates` first. Without a note, ask: what did each character do that deserves a snarky "New achievement!" card? In-fiction deeds only. This feeds the achievements step in Phase 5 (`meta/achievements.md`).
-12. **Trackers** (homebrew only) — for each campaign tracker (`scheduler/campaign/_*.md` with an `(as of: Session NN)` header), ask what its `## Engine` section says `/recap` asks. Take the inbox note's `Trackers` first. Hidden DM rolls are never on a recording, so always ask for those. This feeds the tracker step in Phase 6.
+11. **Achievements** (full-engine campaigns only) — Take the inbox note's `Achievement candidates` first. Without a note, ask: what did each character do that deserves a snarky "New achievement!" card? In-fiction deeds only. This feeds the achievements step in Phase 5 (`meta/achievements.md`).
+12. **Trackers** (full-engine campaigns only) — for each campaign tracker (`scheduler/campaign/_*.md` with an `(as of: Session NN)` header), ask what its `## Engine` section says `/recap` asks. Take the inbox note's `Trackers` first. Hidden DM rolls are never on a recording, so always ask for those. This feeds the tracker step in Phase 6.
 
 Wait for the DM's response before continuing.
 
@@ -106,7 +106,7 @@ exists: true
 state: completed
 played_date: "{date from Phase 2}"
 in_world_end_date: "{in-world date the session ended, e.g. 0735-11-03 — ALWAYS set (the timeline plots sessions by it): prior session date + days elapsed, or any event dated in the session; flag to the DM if unknown}"
-in_world_end_time: "{HH:MM the session ended in-world, homebrew — from the Sky Clock step; omit for Strahd}"
+in_world_end_time: "{HH:MM the session ended in-world, campaigns with the `sky` feature — from the Sky Clock step; omit otherwise}"
 recap: "{synthesized from DM's notes — concise, past tense, third person}"
 cliffhanger: "{from Phase 2}"
 entities_canonized:
@@ -124,7 +124,7 @@ pcs_present:            # PCs at the table this session — from the Phase 2.5 a
   - "PC Name"
 ```
 
-For homebrew, `in_world_end_time` also feeds the recap deck's sky slide (`meta/recap-slides.md`).
+For a campaign with the `sky` feature, `in_world_end_time` also feeds the recap deck's sky slide (`meta/recap-slides.md`).
 
 Write `beats:` as one quoted line per tagged beat in the `classification: weight` form (see
 `meta/schemas/session.md` → Spotlight Beats). Write `pcs_present:` as the DM-confirmed list of
@@ -165,9 +165,9 @@ For each entity flagged for canonization in Phase 3:
 
 **Stats (after the voice shifts, both campaigns):** read `meta/stats.md` once and follow its **At /recap**.
 
-**Reputation (after stats):** read `meta/reputation.md` once and follow its **At /recap** (homebrew scores deeds; Strahd gets prose fame beats only).
+**Reputation (after stats):** read `meta/reputation.md` once and follow its **At /recap** (campaigns with the `reputation` feature score deeds; others get prose fame beats only).
 
-**Achievements (after reputation, homebrew only):** read `meta/achievements.md` once and follow its **At /recap**.
+**Achievements (after reputation, full-engine campaigns only):** read `meta/achievements.md` once and follow its **At /recap**.
 
 **If an entity is missing (no file anywhere):**
 
@@ -215,7 +215,7 @@ Read the active campaign file (`state: active` in `scheduler/campaign/`). Propos
 - No long rest → add this session's rounds to `Rounds of combat since`, increment `Short rests since`, append notable burns
 - DM unsure → record best estimate marked `(~estimate)`; never leave the old numbers standing unstamped
 
-**Campaign trackers (every homebrew recap, never skipped):** for each `scheduler/campaign/_*.md` tracker, apply Phase 2's tracker answers the way its `## Engine` section says, then restamp its header to `(as of: Session {NN})` even if nothing changed. A tracker whose PC missed the session still gets restamped, with a one-line `absent` entry. Name any ideas the new state makes ready; never mark one used unless it was played.
+**Campaign trackers (every full-engine recap, never skipped):** for each `scheduler/campaign/_*.md` tracker, apply Phase 2's tracker answers the way its `## Engine` section says, then restamp its header to `(as of: Session {NN})` even if nothing changed. A tracker whose PC missed the session still gets restamped, with a one-line `absent` entry. Name any ideas the new state makes ready; never mark one used unless it was played.
 
 **Preference tracking:** check the session plan's DM notes for deployed or seeded items from `meta/campaign-design-preferences.md`, and for devices or twists from `meta/literary-devices.md`. Update the item's `Deployed:` line (wikilink to the session), its `Seeded:` line (wikilink + one-phrase breadcrumb note — devices and twists both seed), or a device's `Last used:` line. When a session *pays off* a seeded device, stamp `Last used:` with this session and mark the seed note paid (e.g. `→ paid off [[Session NN]]`) so `/threads` stops surfacing it. Note the scale the item was used at if it differs from the obvious one. This closes the loop `/session` opens — if it isn't done here, it never happens.
 
@@ -282,11 +282,11 @@ A recap always writes indexed files (the session record, plus any canonized enti
 
 ## Phase 8 — Player-Facing Recap
 
-### Recap slides (homebrew only)
+### Recap slides (full-engine campaigns only)
 
-For a `campaign: homebrew` session, draft its party-facing deck. Read `meta/recap-slides.md` once for deck weight, the slide order, the size limit, what each slide is built from, and what counts as party-safe. Strahd sessions skip this step.
+For a full-engine campaign's session, draft its party-facing deck. Read `meta/recap-slides.md` once for deck weight, the slide order, the size limit, what each slide is built from, and what counts as party-safe. Record-only sessions skip this step.
 
-1. **Propose the deck weight.** Gather the story-change signals already in hand: mission resolved or act advanced (Phase 6), a PC death, `choices:` that changed where the story goes (not how the party did something), level-ups and conditions (`uv run scripts/party-status.py`), Phase 5.5 events that changed canon, `arc`-weight beats (Phase 2.5). Map them to light, medium or heavy per `meta/recap-slides.md` → Deck weight and propose one line: *"Deck weight: medium — Odibli level 5; turned back for Ashford. OK?"* Ask whether any reveal was critical only when a heavy call hinges on it. The DM confirms or overrides.
+1. **Propose the deck weight.** Gather the story-change signals already in hand: mission resolved or act advanced (Phase 6), a PC death, `choices:` that changed where the story goes (not how the party did something), level-ups and conditions (`uv run scripts/party-status.py`), Phase 5.5 events that changed canon, `arc`-weight beats (Phase 2.5). Map them to light, medium or heavy per `meta/recap-slides.md` → Deck weight and propose one line: *"Deck weight: medium — `<PC>` level 5; turned back for the town. OK?"* Ask whether any reveal was critical only when a heavy call hinges on it. The DM confirms or overrides.
 2. Draft the deck to that weight's budget as a **numbered list**, one item per slide: the headline in bold, then the body. Orientation leads (Title, Last time…, Where you stand), Mysteries & Loose Ends follows on every deck (eight party-safe questions and loose ends, carried forward from the last deck's list and re-ranked; then update the answer key `scheduler/campaign/_mysteries.md` per its `## Engine` section), and Next closes. No fact on two slides.
 3. Run the **names check** in `meta/recap-slides.md` before showing the draft, act and mission names included. The `recap:` field names people the party has only seen. Under the deck, list every proper noun you kept, for the DM to confirm, and anything you left out because you weren't sure the party knew it.
 4. Apply the DM's edits and show the deck again. Repeat until the DM approves it.

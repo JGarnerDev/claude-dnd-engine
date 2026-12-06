@@ -120,7 +120,8 @@ closing_hook: ""
 # --- HISTORIAN ONLY (mandatory when moved) ---
 # played_date: ""         # Real-world date the session was played.
 # in_world_end_date: ""   # In-world date the session ended, YYYY[-MM[-DD]] (meta/events.md).
-# in_world_end_time: ""   # HH:MM the session ended in-world (homebrew; drives the recap sky slide).
+# in_world_end_time: ""   # HH:MM the session ended in-world (campaigns with the sky feature; drives
+#                         # the recap sky slide).
 # table_notes: ""         # DM-facing remarks; never shown to players.
 # recap: ""               # What actually happened — may differ from the plan.
 # entities_canonized:     # Data/ entities that became real this session.
@@ -139,7 +140,8 @@ closing_hook: ""
 #   - "party: what they chose → what it set in motion"
 #   - "PC Name: what they chose → what it set in motion"
 # deck_weight: light      # Light | medium | heavy — recap deck size (meta/recap-slides.md → Deck
-#                         # weight); homebrew, written by /recap Phase 8; missing = heavy.
+#                         # weight); full-engine campaigns, written by /recap Phase 8; missing =
+#                         # heavy.
 ---
 ```
 <!-- end generated -->

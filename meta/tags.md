@@ -108,11 +108,7 @@ Authoritative list of all valid tags. **Before tagging any entity, check here.**
 | **party** | | |
 | `party` | party entity | Entity type: adventuring party |
 | **player/** | | |
-| `player/ben` | pc | Character played by Ben |
-| `player/jeff` | pc | Character played by Jeff |
-| `player/kellan` | pc | Character played by Kellan |
-| `player/miguel` | pc | Character played by Miguel |
-| `player/paul` | pc | Character played by Paul |
+| `player/<name>` | pc | Character played by `<name>` (lower-case first name; this group's: `meta/campaigns.md` → Tag values) |
 | **race** | | |
 | `race` | race entity | Entity type: playable race — flat tag, no subtype |
 | **session/** | | |
@@ -184,8 +180,7 @@ Authoritative list of all valid tags. **Before tagging any entity, check here.**
 | `event/travel` | event entity | Event subtype: a journey, crossing, or arrival |
 | `event/turning-point` | event entity | Event subtype: a decisive shift in the campaign's direction |
 | **region/** | | |
-| `region/barovia` | any entity | Located in or belonging to the region of Barovia |
-| `region/calenmere` | any entity | Located in or belonging to the Calenmere region |
+| `region/<slug>` | any entity | Located in or belonging to that region (this group's: `meta/campaigns.md` → Tag values) |
 | **lore/** | | |
 | `lore` | lore document | World lore reference document — parent tag for all lore subtypes |
 | `lore/calendar` | lore document | Lore subtype: calendar and timekeeping |

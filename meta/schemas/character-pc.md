@@ -51,7 +51,7 @@ The machine-readable version is [`character.schema.yaml`](character.schema.yaml)
 | `retired` | Out of active play by choice |
 | `missing` | Whereabouts unknown in-world |
 | `transformed` | Significantly altered — undead, polymorphed, etc. |
-| `away` | Out of the story for a stretch and coming back, usually while their player DMs (Dip on pilgrimage during Ben's run). The body says where and why in one line. Briefs and spotlight skip them; their PC arc pauses (`meta/dm-rotation.md`) |
+| `away` | Out of the story for a stretch and coming back, usually while their player DMs (on pilgrimage during their own run as DM). The body says where and why in one line. Briefs and spotlight skip them; their PC arc pauses (`meta/dm-rotation.md`) |
 <!-- end generated -->
 
 ### Frontmatter Template

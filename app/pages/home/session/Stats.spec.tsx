@@ -93,12 +93,16 @@ describe("statsSlides", () => {
     expect(statsSlides(stats)).toHaveLength(2);
   });
 
-  it("opens with the Barovia slide after a Strahd season", () => {
-    const s = {
+  it("opens with last season's standings, titled by its campaign file's away_title", () => {
+    const prev = { campaign: "away", first: 1, last: 28, leaderboards: stats.leaderboards };
+    const titled = {
       ...stats,
-      previousSeason: { campaign: "strahd", first: 1, last: 28, leaderboards: stats.leaderboards },
+      previousSeason: { ...prev, awayTitle: "While you were in the mists…" },
     };
-    expect(statsSlides(s)[0].title).toBe("While you were in Barovia…");
+    expect(statsSlides(titled)[0].title).toBe("While you were in the mists…");
+    expect(statsSlides({ ...stats, previousSeason: prev })[0].title).toBe(
+      "Last season’s standings",
+    );
   });
 });
 

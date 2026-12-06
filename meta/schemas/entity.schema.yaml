@@ -68,13 +68,14 @@ properties:
     $ref: '#/$defs/link'
     x-placeholder: '"[[Player Character Name]]"'
   contributed_by:
-    description: Real-world player who created or submitted this entity.
-    enum: [paul, ben, miguel, jeff, kellan, macleod, party, pending]
+    description: Real-world player who created or submitted this entity, as the lower-case name of their meta/players/ file; or party, or pending. validate.py checks the name.
+    type: string
+    pattern: '^[a-z][a-z0-9-]*$'
   description: {$ref: '#/$defs/text'}
   campaign:
     description: The campaign this belongs to; acts and the party link the campaign entry.
     anyOf:
-      - enum: [strahd, homebrew]
+      - {type: string, pattern: '^[a-z][a-z0-9-]*$', description: 'A campaign tag (the season axis) from a scheduler/campaign/ file; validate.py checks it.'}
       - {$ref: '#/$defs/link'}
   # --- historian ---
   source_session:

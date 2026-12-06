@@ -1,5 +1,5 @@
 // Sky slide for the recap deck (data/lore/calendar.md, meta/recap-slides.md): the in-world date and
-// time the session ended, as a geocentric orrery plate beside a small date card. Homebrew only.
+// time the session ended, as a geocentric orrery plate beside a small date card. Only for a campaign with the `sky` feature.
 
 import "./sky.css";
 import type { DeckSlide } from "./deck.js";
@@ -42,7 +42,7 @@ function Cartouche({ s }: { s: Sky }) {
   );
 }
 
-// The sky slide, or none for a Strahd session or one with no in-world date.
+// The sky slide, or none outside a `sky` campaign or with no in-world date.
 export function skySlides(s: Sky | null | undefined): DeckSlide[] {
   if (!s) return [];
   const since = elapsedWords(elapsedHours(s));

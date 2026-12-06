@@ -41,7 +41,7 @@ casks. The choice is still real if each path costs and gains something different
   personal offer, a secret only they hold, a loyalty tested, a thing they could keep or give
   up. These pair naturally with spotlight beats (`meta/character-focus.md`), so the
   spotlight is something the PC *does* rather than something that happens to them. Ask that
-  player directly, in the fiction ("Odibli, she's holding the page out to you. What do you
+  player directly, in the fiction ("`<PC>`, she's holding the page out to you. What do you
   do?"). When the PC has a PC arc (`meta/pc-arcs.md`), aim the choice at its growth or fall,
   so the decision asks who the character is.
 
@@ -60,7 +60,7 @@ casks. The choice is still real if each path costs and gains something different
 DM-committed beats (`[x]` in a flow graph) are not reopened for the sake of agency. Add the
 choice around the beat instead:
 
-- **How, not whether.** The Spear is delivered at the ford, but Halsby decides what to ask
+- **How, not whether.** The Spear is delivered at the ford, but the PC decides what to ask
   the fox.
 - **At what cost.** The party always finds the camp, but they choose whether a horse or the
   daylight pays for the shortcut.

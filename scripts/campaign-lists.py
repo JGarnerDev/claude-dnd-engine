@@ -14,7 +14,7 @@ Prints {world, sessions, mysteries, reputation, maps}:
                 handout cards, [{path, title, url}] (lib/cards.py)
     mysteries:  {open: [{title, md}], answered: [{title, md}]} | null
                 the mysteries tracker's `## Answers` and `## Answered`, one entry per
-                `###`. null outside homebrew, the only world that keeps one
+                `###`. null for a world without the `mysteries` feature
     reputation: the reputation slide's data as of the latest ledgered session
                 (lib/reputation.py), or null when nothing is ledgered
     maps:       [{title, items: [{title, path, key}]}]
@@ -22,10 +22,13 @@ Prints {world, sessions, mysteries, reputation, maps}:
                 scripts/fetch-maps.py fetches them), grouped as world masters,
                 locations and one group per battle-map folder. A `-vtt` render is
                 paired with its `-key` render (key is its path, else ""). Session
-                folders (session-N) follow their session's campaign. Every map is
-                Aethryn's, so other worlds get []
+                folders (session-N) follow their session's campaign. Only a world with
+                the `maps` feature shows them; other worlds get []
 
 Sessions carry the world's tag (`campaign:`). An empty --world means no filter.
+Features (mysteries, reputation, maps) are switched on per world by `features:` on its
+campaign file (lib/common.py tags_with_feature); an empty --world shows each one when any
+world has it.
 """
 
 import argparse
@@ -43,6 +46,8 @@ from lib.common import (  # noqa: E402
     entity_md_files,
     get_frontmatter_from_text,
     read_text_no_bom,
+    single_tag_with_feature,
+    tags_with_feature,
     try_int,
 )
 from lib.reputation import load_ledger, reputation  # noqa: E402
@@ -51,14 +56,15 @@ from lib.stats import session_campaigns  # noqa: E402
 home = importlib.import_module("campaign-home")
 session_cards = importlib.import_module("session-cards")
 
-HOMEBREW = "homebrew"
 IMAGE_EXTS = {".png", ".webp", ".jpg", ".jpeg", ".gif"}
 _SESSION_DIR_RE = re.compile(r"^session-(\d+)$", re.I)
 _RENDER_RE = re.compile(r"^(?P<base>.+)-(?P<kind>vtt|key)$", re.I)
 
 
-def _is_homebrew(world: str) -> bool:
-    return not world or ci_eq(world, HOMEBREW)
+def _has_feature(root: Path, world: str, feature: str) -> bool:
+    """Whether `world` has `feature` on; with no world filter, whether any world has it."""
+    tags = tags_with_feature(root, feature)
+    return bool(tags) if not world else world.strip().lower() in tags
 
 
 def _cards_of(root: Path, f: Path, base: Path) -> list:
@@ -103,7 +109,7 @@ def sessions(root: Path, world: str) -> list:
 
 
 def mysteries(root: Path, world: str):
-    if not _is_homebrew(world):
+    if not _has_feature(root, world, "mysteries"):
         return None
     f = root / session_cards.MYSTERIES_FILE
     if not f.exists():
@@ -122,11 +128,12 @@ def mysteries(root: Path, world: str):
 
 
 def latest_reputation(root: Path, world: str):
-    """The reputation as of the latest homebrew session with deeds ledgered."""
-    if not _is_homebrew(world):
+    """The reputation as of the latest session in the reputation world with deeds ledgered."""
+    if not _has_feature(root, world, "reputation"):
         return None
+    tag = single_tag_with_feature(root, "reputation")
     campaigns = session_campaigns(root)
-    ledgered = [s for s in load_ledger(root) if campaigns.get(s, HOMEBREW) == HOMEBREW]
+    ledgered = [s for s in load_ledger(root) if campaigns.get(s, tag) == tag]
     return reputation(root, max(ledgered)) if ledgered else None
 
 
@@ -164,7 +171,7 @@ def map_items(root: Path, folder: Path) -> list:
 
 
 def maps(root: Path, world: str) -> list:
-    if not _is_homebrew(world):
+    if not _has_feature(root, world, "maps"):
         return []
     base = root / "maps"
     groups = [

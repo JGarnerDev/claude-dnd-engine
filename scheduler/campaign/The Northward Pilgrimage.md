@@ -5,6 +5,8 @@ dm: "Ben"
 exists: false
 state: active
 campaign: homebrew
+engine_role: full
+features: [sky, reputation, mysteries, maps]
 premise: "The party takes a boat from Cinto, a port pilgrimage town on the eve of its festival season, north to the Deorum Ostium, the Gods' Door, carrying Shaw's sealed letter on a holiday pilgrimage to where the veil between worlds is thin."
 central_conflict: "TBD — Ben's to set"
 tone: "TBD — Ben's to set"

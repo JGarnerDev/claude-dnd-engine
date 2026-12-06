@@ -11,7 +11,8 @@ then `### <PC>`, then one bullet per deed,
 later session rewrites it.
 Points are stored, never recomputed; a mismatch with the formula is only a warning.
 
-For one homebrew session it computes each PC's world fame and infamy (all deeds up to it),
+For one session in the reputation world (the one campaign tag whose campaign file lists
+`reputation` under `features:`) it computes each PC's world fame and infamy (all deeds up to it),
 the gain that session, tiers and tier-ups, local scores with the diluted rollup through each
 location's `global_location:`, that session's top deeds, the latest known-for line per track, and
 party fame (the roster average).
@@ -21,12 +22,11 @@ import math
 import re
 from pathlib import Path
 
-from lib.common import entity_md_files, get_frontmatter, read_text_no_bom
+from lib.common import entity_md_files, get_frontmatter, read_text_no_bom, single_tag_with_feature
 from lib.stats import session_campaigns
 
 CATALOG_FILE = Path("meta") / "reputation.md"
 LEDGER_FILE = Path("historian") / "sessions" / "_reputation.md"
-CAMPAIGN = "homebrew"
 TRACKS = ("fame", "infamy")
 TOP_N = 3
 KNOWN_MAX_WORDS = 10
@@ -165,11 +165,12 @@ def tier(cat: dict, track: str, score: int) -> dict:
 
 
 def roster(root: Path) -> list:
-    """PC short names in Aethryn: every PC file tagged homebrew or untagged."""
+    """PC short names in the reputation world: every PC file carrying its tag, or untagged."""
+    world = single_tag_with_feature(root, "reputation")
     out = []
     for f in sorted((root / "historian" / "characters" / "pcs").glob("*.md")):
         fm = get_frontmatter(f)
-        if fm.get("campaign") and fm["campaign"].strip().lower() != CAMPAIGN:
+        if fm.get("campaign") and fm["campaign"].strip().lower() != world:
             continue
         out.append((fm.get("name") or f.stem).strip())
     return out
@@ -191,16 +192,20 @@ def _scores(ledger: dict, sessions: list, parents: dict) -> dict:
 
 def reputation(root: Path, number: int) -> dict:
     """Everything the reputation slide needs for session `number`. None when the session is
-    not homebrew or no deed has been ledgered up to it."""
+    not in the reputation world (or no world has the feature) or no deed has been ledgered
+    up to it."""
+    world = single_tag_with_feature(root, "reputation")
+    if world is None:
+        return None
     campaigns = session_campaigns(root)
-    if campaigns.get(number, CAMPAIGN) != CAMPAIGN:
+    if campaigns.get(number, world) != world:
         return None
     ledger, known = _parse(root)
     warnings = []
     for s in sorted(ledger):
-        if campaigns.get(s, CAMPAIGN) != CAMPAIGN:
-            warnings.append(f"Session {s} is {campaigns[s]}, not {CAMPAIGN}: its deeds are ignored")
-    sessions = [s for s in sorted(ledger) if campaigns.get(s, CAMPAIGN) == CAMPAIGN]
+        if campaigns.get(s, world) != world:
+            warnings.append(f"Session {s} is {campaigns[s]}, not {world}: its deeds are ignored")
+    sessions = [s for s in sorted(ledger) if campaigns.get(s, world) == world]
     upto = [s for s in sessions if s <= number]
     if not any(ledger[s].get(pc) for s in upto for pc in ledger[s]):
         return None
@@ -300,7 +305,7 @@ def reputation(root: Path, number: int) -> dict:
     party = math.floor(sum(r["fame"]["score"] for r in pcs) / len(pcs) + 0.5) if pcs else 0
     return {
         "session": number,
-        "campaign": CAMPAIGN,
+        "campaign": world,
         "partyFame": party,
         "partyTier": tier(cat, "fame", party)["name"],
         "pcs": pcs,

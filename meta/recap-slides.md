@@ -15,7 +15,7 @@ the runner.
 
 ## Scope
 
-- **Homebrew sessions only.** Strahd recaps keep the plain card and the group-chat blurb.
+- **Full-engine campaigns only.** Record-only recaps keep the plain card and the group-chat blurb.
 - **DM-approved.** The deck is drafted at `/recap`, and the DM edits and approves it before it is
   saved. The carousel only displays what was approved; it never decides what is safe.
 - **Written once.** Saved when the session is canonized and never rebuilt from the historian record
@@ -54,7 +54,7 @@ party stands in the story right now**.
   - **Light**: none of the above. Choices about *how* the party does something (a shortcut, a
     charge instead of a parley, who gets the oats) stay light.
 - **Proposed, then confirmed.** `/recap` proposes one weight with the signals that set it ("medium:
-  Odibli level 5; turned back for Ashford"). The DM confirms or overrides; the override wins.
+  `<PC>` level 5; turned back for the town"). The DM confirms or overrides; the override wins.
   The session's planned `importance:` is a prior, not an outcome: use it only to break a tie.
 - **Story position**: where the party stands in the active act. Structure (the act, the mission,
   how far through it, e.g. "the cart is caught; the woman leading it got away") plus one so-far
@@ -129,7 +129,7 @@ Decks written before deck weight end on **Next time…** instead of Next; the ru
 last slide the same either way.
 
 **Stats slides** come right before Next when the stats gate opens: award cards, then the
-season standings, opened by a "While you were in Barovia…" slide after a Strahd season; or the
+season standings, opened by a "While you were in `<other world>`…" slide after a season in another world; or the
 single Worth noting slide. They are **generated, not written**: the runner builds them from
 `historian/sessions/_stats.md`, which the DM confirmed at `/recap`. Never put them in `_slides.md`.
 Rules and categories: `meta/stats.md`.
@@ -138,16 +138,15 @@ Rules and categories: `meta/stats.md`.
 built by the runner from `historian/sessions/_achievements.md`. Also generated, never written into
 `_slides.md`. They are the one deck slide that says "you". Rules and voice: `meta/achievements.md`.
 
-**The reputation slide** comes after the achievement slides and before the stats slides (homebrew
-only), when someone gained: party fame, and for each PC who gained, fame and infamy with tier
+**The reputation slide** comes after the achievement slides and before the stats slides (campaigns with
+the `reputation` feature: `features:` on the campaign file), when someone gained: party fame, and for each PC who gained, fame and infamy with tier
 names, last session's gains and top deeds, and a banner on a tier-up. Built by the runner from
 `historian/sessions/_reputation.md`, never written into `_slides.md`. Rules: `meta/reputation.md`.
 
-**The sky slide** comes right after the Title (homebrew only): the in-world date and time the
-session ended, drawn as an old ring plate with Aethryn at the centre and each body where it stood,
-beside a cartouche with the year, the Crawl, the hour, tonight's dark, Fida and the Glistening
-countdown. Above the cartouche, a short line says how much in-world time passed since the previous
-dated homebrew session ended ("2 days, 14 hours since last session"); it drops out when there is no
+**The sky slide** comes right after the Title (campaigns with the `sky` feature: `features:` on the campaign file): the in-world date and time the
+session ended, drawn as an old ring plate with the world at the centre and each body where it stood,
+beside a cartouche with the year, the hour, tonight's dark and the world's own sky details. Above the cartouche, a short line says how much in-world time passed since the previous
+dated session in that world ended ("2 days, 14 hours since last session"); it drops out when there is no
 earlier session. Built by the runner from the session's `in_world_end_date` / `in_world_end_time` and the
 Sky Clock's log (`scripts/lib/sky.py`), never written into `_slides.md`. It never shows the next
 Kerning. Rules: `data/lore/calendar.md` and `scheduler/campaign/_sky-clock.md`.
@@ -161,7 +160,7 @@ Slides are read aloud to the table, so write them like a story told by someone w
    hard", "took the job", "the gift", "haggling". **Exception:** the generated stats and reputation
    slides, whose numbers are the point. Achievement slides follow their own voice (`meta/achievements.md`).
 2. **Only what was said.** When an NPC was vague, the slide stays vague. A reward the plan names is
-   not one an NPC promised out loud: the fox said it would make it worth Halsby's while, so the
+   not one an NPC promised out loud: the fox said it would make it worth the PC's while, so the
    slide says that, not "fuse his spear". The names check does this for names; do the same for
    promises, motives and rewards.
 3. **"The party", not "you".** Write in the third person, like the "Previously on…" slide: "What

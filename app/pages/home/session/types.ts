@@ -84,8 +84,8 @@ export interface PreviousSession {
   slides: Slide[]; // party-facing deck from the folder's _slides.md; [] when none
   stats?: Stats | null; // scripts/lib/stats.py standings (meta/stats.md); null when unledgered
   achievements?: PcAchievements[] | null; // scripts/lib/achievements.py (meta/achievements.md); null when unledgered
-  reputation?: Reputation | null; // scripts/lib/reputation.py (meta/reputation.md); null when Strahd or no deeds yet
-  sky?: Sky | null; // scripts/lib/sky.py (data/lore/calendar.md); null when Strahd or undated
+  reputation?: Reputation | null; // scripts/lib/reputation.py (meta/reputation.md); null outside the `reputation` campaign or with no deeds yet
+  sky?: Sky | null; // scripts/lib/sky.py (data/lore/calendar.md); null outside a `sky` campaign or undated
 }
 
 // The sky slide (data/lore/calendar.md): Aethryn's sky at one moment, from scripts/lib/sky.py.
@@ -164,6 +164,7 @@ export interface Stats {
   lifetime: StatLeader[];
   previousSeason: {
     campaign: string;
+    awayTitle?: string | null; // the campaign file's away_title, e.g. "While you were in the mists…"
     first: number;
     last: number;
     leaderboards: StatBoard[];

@@ -20,6 +20,6 @@ Every map is exactly one of two kinds. The scale decides which, and the kind dec
 
 ## Map work delegation
 
-Jeff (player, original world-builder) is available for manual map-making — world map edits, region/city/derivative maps. When manual map or image work comes up, remind the DM it can be handed to Jeff **unless the map is a secret** (content players should only see when they discover it in play — Jeff is a player and would be spoiled). The DM decides which maps are safe to delegate; spoiler-free maps default to "Jeff can do this."
+The group's map-maker (`meta/campaigns.md`) may be a player available for manual map-making — world map edits, region/city/derivative maps. When manual map or image work comes up, remind the DM it can be handed to them **unless the map is a secret** (content players should only see when they discover it in play — a player map-maker would be spoiled). The DM decides which maps are safe to delegate; spoiler-free maps default to "the map-maker can do this."
 
-To hand work off, copy `maps/map-request-template.md` to `questionnaires/jeff-map-<slug>.md`, fill the DM sections (the spoiler check is mandatory), and send it to Jeff. Claude can draft the fill from canon — pull must-include features from the relevant tiles, drafts, and registry entries rather than asking the DM to recall them.
+To hand work off, copy `maps/map-request-template.md` to `questionnaires/<map-maker>-map-<slug>.md`, fill the DM sections (the spoiler check is mandatory), and send it to the map-maker. Claude can draft the fill from canon — pull must-include features from the relevant tiles, drafts, and registry entries rather than asking the DM to recall them.

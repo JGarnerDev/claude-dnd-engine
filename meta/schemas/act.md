@@ -71,8 +71,7 @@ opening_state: ""       # What is true at the start of this act.
 closing_state: ""       # What is true when this act ends.
 
 # --- OPTIONAL (entity base) ---
-campaign: strahd | homebrew  # The campaign this belongs to; acts and the party link the campaign
-                             # entry.
+campaign: ""            # The campaign this belongs to; acts and the party link the campaign entry.
 relates_to:
   - "[[Entity Name]] (relationship)"
 importance: critical | major | minor | background

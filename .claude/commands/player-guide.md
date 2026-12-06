@@ -6,7 +6,7 @@ argument-hint: "<PC name>"
 Write or refresh `meta/player-guides/<PC>.md`: a player-facing guide to playing one PC well. It
 is read on a phone at the table, at `http://localhost:5177/players`
 (`npm --prefix app run app`). The format and what the player provides are in
-`meta/player-guides/_template.md`; `meta/player-guides/Iggy.md` is the model.
+`meta/player-guides/_template.md`; an existing guide there is the model.
 
 **Arguments:**
 
@@ -20,8 +20,7 @@ The person running this is usually a **player**, not the DM. Read their `meta/pl
 → `## Working with` first. Everything in the guide must be safe for that player to read.
 
 **Never read or use DM-only material:** scheduler plans and acts, `DM-only` blocks in any file,
-`scheduler/campaign/_*.md`, `scheduler/arcs/`, `meta/loot-options/`, spitballs. Halsby's file (and
-any PC file) can hold DM-only blocks: skip them, never quote them. Strategies cover enemy types
+`scheduler/campaign/_*.md`, `scheduler/arcs/`, `meta/loot-options/`, spitballs. Any PC file can hold DM-only blocks: skip them, never quote them. Strategies cover enemy types
 the party has met (historian sessions) or common ones, never what the DM has planned.
 
 ## Phase 1 — Gather (read only)

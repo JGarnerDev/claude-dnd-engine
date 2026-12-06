@@ -14,7 +14,7 @@ season -- the previous season's final standings.
 import re
 from pathlib import Path
 
-from lib.common import entity_md_files, get_frontmatter, read_text_no_bom, try_int
+from lib.common import away_title, entity_md_files, get_frontmatter, read_text_no_bom, try_int
 
 CATALOG_FILE = Path("meta") / "stats.md"
 LEDGER_FILE = Path("historian") / "sessions" / "_stats.md"
@@ -205,6 +205,7 @@ def standings(root: Path, number: int) -> dict:
         if boards:
             previous = {
                 "campaign": prev["campaign"],
+                "awayTitle": away_title(root, prev["campaign"]),
                 "first": prev["sessions"][0],
                 "last": prev["sessions"][-1],
                 "leaderboards": boards,

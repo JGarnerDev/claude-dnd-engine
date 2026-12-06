@@ -14,8 +14,8 @@ Distributed — each subject's file carries an `affinity:` frontmatter map of th
 
 ```yaml
 affinity:
-  - [[Ireena Kolyana]] (6)
-  - [[Iggy]] (-2)
+  - [[Mara Tull]] (6)
+  - [[Brin Ashvale]] (-2)
 ```
 
 ## Rules
@@ -58,6 +58,6 @@ The band lets the DM read stance without memorizing numbers. The raw number is a
 
 Phase 5, after the hook advance. Input: the Phase 2 relationship shifts.
 
-Translate this session's relationship shifts into proposed nudges and surface them as a confirm-list before writing — `subject → target, ±n, one-line reason` (e.g. `Dip → Ireena +2 — shielded her from the specter`). On DM approval, add or update the `[[Target]] (n)` entry in each **subject's** `affinity:` field, clamped. Not mirrored: write a reverse entry only if the session evidenced the target's feeling too. Propose nothing for pairs with no shift this session; never invent a number.
+Translate this session's relationship shifts into proposed nudges and surface them as a confirm-list before writing — `subject → target, ±n, one-line reason` (e.g. `<PC> → <NPC> +2 — shielded her from the specter`). On DM approval, add or update the `[[Target]] (n)` entry in each **subject's** `affinity:` field, clamped. Not mirrored: write a reverse entry only if the session evidenced the target's feeling too. Propose nothing for pairs with no shift this session; never invent a number.
 
 For each confirmed nudge, check whether it **crosses a band** (an unrecorded prior value counts as neutral). A crossing is a relationship turning point. Note every crossing and carry the list to `/recap` Phase 5.5 — the beat that caused it is an automatic event-promotion candidate there.

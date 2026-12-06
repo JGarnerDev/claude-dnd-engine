@@ -9,7 +9,7 @@ These principles govern how Claude should think and reason during any worldbuild
 
 ## Roles
 
-The DM runs the campaign; the active campaign file's `dm:` field says who that is (Kellan for Strahd; the homebrew DM rotates). Everyone else contributes material as creative seeds for the DM — they are not authoring finished story. When generating worldbuilding or entity content with a contributor:
+The DM runs the campaign; the active campaign file's `dm:` field says who that is (who DMs each campaign: `meta/campaigns.md`). Everyone else contributes material as creative seeds for the DM — they are not authoring finished story. When generating worldbuilding or entity content with a contributor:
 
 - Keep hooks, tensions, and secrets deliberately underdeveloped — hand the DM raw material, not solved mysteries.
 - Don't write DM-facing notes or hidden details a contributor shouldn't know.

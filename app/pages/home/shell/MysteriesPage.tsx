@@ -1,6 +1,6 @@
 // The campaign's mysteries, /<campaign>/mysteries: the DM's answer key
 // (scheduler/campaign/_mysteries.md), each open question a fold holding its answer,
-// then the answered ones. Homebrew only; Strahd keeps no answer key here.
+// then the answered ones. Only for a campaign with the `mysteries` feature (meta/campaigns.md).
 
 import { Column, Disclosure, EmptyState, Heading } from "jeff-ui";
 import { unlink } from "../session/deck.js";

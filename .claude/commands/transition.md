@@ -1,15 +1,15 @@
 ---
-description: "Guide a campaign season-swap (Strahd and homebrew alternate). Also auto-triggered by swap language."
+description: "Guide a campaign season-swap (the group's campaigns alternate). Also auto-triggered by swap language."
 ---
 
-Guide a campaign season-swap — pausing the current campaign and (re)activating the other. Campaigns alternate like TV seasons (Strahd ↔ homebrew); the party persists across both worlds and shifts between them via a shallow in-narrative device. A swap is never final: the paused campaign resumes in a later season.
+Guide a campaign season-swap — pausing the current campaign and (re)activating the other. Campaigns alternate like TV seasons; the party persists across both worlds and shifts between them via a shallow in-narrative device. A swap is never final: the paused campaign resumes in a later season.
 
 Do not begin this flow until the DM explicitly confirms the swap is happening. Ask one clarifying question at a time. Do not write anything without confirmation at each step.
 
-**Engine role by campaign** (affects what this flow scaffolds):
+**Engine role by campaign** (affects what this flow scaffolds; each campaign's role: `meta/campaigns.md`):
 
-- `strahd` — record-only. Kellan plans Strahd sessions outside this repo; here it is `/recap` → historian only. Swapping *into* Strahd means no scheduler planning artifacts to build.
-- `homebrew` — full engine. The active DM plans here (`/session`, scheduler acts/missions) plus records. Swapping *into* homebrew means scaffolding/reactivating its scheduler layer.
+- **Record-only** — its DM plans sessions outside this repo; here it is `/recap` → historian only. Swapping *into* one means no scheduler planning artifacts to build.
+- **Full engine** — the active DM plans here (`/session`, scheduler acts/missions) plus records. Swapping *into* one means scaffolding/reactivating its scheduler layer.
 
 ---
 
@@ -18,9 +18,9 @@ Do not begin this flow until the DM explicitly confirms the swap is happening. A
 Ask:
 
 1. "Confirmed — swapping now, or just planning ahead?"
-2. "Which way — pausing Strahd to start/resume homebrew, or pausing homebrew to return to Strahd?"
-3. If entering a homebrew world for the first time: "What's the name of the new world? (Placeholder is fine.)"
-4. If entering a world whose next DM differs from the `dm:` on its campaign file (the homebrew DM rotates): say so, finish this swap, then run `/handover` for the rotation (`meta/dm-rotation.md`).
+2. "Which way — which campaign are we pausing, and which are we starting or resuming?"
+3. If entering a new world for the first time: "What's the name of the new world? (Placeholder is fine.)"
+4. If entering a world whose next DM differs from the `dm:` on its campaign file (a world's DM may rotate): say so, finish this swap, then run `/handover` for the rotation (`meta/dm-rotation.md`).
 
 Wait for answers before continuing.
 
@@ -64,7 +64,7 @@ Campaign files live in `scheduler/campaign/` — one per campaign, exactly one `
 
 - **Outgoing campaign** → `state: paused` and `active: false`. **Leave it in `scheduler/campaign/`** — it resumes next season; do NOT move it to `historian/`. (Only move a campaign to `historian/campaign/` if the group declares it permanently, narratively concluded — a rare event, not a routine swap.)
 - **Incoming campaign** → `state: active` and `active: true` (both fields must flip — scripts key on `active`, but `state` must not contradict it). If it was `paused` from a prior season, this simply resumes it.
-- If entering a homebrew world for the first time: set `description` → brief premise (ask DM for 1–2 sentences), and `tone`/`themes` → ask if new or carried. **Tone reset:** before writing these, read `meta/worldbuilding.md`'s "What to Avoid" list — gothic horror must not bleed into a homebrew world. Flag any carry-over that violates an avoid-list item.
+- If entering a new world for the first time: set `description` → brief premise (ask DM for 1–2 sentences), and `tone`/`themes` → ask if new or carried. **Tone reset:** before writing these, read `meta/worldbuilding.md`'s "What to Avoid" list — one world's tone must not bleed into another. Flag any carry-over that violates an avoid-list item.
 
 Do not write until the DM approves the proposed content.
 
@@ -72,11 +72,11 @@ Do not write until the DM approves the proposed content.
 
 ## Phase 5 — Scheduler Layer
 
-The scheduler planning layer (`scheduler/acts/`, `scheduler/missions/`, `scheduler/sessions/`) only ever holds artifacts for the **homebrew** campaign — Strahd is planned outside this repo.
+The scheduler planning layer (`scheduler/acts/`, `scheduler/missions/`, `scheduler/sessions/`) only ever holds artifacts for **full-engine** campaigns — record-only ones are planned outside this repo.
 
-- **Swapping into Strahd:** nothing to scaffold. If homebrew acts/missions/sessions are sitting in the scheduler mid-arc, confirm with the DM whether to leave them in place (they resume when homebrew returns) — do not delete them.
-- **Swapping into homebrew (first time):** create a new Act 1 placeholder in `scheduler/acts/` with fields for the DM to fill (`central_conflict: TBD`, `goal: TBD`, `opening_state: TBD`, `closing_state: TBD`). Ask: "Create the Act 1 scaffold now, or wait until you're ready to fill it in?"
-- **Swapping into homebrew (resuming):** its prior acts/missions should already be in the scheduler — confirm they're intact rather than re-scaffolding.
+- **Swapping into a record-only campaign:** nothing to scaffold. If the paused campaign's acts/missions/sessions are sitting in the scheduler mid-arc, confirm with the DM whether to leave them in place (they resume when it returns) — do not delete them.
+- **Swapping into a full-engine campaign (first time):** create a new Act 1 placeholder in `scheduler/acts/` with fields for the DM to fill (`central_conflict: TBD`, `goal: TBD`, `opening_state: TBD`, `closing_state: TBD`). Ask: "Create the Act 1 scaffold now, or wait until you're ready to fill it in?"
+- **Swapping into a full-engine campaign (resuming):** its prior acts/missions should already be in the scheduler — confirm they're intact rather than re-scaffolding.
 
 ---
 

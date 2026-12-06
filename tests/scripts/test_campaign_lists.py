@@ -15,6 +15,16 @@ def _write(root: Path, rel: str, text: str | bytes) -> None:
         p.write_text(text, encoding="utf-8")
 
 
+def _campaigns(root: Path) -> None:
+    """A record-only strahd season and a homebrew world with every feature on."""
+    strahd = "---\nname: Strahd\ncampaign: strahd\nengine_role: record-only\n---\n"
+    home = (
+        "---\nname: Home\ncampaign: homebrew\nfeatures: [sky, reputation, mysteries, maps]\n---\n"
+    )
+    _write(root, "scheduler/campaign/Strahd.md", strahd)
+    _write(root, "scheduler/campaign/Home.md", home)
+
+
 def _played(root: Path, n: int, world: str, *, folder: bool = True) -> None:
     name = f"Session {n}"
     rel = f"historian/sessions/{name}/{name}.md" if folder else f"historian/sessions/{name}.md"
@@ -68,6 +78,8 @@ def test_session_cards_come_from_its_folder(tmp_path):
 
 
 def test_mysteries_open_and_answered_homebrew_only(tmp_path):
+    _campaigns(tmp_path)
+    _campaigns(tmp_path / "empty")
     _write(
         tmp_path,
         "scheduler/campaign/_mysteries.md",
@@ -82,6 +94,7 @@ def test_mysteries_open_and_answered_homebrew_only(tmp_path):
 
 
 def test_maps_pair_renders_and_follow_session_campaign(tmp_path):
+    _campaigns(tmp_path)
     png = b"\x89PNG"
     _write(tmp_path, "maps/world/masters/world-names.webp", png)
     _write(tmp_path, "maps/battlemaps/ashford/ashford-vtt.png", png)
@@ -105,6 +118,17 @@ def test_maps_pair_renders_and_follow_session_campaign(tmp_path):
     assert "Session 2 battle maps" in groups
     assert "Session 1 battle maps" not in groups
     assert cl.maps(tmp_path, "strahd") == []
+
+
+def test_features_off_without_campaign_files(tmp_path):
+    _write(
+        tmp_path,
+        "scheduler/campaign/_mysteries.md",
+        "# Mysteries\n\n## Answers\n\n### Who?\n\nThe fox.\n",
+    )
+    _write(tmp_path, "maps/world/masters/world-names.webp", b"\x89PNG")
+    assert cl.mysteries(tmp_path, "homebrew") is None
+    assert cl.maps(tmp_path, "homebrew") == []
 
 
 def test_reputation_none_without_ledger(tmp_path):

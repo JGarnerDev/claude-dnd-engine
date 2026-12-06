@@ -10,23 +10,25 @@ This engine generates D&D sessions by synthesizing creative material, campaign h
 
 ## Campaigns and Roles
 
-This repo spans two campaigns: `strahd` (Curse of Strahd) and `homebrew` — the world **Aethryn**, where the campaign **Redwater** is the first season. The group **alternates** between them like TV seasons — swapping back and forth, not a one-way handoff. Kellan DMs every Strahd season. The homebrew DM rotates: Jeff ran Redwater, Ben runs the next one, with Tyler's character as the bridge (todo 71). The active DM is the `dm:` field on the active campaign file in `scheduler/campaign/`. Everyone at the table contributes creative material as seeds; writing for a player versus a DM: `meta/worldbuilding-approach.md`. The party of characters persists across both worlds and shifts between them via a shallow in-narrative device (a deliberate story beat, not a soft drift). The two worlds stay mostly separate.
+**This repo's campaigns, their DMs and each one's engine role: `meta/campaigns.md`.** Read it once per conversation before planning, recapping, tagging entities or handling a season swap.
+
+A repo may hold more than one campaign. The group **alternates** between them like TV seasons: swapping back and forth, not a one-way handoff. The active DM is the `dm:` field on the active campaign file in `scheduler/campaign/`. Everyone at the table contributes creative material as seeds; writing for a player versus a DM: `meta/worldbuilding-approach.md`. The party of characters persists across worlds and shifts between them via a shallow in-narrative device (a deliberate story beat, not a soft drift). The worlds stay mostly separate.
 
 **Engine role differs by campaign:**
 
-- **`strahd`** — record-only. Kellan DMs and plans Strahd sessions *outside* this repo. Here, the engine only canonizes what was played: `/recap` → historian. Do **not** run `/session` planning for Strahd, and do not expect scheduler planning artifacts for it.
-- **`homebrew`** — full engine. The active DM plans and records here: `/session` planning, scheduler acts/missions, plus `/recap` canonization.
+- **Record-only:** the DM plans sessions *outside* this repo. Here the engine only canonizes what was played: `/recap` → historian. Do **not** run `/session` planning for it, and do not expect scheduler planning artifacts.
+- **Full engine:** the active DM plans and records here: `/session` planning, scheduler acts/missions, plus `/recap` canonization.
 
-**`campaign` field** — historian and scheduler entities carry `campaign: strahd` or `campaign: homebrew`. The value names the **season axis**, not the world or the campaign document: everything set in Aethryn is tagged `homebrew` regardless of which campaign runs there, so a second Aethryn campaign after Redwater reuses the same tag. Data entities are campaign-agnostic by default (no tag) unless they are explicitly tied to one world.
+**`campaign` field:** historian and scheduler entities carry `campaign: <tag>`. The value names the **season axis**, not the world or the campaign document: everything set in one world shares its tag regardless of which campaign runs there, so a second campaign in that world reuses it. Data entities are campaign-agnostic by default (no tag) unless they are explicitly tied to one world.
 
 **Session planning rules:**
 
-- Identify the active campaign from `scheduler/campaign/` — the campaign file with `state: active`
-- Do not pull `campaign: strahd` entities into new-world sessions unless the DM explicitly requests a crossover
-- Strahd-tagged entities are still visible and searchable — they just don't surface automatically in new-world content
+- Identify the active campaign from `scheduler/campaign/`: the campaign file with `state: active`
+- Do not pull another campaign's tagged entities into the active campaign's sessions unless the DM explicitly requests a crossover
+- Those entities are still visible and searchable; they just don't surface automatically
 - Crossover is always allowed when the DM asks for it (throwbacks, callbacks, deliberate bleed)
 
-**New entities** created during a homebrew season carry that world's campaign tag. Entities created now, during seeding, are untagged (agnostic) unless clearly Strahd-specific. Because seasons alternate, a swap is never final — the party will return to the other world later, so preserve the shared party roster across every swap.
+**New entities** created during a season carry that world's campaign tag. Because seasons alternate, a swap is never final (the party will return to the other world later), so preserve the shared party roster across every swap.
 
 ## Folder Roles
 
@@ -60,7 +62,7 @@ House rules for working in this repo, whoever the DM is:
 
 - **Git.** Never commit without an explicit go-ahead in that turn; show what the commit will include. Once approved, where it goes depends on who is at the keyboard. The repo owner (Jeff, `JGarnerDev`) commits straight to `master`, with no feature branches. Anyone else commits to a branch and opens a PR into `master` (`gh pr create`): a ruleset blocks other pushes to `master`, and the owner must approve before a merge.
 - **Asking the DM.** When a walk-through needs the DM's answers (`/idea` stages, `/recap` Phase 2 and its confirm lists, `/session` Phase 4, reviews), ask **one question per message**, with 2–4 options (recommended first) and room for notes. This overrides any command file that says to batch questions into one message. Lists the DM answers by number (findings, proposals) keep stable numbers across turns.
-- **Hidden rolls.** A roll the DM didn't make at the table (a Citadel d6, a lameness d6) is rolled with `uv run scripts/roll.py <dice> --label "<what>"`, and the result reported.
+- **Hidden rolls.** A roll the DM didn't make at the table (a clock d6, a lameness d6) is rolled with `uv run scripts/roll.py <dice> --label "<what>"`, and the result reported.
 - **Reference docs are repo files.** Generated planning views (flow graphs, maps, layouts) go in the repo, one diagram per file, so they can be zoomed and read beside their sources. Publish an artifact only to hand something to a person outside the repo; the repo file stays the source.
 - **Cards are artifacts too.** Every handout card (item cards, title cards, any HTML page meant for the table) is written as a repo file and published as an artifact in the same turn, so the DM has a link to share. The link is recorded in the card's own `artifact-url` meta tag, which the session runner turns into a link wherever a plan names the card's path. Edits republish from the same file to the same URL. Item card rules: `meta/loot-options/README.md` → Item cards.
 - **Working docs stay lean.** A progress file holds only what is still open (checklist, questions, next step); decisions and facts go in their own docs (`DECISIONS.md`, `FACTS.md`, topic files), cross-linked. A README is a cold-start entry point: what this is, current state, how to resume, file map.
@@ -150,7 +152,7 @@ Code style for scripts and app code: `scripts/CLAUDE.md`, `app/CLAUDE.md`.
 
 ## Stamp Pattern
 
-Recurring engine idiom for drift-prone state: stamp the state with the marker it was last confirmed at (session number or git SHA), restamp on every `/recap` even when nothing changed, and let a script flag when the stamp lags the latest played session. A stale stamp means reconstruct-with-DM — never trust the old numbers. Current instances: `vector-index/.index-built` (git SHA), PC `level_confirmed`, NPC `voice_confirmed` and `stats_confirmed`, PC arc `arc_checked`, the campaign Rest Clock header, campaign tracker headers (`scheduler/campaign/_*.md`, e.g. the Citadel Clock), player guide `guide_confirmed`, the project `VERSION` (last bump commit — see Versioning below). Use this pattern for any new state that can go silently stale.
+Recurring engine idiom for drift-prone state: stamp the state with the marker it was last confirmed at (session number or git SHA), restamp on every `/recap` even when nothing changed, and let a script flag when the stamp lags the latest played session. A stale stamp means reconstruct-with-DM — never trust the old numbers. Current instances: `vector-index/.index-built` (git SHA), PC `level_confirmed`, NPC `voice_confirmed` and `stats_confirmed`, PC arc `arc_checked`, the campaign Rest Clock header, campaign tracker headers (`scheduler/campaign/_*.md`, e.g. a campaign clock), player guide `guide_confirmed`, the project `VERSION` (last bump commit — see Versioning below). Use this pattern for any new state that can go silently stale.
 
 ## Versioning
 
@@ -183,9 +185,10 @@ Read `.claude/commands/pc-backstory.md` for the full ingestion flow, gap analysi
 
 **Trigger:** Any message suggesting the party is swapping campaigns — in **either** direction (campaigns alternate like seasons). Watch for:
 
-- Pausing the current campaign: "leaving Strahd", "done with Strahd for now", "wrapping the Strahd season", "we're out of Barovia", "pausing the homebrew", "back to Strahd"
-- Starting/resuming the other: "new world", "new campaign", "starting the homebrew", "next season", "returning to Barovia", "resume Strahd", "swap campaigns", "transition"
-- Narrative swap signals: "the portal closes", "we step through", "the mists take us"
+- Pausing the current campaign: "leaving `<campaign>`", "done with `<campaign>` for now", "wrapping the season", "pausing the homebrew"
+- Starting/resuming the other: "new world", "new campaign", "next season", "resume `<campaign>`", "swap campaigns", "transition"
+- Narrative swap signals: "the portal closes", "we step through"
+- This group's own phrases: `meta/campaigns.md`
 
 These phrases may appear casually — do not trigger on obvious metaphor or out-of-game chatter. When in doubt, ask once: *"Is this a campaign season-swap? I can walk you through the handoff if so."*
 

@@ -14,7 +14,7 @@ Difficulty is a two-axis spectrum. **Attrition** and **lethality** are independe
 ## Party Profile
 
 - **Level & size:** derived live, never hard-coded here. Source of truth is the `level` field in each PC's frontmatter (`historian/characters/pcs/`), surfaced by `party-status.py`. During `/session` orientation, state the derived level and party size and ask the DM to confirm. **Budget each fight at the level the party will be when it fights it.** If the plan levels a PC before or during an encounter, run the numbers at the new level. A mid-fight level-up can bring Extra Attack, a new spell level or more HP into that same fight. Each PC also carries `level_confirmed: <session number>` — restamped by every `/recap` — and `party-status.py` prints a LEVEL STALE warning when the stamp lags the latest played session, catching level-ups that missed canonization.
-- **General power level:** plays above the sheet. Two homebrew fights in a row ended faster than
+- **General power level:** plays above the sheet. Two fights in a row ended faster than
   planned, the second after the rules below were added to stop it (Session 33: four of ten enemies
   dead before the end of round 1). Assume the party opens with its best area spell and a set-up
   it planned, every time, and size against that, not against its average turn.

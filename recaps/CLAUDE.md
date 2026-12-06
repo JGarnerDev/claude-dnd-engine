@@ -26,15 +26,15 @@ Scripts:
 
 ## Speaker labels
 
-Optional `recaps/audio/<session>/speakers.tsv` maps a track filename stem to a display name (`eljeffe0024` → `Jeff`), so Discord handles don't end up as speaker labels.
+Optional `recaps/audio/<session>/speakers.tsv` maps a track filename stem to a display name (`playerone` → `Alex`), so Discord handles don't end up as speaker labels.
 
-**Resolving unknown handles:** a Craig handle that doesn't obviously map to a player is usually identifiable from the audio itself — a player self-identifying ("my name is Odibli"), or class vocabulary that matches exactly one PC (rage/reckless/greataxe → the barbarian; ki/Step of the Wind → the monk). Confirm the mapping, write it into `speakers.tsv`, then re-run `transcribe.py` — the per-track cache makes a relabel instant, with no re-decoding. Note the evidence in a comment in the file so the next person doesn't re-derive it.
+**Resolving unknown handles:** a Craig handle that doesn't obviously map to a player is usually identifiable from the audio itself — a player self-identifying ("my name is `<PC>`"), or class vocabulary that matches exactly one PC (rage/reckless/greataxe → the barbarian; ki/Step of the Wind → the monk). Confirm the mapping, write it into `speakers.tsv`, then re-run `transcribe.py` — the per-track cache makes a relabel instant, with no re-decoding. Note the evidence in a comment in the file so the next person doesn't re-derive it.
 
 ## Shared microphones
 
 One track normally means one speaker, which is why the pipeline needs no diarization. When two players sit together and share a mic, that assumption breaks and every line on that track is falsely attributed to the track's owner. Handle it in two steps:
 
-1. Set the track's `speakers.tsv` label to **both** names (`Jeff (Iggy) + Paul (Luci)`) so nothing is attributed to one player on no evidence, and record in a comment how you know
+1. Set the track's `speakers.tsv` label to **both** names (`Alex (Brin) + Sam (Tamsin)`) so nothing is attributed to one player on no evidence, and record in a comment how you know
 2. Optionally run `diarize-track.py` to split it by voice. It writes `.cache/<slug>/<stem>.speakers.json`, which the next `transcribe.py` run stamps onto each utterance — cache-only, no re-decode
 
 **Prefer `--refs`** whenever every speaker on the track had their own track in an earlier session. It names the sessions to take voiceprints from (`--refs "26,28,29"`), and it finds each player's Craig handle from those sessions' `speakers.tsv`. On the bench it cut confident-wrong labels from 9% to 1% (session 29 mix) and from 72% to 0.2% (session 28 mix). It avoids clustering's worst failure, where the voices separate cleanly but the clusters get the wrong names. Short lines are estimated from their own short crop plus the confident lines around them, and are scored as estimates, never as measured.

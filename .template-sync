@@ -3,6 +3,8 @@
 #
 # NOT synced (campaign-specific content):
 #   meta/worldbuilding.md            — this world's lore; create fresh per campaign
+#   meta/trait-registry.md           — this group's elaborated entities; the template keeps an empty one
+#   meta/campaigns.md                — this group's campaigns, DMs and engine roles; create fresh per group
 #   meta/mysteries.md                — campaign load-bearing unknowns; create fresh per campaign
 #   meta/campaign-design-preferences.md — this group's wishlist; create fresh per campaign
 #   meta/party-relationships.md      — this party's bonds; create fresh per campaign
@@ -19,7 +21,7 @@
 CLAUDE.md
 README.md
 VERSION
-CHANGELOG.md
+# CHANGELOG.md stays out: its history names this group's campaigns and players
 .template-sync
 .markdownlint.json
 .gitignore
@@ -60,7 +62,6 @@ meta/literary-devices.md
 meta/new-campaign-setup.md
 meta/rewards.md
 meta/settlements.md
-meta/trait-registry.md
 meta/warfare.md
 meta/affinity.md
 meta/pc-arcs.md
@@ -114,6 +115,15 @@ data/spells/*.md
 # A new campaign should create its own world resources from scratch.
 # Add a line here whenever a new world-specific resource lands in data/resources/.
 #!data/resources/Example.md        # example: a player-contributed, world-specific resource to exclude
+!data/resources/Fargrsh.md
+!data/resources/Serhari.md
+!data/resources/Exotic Mounts.md
+# Homebrew deities from this group's world (Aethryn)
+!data/deities/Aedra.md
+!data/deities/Orrowan.md
+!data/deities/The Nul.md
+# Per-PC loot folders belong to this group's party; the README ships
+!meta/loot-options/*/**
 
 # Scripts — all engine scripts and shared library (globs, so new scripts ship without an edit here)
 scripts/*.py
@@ -136,3 +146,7 @@ app/**
 .vscode/settings.json
 .vscode/extensions.json
 .obsidian/graph.json
+
+# Python project (notes-kit is public since 2026-12-06)
+pyproject.toml
+uv.lock

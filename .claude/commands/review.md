@@ -48,7 +48,7 @@ Rules:
 - **Leave unset canon unset.** Numbers, names and facts that canon has not fixed go in as backticked placeholders (`` `<a big number>` ``) for the DM to set at the table and `/recap` to record. When the DM asks for the detail instead, write it and log it in Pass 4
 - Respect the plan's own limits: do not narrate a PC's inner experience, do not name what a scene says stays unnamed, and do not front-load a feud past its stated budget
 - Add under the existing node headings, so the session runner shows each addition on the right step. Never rename or reorder nodes here; a reorder is a Pass 7 finding
-- **Check each scene header** (`meta/plan-format.md` → Scene header): Summary, Where, Cast, Enemies, DCs, Time and Trigger are present. Every DC in the scene's nodes is also listed in DCs, and every Enemies entry matches a `## Combatants` stat block. Add or fix what's missing. Move provenance (`(Jeff, <date>)`, `Engine, …; committed …`) out of scene prose and into the Engine notes
+- **Check each scene header** (`meta/plan-format.md` → Scene header): Summary, Where, Cast, Enemies, DCs, Time and Trigger are present. Every DC in the scene's nodes is also listed in DCs, and every Enemies entry matches a `## Combatants` stat block. Add or fix what's missing. Move provenance (`(<name>, <date>)`, `Engine, …; committed …`) out of scene prose and into the Engine notes
 - **Check the cues** (`meta/plan-format.md` → Say when things happen; `meta/plan-combat.md` → Fight markers, Boss blocks): a beat that fires on a condition opens with a `When:` line, an enemy who joins mid-fight carries `arrives round N` on its Enemies entry, an HP threshold in a Watch item names the enemy and gives the number in HP, a fight whose combat beats don't bracket it carries `Combat starts:` / `Combat ends:` markers, and a boss carries `Boss fight starts:` / `Boss fight ends:`, a `Legendary actions: N a round` line if it has them, and its phases as bold labels with the HP in them, each phase with a beat of its own. Add what's missing
 - **Check the voices** (`meta/plan-format.md` → Party-facing text is a Say block, Say when time passes, Loot is a copyable list). Fix each one you find:
   - Party-facing description or narration in a DM bullet: move it into a `- **Say:**` block.
@@ -139,7 +139,7 @@ Check the plan's prose against `meta/prose-style.md`, after Pass 1 so its additi
   `meta/prose-style.md` → Boss introductions. If one is missing, or is a plain two-sentence box,
   write it in full as a finding
 - **Never touch** lines quoted from the table (`Said at the table`) or the plan's fixed facts.
-  A DM's name and date (`Jeff, <date>`) marks a **decision**, not wording: rewrite the prose
+  A DM's name and date (`<name>, <date>`) marks a **decision**, not wording: rewrite the prose
   around a decision freely, as long as the decision still stands. Wording is protected only where
   the plan says it is locked (for example "verbatim" or "word for word")
 - **Findings** follow the format in `meta/prose-style.md` → Review findings: node, quoted text,

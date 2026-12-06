@@ -1,8 +1,9 @@
-"""sky.py -- Aethryn's sky on a given date: day-of-year, the two suns' 18-day night, Fida's phase,
+"""sky.py -- this group's world sky (Aethryn) on a given date: day-of-year, the two suns' 18-day night, Fida's phase,
 Astra's place on its thousand-year orbit, and the Crawl from the Sky Clock log.
 
 The time system is canon in data/lore/calendar.md; machine values in meta/calendar-homebrew.md;
-the running date and the per-session log in scheduler/campaign/_sky-clock.md.
+the running date and the per-session log in scheduler/campaign/_sky-clock.md. Only worlds whose
+campaign file lists `sky` under `features:` get a slide; the model itself is Aethryn's.
 consumers: scripts/sky.py, scripts/session-cards.py (the recap deck's sky slide)
 """
 
@@ -10,9 +11,14 @@ import math
 import re
 from pathlib import Path
 
-from lib.common import entity_md_files, get_frontmatter, read_text_no_bom, try_int
+from lib.common import (
+    entity_md_files,
+    get_frontmatter,
+    read_text_no_bom,
+    tags_with_feature,
+    try_int,
+)
 
-CAMPAIGN = "homebrew"
 YEAR_DAYS = 360
 MONTH_DAYS = 30
 SUN_CYCLE = 18
@@ -139,13 +145,14 @@ def clock_log(root: Path) -> dict:
     return out
 
 
-def _session_moment(root: Path, number: int, log: dict):
-    """(date, time) a homebrew session ended, or None. Frontmatter first, then the log."""
+def _session_moment(root: Path, number: int, log: dict, tags: set):
+    """(date, time) a session in a sky-tagged world ended, or None. Frontmatter first, then
+    the log."""
     for f in entity_md_files(Path(root) / "historian" / "sessions"):
         fm = get_frontmatter(f)
         if try_int(fm.get("session_number")) != number:
             continue
-        if (fm.get("campaign") or "").strip().lower() != CAMPAIGN:
+        if (fm.get("campaign") or "").strip().lower() not in tags:
             return None
         date = (fm.get("in_world_end_date") or "").strip()
         if not re.fullmatch(r"\d+-\d\d-\d\d", date):
@@ -160,10 +167,14 @@ def _session_moment(root: Path, number: int, log: dict):
 
 
 def sky(root: Path, number: int):
-    """The recap deck's sky slide for session `number`, or None (Strahd, or no in-world date).
-    `prev` is the latest earlier homebrew session with a date, so the slide can sweep from it."""
+    """The recap deck's sky slide for session `number`, or None (a world without the `sky`
+    feature on its campaign file, or no in-world date). `prev` is the latest earlier session
+    in a sky world with a date, so the slide can sweep from it."""
+    tags = tags_with_feature(root, "sky")
+    if not tags:
+        return None
     log = clock_log(root)
-    moment = _session_moment(root, number, log)
+    moment = _session_moment(root, number, log, tags)
     if not moment:
         return None
     out = at(*moment)
@@ -178,7 +189,7 @@ def sky(root: Path, number: int):
         out.update(crawl=None, crawlYear=None, crawlDay=None)
     out["prev"] = None
     for n in sorted((s for s in log if s < number), reverse=True):
-        m = _session_moment(root, n, log)
+        m = _session_moment(root, n, log, tags)
         if m:
             out["prev"] = at(*m)
             break

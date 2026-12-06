@@ -48,8 +48,7 @@ members:                # Wiki-links to historian/characters/pcs/ files.
 # --- OPTIONAL (entity base) ---
 description: ""         # One-line summary, optional at creation.
 aliases: []             # Other names or titles the party goes by.
-campaign: strahd | homebrew  # The campaign this belongs to; acts and the party link the campaign
-                             # entry.
+campaign: ""            # The campaign this belongs to; acts and the party link the campaign entry.
 source_session: "[[Session NN - Title]]"  # The session when the party formed.
 confirmed_date: "unknown"  # In-world date of formation.
 

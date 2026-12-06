@@ -36,7 +36,7 @@ export interface TimelineEvent {
   draft?: boolean; // canon-pending (exists:false): rendered distinct (dashed/translucent); -Full exports only
   knownBy?: string[]; // character names who know this beat (drives the per-character "Known by" viewpoint)
   session?: boolean; // a play session: both views draw it as a time-range span (date = its end; a band in the world view, a column in the swimlane), not a dot.
-  campaign?: string; // campaign slug (e.g. 'strahd'); absent = agnostic (shows under every campaign). Drives pages/home's campaign selector.
+  campaign?: string; // campaign tag (e.g. 'homebrew'); absent = agnostic (shows under every campaign). Drives pages/home's campaign selector.
   sessionNumber?: number; // play order of a session beat; syncs the worlds' calendars at each campaign swap (segments.ts)
 }
 

@@ -30,7 +30,7 @@ If a theme was given, also rank by relevance:
 uv run scripts/semantic-search.py "<theme>" --type rumor -k 5
 ```
 
-Respect campaign separation: skip `campaign: strahd`-tagged rumors when the active campaign is not Strahd, and vice versa. Untagged rumors are always eligible.
+Respect campaign separation: skip rumors tagged with another campaign's `campaign:` value. Untagged rumors are always eligible.
 
 ## Phase 2 — Present
 

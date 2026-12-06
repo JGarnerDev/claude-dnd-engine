@@ -49,7 +49,7 @@ name: "water-that-remembers"
 type: spitball
 subtype: thread
 exists: false
-campaign: homebrew
+campaign: <campaign>
 target: unassigned
 state: raw
 heat: 4
@@ -64,7 +64,7 @@ relates_to:
 - **`subtype`** — `act` · `session` · `encounter` · `npc` · `location` · `thread` · `twist` ·
   `item` · `hook`. What shape the idea would take if it became real.
 - **`exists: false`** — always. A spitball describes something that has not happened.
-- **`campaign`** — `homebrew` · `strahd` · `agnostic`. Same season-axis meaning as everywhere else
+- **`campaign`** — a campaign tag (`meta/campaigns.md`) or `agnostic`. Same season-axis meaning as everywhere else
   in the repo; `agnostic` when it would work in either world.
 - **`target`** — the act it is aimed at, or `unassigned`. Must match the containing folder.
 - **`state`** — the lifecycle, below.

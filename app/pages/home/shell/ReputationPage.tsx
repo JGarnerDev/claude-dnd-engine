@@ -1,6 +1,7 @@
 // The party's reputation, /<campaign>/reputation: every PC's fame and infamy as of the
 // last scored session, drawn by the recap deck's board (session/Reputation.tsx).
-// Homebrew only. What a tier unlocks stays in scheduler/campaign/_reputation.md.
+// Only for the campaign with the `reputation` feature. What a tier unlocks stays in
+// scheduler/campaign/_reputation.md.
 
 import { EmptyState } from "jeff-ui";
 import { ReputationBoard } from "../session/Reputation.js";

@@ -6,10 +6,10 @@ A structured, version-controlled system for generating and tracking D&D campaign
 
 ## What This Is
 
-This engine generates sessions for the **Curse of Strahd** campaign by synthesizing three layers:
+This engine generates D&D sessions by synthesizing three layers:
 
 1. **Creative pool** (`./data/`) — Free entities (NPCs, locations, factions, items, rumors) available for play
-2. **Campaign history** (`./historian/`) — Authoritative record of what actually happened (10 sessions completed)
+2. **Campaign history** (`./historian/`) — Authoritative record of what actually happened
 3. **Design principles** (`./meta/`) — Table preferences, difficulty tiers, rewards calibration, worldbuilding approach
 
 When you plan a session, the engine reads the campaign state and asks "what's the story trying to do next?" — then surfaces hooks from unresolved threads, the free entity pool, and thematic preferences.
@@ -175,7 +175,7 @@ node scripts/run.ts job transcribe -- --session 26
 /recap
 ```
 
-1. `transcribe.py` runs Whisper locally on the GPU and writes a `session-26.md` transcript into `recaps/transcripts/`, speaker-labeled and timestamped. Multi-track needs no speaker diarization — each file *is* a speaker. Decoding is biased toward canon names pulled from your entity frontmatter, so "Strahd" doesn't come back as "Strad"
+1. `transcribe.py` runs Whisper locally on the GPU and writes a `session-26.md` transcript into `recaps/transcripts/`, speaker-labeled and timestamped. Multi-track needs no speaker diarization — each file *is* a speaker. Decoding is biased toward canon names pulled from your entity frontmatter, so a villain's name doesn't come back misspelled
 2. `/transcript` digests that transcript into a matching note in `recaps/inbox/` — session notes shaped for `/recap`'s questions, with anything inferred or unclear explicitly marked
 3. `/recap` canonizes it as usual, with you resolving the marked items
 
@@ -188,15 +188,15 @@ Optional: a `speakers.tsv` in the audio folder maps track filenames to real name
 **If two players share one microphone** (one of them is at the other's house), label that track with both names in `speakers.tsv` so no line is falsely attributed, then optionally split it by voice:
 
 ```text
-node scripts/run.ts job diarize -- --session 27 --track 1-eljeffe0024 --speakers "Jeff (Iggy),Paul (Luci)" --refs "26,28"
+node scripts/run.ts job diarize -- --session 27 --track 1-playerone --speakers "Alex (Brin),Sam (Tamsin)" --refs "26,28"
 node scripts/run.ts job transcribe -- --session 27
 ```
 
 The first command embeds each already-transcribed utterance with ECAPA-TDNN and matches it to each player's voiceprint, taken from sessions where they had their own track (`--refs`). Without `--refs` it clusters the voiceprints instead and names each cluster from evidence in the room: the DM calling a player by name, and class vocabulary only one character would use. That naming step is the fragile part, which is why `--refs` is preferred. It writes a sidecar that the second command stamps onto the transcript; re-merging reads the cache, so nothing is re-decoded. Utterances too short or too ambiguous to call keep the joint label rather than a guess. First run downloads the ECAPA model (~80 MB) and a CPU torch wheel.
 
 ```text
-eljeffe0024    Jeff
-akumakel       Kellan (DM)
+playerone      Alex
+dmhandle       Morgan (DM)
 ```
 
 ---

@@ -17,7 +17,7 @@ It lists historian entities in unresolved states, forgotten hostiles, and pendin
 
 ## Step 2 — Find free entities
 
-First identify the active campaign (`state: active` file in `scheduler/campaign/`). When surfacing entities, exclude historian entities tagged `campaign: strahd` unless the active campaign is Strahd or the DM explicitly requests a crossover. Untagged data entities are campaign-agnostic and always eligible.
+First identify the active campaign (`state: active` file in `scheduler/campaign/`). When surfacing entities, exclude historian entities tagged with another campaign's `campaign:` value unless the DM explicitly requests a crossover. Untagged data entities are campaign-agnostic and always eligible.
 
 Run semantic search using the themes of the current session direction (from cliffhanger, mission hook, or chosen thread):
 

@@ -32,7 +32,7 @@ The machine-readable version is [`pc-arc.schema.yaml`](pc-arc.schema.yaml).
 
 ### Canonical Path
 
-`scheduler/arcs/{PC} PC Arc.md` — e.g. `scheduler/arcs/Dip PC Arc.md`. Never the bare PC name,
+`scheduler/arcs/{PC} PC Arc.md` — e.g. `scheduler/arcs/Brin PC Arc.md`. Never the bare PC name,
 which would collide with the PC file's wikilink. Never moves to `historian/`.
 
 ### Valid State Values

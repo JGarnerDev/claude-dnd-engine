@@ -2,6 +2,8 @@
 name: "Curse of Strahd"
 type: campaign
 campaign: strahd
+engine_role: record-only
+away_title: "While you were in Barovia…"
 dm: "Kellan"
 exists: false
 state: on-hiatus

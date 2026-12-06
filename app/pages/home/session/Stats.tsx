@@ -164,10 +164,7 @@ export function statsSlides(
   const prev = s.previousSeason;
   if (prev?.leaderboards.length) {
     out.push(
-      wrap(
-        prev.campaign === "strahd" ? "While you were in Barovia…" : "Last season’s standings",
-        <Boards boards={prev.leaderboards} />,
-      ),
+      wrap(prev.awayTitle ?? "Last season’s standings", <Boards boards={prev.leaderboards} />),
     );
   }
   if (weight !== "heavy" && !s.firstOfSeason) {

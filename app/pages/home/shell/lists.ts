@@ -29,9 +29,9 @@ export interface MapGroup {
 export interface ListsData {
   world: string;
   sessions: SessionRow[]; // newest first, planned on top
-  mysteries: { open: Section[]; answered: Section[] } | null; // null outside homebrew
+  mysteries: { open: Section[]; answered: Section[] } | null; // null outside a `mysteries` campaign
   reputation: Reputation | null; // as of the latest ledgered session
-  maps: MapGroup[]; // [] outside homebrew, or before scripts/fetch-maps.py
+  maps: MapGroup[]; // [] outside a `maps` campaign, or before scripts/fetch-maps.py
 }
 
 // A stand-in campaign (world null) asks for every world.
