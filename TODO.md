@@ -12,7 +12,6 @@ Open work for the engine and the table, one line per item, each linking its note
 - [ ] Give every collaborator who runs the app read access to `JGarnerDev/jeff-ui-project` (Jeff): [`tasks/react-migration/TODO.md`](tasks/react-migration/TODO.md)
 - [ ] Home's Still open reads task entities by world instead of parsing TODO.md (`notes-kit tasks` is in the engine now): [`tasks/home-open-items.md`](tasks/home-open-items.md)
 - [ ] Player site (static timeline and guides, no DM material), live and public; Ben checks his campaign (item 108): [`tasks/player-site.md`](tasks/player-site.md)
-- [ ] Genericize the engine's synced files (campaign names in instructions and code), then `/sync` to the template: [`tasks/template-genericize.md`](tasks/template-genericize.md)
 
 ## Table prep
 
@@ -137,3 +136,4 @@ These were handed to players; they're Jeff's now. Nothing outside is blocked on 
 - **87.** 🤝 **Jeff** (engine) — finish the lived-time timeline: confirm the sync rule, check Aethryn's ruler, label overlap: [notes](tasks/backlog/lived-time-timeline.md)
 - **106.** 🙋 **Jeff** (optional) — put the nation names on the political overlay; `calenmere-political.png` is a local coloured overlay, not an Inkarnate export.
 - **83.** 🙋 **Jeff + the group** — fill the example passages in `meta/prose-style.md`: [notes](tasks/backlog/prose-style-examples.md)
+- **112.** 🤝 **Jeff** (engine) — template genericize leftovers: make the sky model config-driven; genericize example names when touching those files: [notes](tasks/backlog/template-genericize-leftovers.md)
