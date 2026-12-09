@@ -35,6 +35,7 @@ Ordered for the first homebrew session (game night Tuesday 2026-10-06). Top item
 
 Read `scheduler/campaign/_handover.md` first.
 
+- **113.** 🙋 **Ben** — **Session 37 review and recap:** Jeff ingested S37 player-safe; check the DM-side timestamps, update your trackers and run `/recap` (after S36): [notes](tasks/session-37-ben-review.md)
 - **108.** 🙋 **Ben** — **Player site check:** look over The Northward Pilgrimage's timeline on the live, public player site; fix any wrongly tagged event in its frontmatter: [notes](tasks/player-site-ben-review.md)
 - **107.** 🙋 **Ben** — **Session 36 review and recap:** Jeff ingested S36 player-safe; check the DM-side timestamps, update your trackers and run `/recap`: [notes](tasks/session-36-ben-review.md)
 - **71.** 🤝 **Ben + Tyler** — **Shaw's letter and reward:** Tyler's [[Shaw Proudfoot]] bridges Jeff's run into Ben's; the letter's text and reward, the Bane-canon flag and the chain shirt are still open: [notes](tasks/tyler-bridge.md)
