@@ -17,6 +17,7 @@ import { dirname, resolve } from "node:path";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { optimizeDeps, reactCompiler } from "../../react-compiler";
+import { reactNativeWeb } from "../../react-native-web";
 import { campaignData } from "./campaign-data-plugin";
 import { sessionData } from "./session-data-plugin";
 import { playerGuides } from "./player-guide-plugin";
@@ -39,6 +40,7 @@ export default defineConfig({
     campaignHome(repoRoot),
     campaignLists(repoRoot),
   ],
+  ...reactNativeWeb,
   optimizeDeps,
   server: {
     // Fixed port, shared with scripts/run.json: a second copy fails instead of

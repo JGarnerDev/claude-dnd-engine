@@ -6,6 +6,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versioning rules
 
 The version in [`VERSION`](./VERSION) always matches the top entry below.
 
+## [0.135.0] — 2026-12-15
+
+### Changed
+
+- **The player guide runs on React Native.** `/players/<pc>` is rebuilt on jeff-ui-native (installed as `@jgarnerdev/jeff-ui-native@0.10.0` from GitHub Packages) through react-native-web, the engine's first page on the native library. It uses the compact density for a desk and the `auto` form, so the character picker opens as a menu on a desktop and a bottom sheet on a phone. Vite and Vitest load react-native-web through `app/react-native-web.ts`, and React Compiler compiles jeff-ui-native like jeff-ui.
+
 ## [0.134.0] — 2026-12-06
 
 ### Added

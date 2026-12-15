@@ -16,7 +16,7 @@ const pages: Pages = {
   Timeline: (props) => <TimelineView data={data} {...props} />,
   home: () => import("./HomePage.js"),
   run: () => import("./RunPage.js"),
-  players: () => import("./PlayersPage.js"),
+  players: () => import("./GuidePage.js"),
   entity: () => import("./EntityPage.js"),
   sessions: () => import("./SessionsPage.js"),
   mysteries: () => import("./MysteriesPage.js"),
