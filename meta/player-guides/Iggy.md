@@ -349,33 +349,35 @@ guide_confirmed: 35
 ### Currently
 
 - **Where:**
-  - Sinto, a pilgrim town under a wall of blue ice.
-  - At the Deorum Ostium, the Gods' Door.
-  - Morning, outside the infirmary.
+  - Sinto, a pilgrim town under a wall of blue ice, at the Deorum Ostium.
+  - Afternoon, at Beta's Bakery, with a horse-shaped hole in the door.
 - **Just done:**
-  - Sailed north on Captain Hober Mallow's ship.
-  - Drove off a kraken. Sailor Terry died.
-  - Gave Terry a funeral at sea.
-  - Put on the best show Sinto has seen in ages.
+  - Toured Sinto: the infirmary, the knowledge bank, Malingo's, the temples, Jericho's Candles,
+    Preem's greenhouse, the bakery.
+  - Traded your old leather armor and the goblin-legs story to Malingo for a fur coat.
+  - Major Tom spoke English all along. He left with the Unimportant Human as "the Oat Bearers".
 - **Next:**
-  - Visit the knowledge bank (Ebling Miz).
-  - Get cold-weather clothes from Malingo the tailor.
-  - Go north into the Deorum Ostium, to a place called the Buckle.
+  - Malingo delivers the coats to the inn tonight.
+  - Halsby plans to go to Apolline's evening meeting for the bereaved.
+  - Go north into the Deorum Ostium, to the Buckle.
   - Bring Cal's box of letters to the Matron there.
-  - Shaw's half-brother, Cho'Cola, is probably there too.
+  - Ask at the Buckle about Preem's missing seed package. You shook on it.
 - **Sinto's rules:**
-  - People pay with secrets, not money.
-  - Your gold is worthless here.
-  - Lying is a serious crime.
-  - Ebling Miz can tell when you lie.
+  - People pay with secrets, not gold. Your gold is worthless here.
+  - Real money is pearls, then shards, then dust, cut from keening glass.
+  - Lying is a serious crime. Ebling Miz, the owlin librarian, can tell when you lie.
 - **Free stay:**
-  - Free beds, meals and drinks at the Wet Ember and Cockle.
-  - Cal Mooney, the bugbear innkeeper, runs it.
+  - Free beds, meals and drinks at the Wet Ember and Cockle, run by Cal Mooney.
+  - You invited Malingo and Kassoon to your shows there.
 - **You have:**
-  - Le Marchand's notebook: an old map of the tunnels north. Keep it secret.
-  - Shadwell, a goblin thief, marked a shortcut on it.
+  - Le Marchand's journal: a map of the caves north. Keep it secret.
+  - Shadwell marked it: avoid the crevasse route, and "always go right, like the river".
+  - A candle from Jericho: while it burns, you remember your violin. The memory fades when it goes
+    out.
+  - 2 vigor cabbages: eat one in a short rest to roll one extra hit die.
+  - 4 oat cookies from Beta.
   - The ship's rope.
-  - Bosco now knows "Hide".
+  - Bosco knows "Hide".
 - **Your mysteries:**
   - What was the strange note you heard when the sky cracked?
   - Someone in Ashford sent word about you. Who?
@@ -386,6 +388,8 @@ guide_confirmed: 35
   - Cho'Cola heard something digging deep underground. What is it?
   - Why did the Matron stop writing?
   - What's in Shaw's new white letter?
+  - Who is "Skulker", and why hasn't Malingo seen him?
+  - Ebling Miz wants the first name of the one "draped in shadows". Whose?
   - What cracked in the sky and scared off the kraken?
   - What is the green light under the ice?
   - Pel Arno says "the beams of the world" are groaning. What does that mean?
