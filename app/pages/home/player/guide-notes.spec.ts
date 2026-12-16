@@ -19,6 +19,12 @@ const BODY = `
 - **One slot per turn.** A cantrip is still fine.
 - Short rests take an hour.
 
+### Currently
+
+- **Where:**
+  - Sinto.
+  - Morning.
+
 ## Roleplay
 
 ### Shaw
@@ -39,6 +45,7 @@ describe("splitNotes", () => {
       id: "kneel-to-talk",
       lead: "Kneel to talk",
       detail: "never joke about his height.",
+      bullets: [],
       atTable: false,
     });
   });
@@ -47,6 +54,7 @@ describe("splitNotes", () => {
     expect(panels.map((p) => [p.title, p.checklist])).toEqual([
       ["To do", true],
       ["Remember", false],
+      ["Currently", false],
     ]);
   });
 
@@ -55,6 +63,7 @@ describe("splitNotes", () => {
       id: "ask-ben",
       lead: "Ask Ben",
       detail: "does Oathcaller count as a rapier?",
+      bullets: [],
       atTable: true,
     });
     expect(panels[0].notes[0].atTable).toBe(false);
@@ -62,6 +71,14 @@ describe("splitNotes", () => {
 
   it("keeps a bullet with no lead as a lead with no detail", () => {
     expect(panels[1].notes[1]).toMatchObject({ lead: "Short rests take an hour.", detail: "" });
+  });
+
+  it("keeps a note's sub-bullets as its list of facts", () => {
+    expect(panels[2].notes[0]).toMatchObject({
+      lead: "Where",
+      detail: "",
+      bullets: ["Sinto.", "Morning."],
+    });
   });
 
   it("has no panels when the guide has no Notes or Roleplay", () => {

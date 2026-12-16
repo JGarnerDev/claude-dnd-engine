@@ -102,7 +102,12 @@ The rules that trip this PC up, one bullet each.
 Where the PC stands in the campaign now, so the player stays on the mission: where the party is,
 the mission or act, what's next, and the open mysteries that touch the PC, then the party's. Draw
 it from the latest session's player-facing recap slides (`Where you stand`, `Next`, `Mysteries &
-Loose Ends`), never from scheduler plans or DM-only notes.
+Loose Ends`), or its player-safe inbox note before `/recap` runs, never from scheduler plans or
+DM-only notes. Write it as plain facts: a short bold lead per topic (`- **Where:**`, `Just
+done`, `Next`, `You have`, `Your mysteries`, `The party's mysteries`) with nothing after it, then
+indented sub-bullets, one short simple sentence each, one fact or question per line. **Keep it
+current every session:** `/transcript` Phase 5 and `/recap` Phase 6.5
+both rewrite it, so it never lags the latest played session.
 
 ## Roleplay
 

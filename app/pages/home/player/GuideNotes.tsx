@@ -41,7 +41,20 @@ function Panel({
           onCheck={(on) => done.set(n.id, on)}
           tag={n.atTable ? <Badge hue="var(--ui-hue-amber)">at the table</Badge> : undefined}
         >
-          {n.detail ? <InlineMd md={n.detail} /> : undefined}
+          {n.detail || n.bullets.length > 0 ? (
+            <>
+              {n.detail && <InlineMd md={n.detail} />}
+              {n.bullets.length > 0 && (
+                <ul className="pg-bullets">
+                  {n.bullets.map((b, k) => (
+                    <li key={k}>
+                      <InlineMd md={b} />
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </>
+          ) : undefined}
         </NoteItem>
       ))}
     </NotePanel>

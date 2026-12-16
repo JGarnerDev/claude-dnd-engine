@@ -348,19 +348,49 @@ guide_confirmed: 35
 
 ### Currently
 
-- **Where:** Mara's office in Ashford, late afternoon of the third day in town. Act 1, The
-  Hearth at Ashford, goes on.
-- **Just done:** The Stolen Casks. The casks are home and Silas called the loan square.
-- **Next:** settle the deed with Sable (she says the party's share is ten percent too little;
-  nothing is signed yet), then build the Lioness's new wing.
-- **Bane's ledger:** the party has it and hasn't opened it. Who is Harrow Bane?
-- **The reeve from Orrend:** still on the road, coming for a prisoner who's gone. You asked Mara
-  to let Shaw go, and she did. He's carrying a letter north to the Deorum Ostium. What's in it?
-- **Your mysteries:** why did the Lioness's hearth stop during your song? What language were you
-  speaking when you healed Halsby? What did Dip mean, shouting that a flame went inside you the
-  night of the fire? Oathcaller came from Asher.
-- **The party's:** what are the Four (Dip's job for Asher)? Who else listens on the raiders'
-  crystals? Why two suns and a broken moon? Why does Old Tom think you're a prophecy?
+- **Where:**
+  - Sinto, a pilgrim town under a wall of blue ice.
+  - At the Deorum Ostium, the Gods' Door.
+  - Morning, outside the infirmary.
+- **Just done:**
+  - Sailed north on Captain Hober Mallow's ship.
+  - Drove off a kraken. Sailor Terry died.
+  - Gave Terry a funeral at sea.
+  - Put on the best show Sinto has seen in ages.
+- **Next:**
+  - Visit the knowledge bank (Ebling Miz).
+  - Get cold-weather clothes from Malingo the tailor.
+  - Go north into the Deorum Ostium, to a place called the Buckle.
+  - Bring Cal's box of letters to the Matron there.
+  - Shaw's half-brother, Cho'Cola, is probably there too.
+- **Sinto's rules:**
+  - People pay with secrets, not money.
+  - Your gold is worthless here.
+  - Lying is a serious crime.
+  - Ebling Miz can tell when you lie.
+- **Free stay:**
+  - Free beds, meals and drinks at the Wet Ember and Cockle.
+  - Cal Mooney, the bugbear innkeeper, runs it.
+- **You have:**
+  - Le Marchand's notebook: an old map of the tunnels north. Keep it secret.
+  - Shadwell, a goblin thief, marked a shortcut on it.
+  - The ship's rope.
+  - Bosco now knows "Hide".
+- **Your mysteries:**
+  - What was the strange note you heard when the sky cracked?
+  - Someone in Ashford sent word about you. Who?
+  - Why did the Lioness's fire stop during your song?
+  - What language did you speak when you healed Halsby?
+  - Dip said a flame went inside you. What did that mean?
+- **The party's mysteries:**
+  - Cho'Cola heard something digging deep underground. What is it?
+  - Why did the Matron stop writing?
+  - What's in Shaw's new white letter?
+  - What cracked in the sky and scared off the kraken?
+  - What is the green light under the ice?
+  - Pel Arno says "the beams of the world" are groaning. What does that mean?
+  - Who is the scholar in the red hat who said you were coming?
+  - Bane's ledger is still unopened. Who is Harrow Bane?
 
 ## Roleplay
 

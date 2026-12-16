@@ -178,6 +178,11 @@ Report to the DM in plain language:
 - The count of `(??)` items awaiting resolution
 - Anything the contradiction check flagged
 
+Then rewrite `### Currently` in the guide (`meta/player-guides/<PC>.md`) of each PC present,
+from the note's Recap and Cliffhanger, so it never lags a played session: player-safe only (see
+`/recap` Phase 6.5), leaving the `(??)` items out. Don't restamp `guide_confirmed`; `/recap`
+does that.
+
 Then: "Run `/recap` to canonize this — it will pick the note up from `recaps/inbox/` automatically."
 
 ---

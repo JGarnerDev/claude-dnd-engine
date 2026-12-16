@@ -1,5 +1,5 @@
 // The guide's side sections, apart from the tabs (pure). Each `### ` group is one
-// panel of `- **Lead:** detail` bullets.
+// panel of `- **Lead:** detail` bullets, each with optional indented sub-bullets.
 // - `## Notes` (right column): the group titled "To do" is a checklist; a lead ending
 //   "(at the table)" is one to do in session. Other groups are reminders.
 // - `## Roleplay` (left column): one group per character, each a list of hooks.
@@ -17,6 +17,8 @@ export interface Note {
   id: string;
   lead: string;
   detail: string;
+  /** The item's indented sub-bullets, as inline markdown; empty for none. */
+  bullets: string[];
   atTable: boolean;
 }
 
@@ -58,6 +60,7 @@ function panelsOf(
           id: slug(lead),
           lead,
           detail: i.lead === null ? "" : i.detail,
+          bullets: i.bullets,
           atTable: checklist && AT_TABLE.test(raw),
         };
       }),

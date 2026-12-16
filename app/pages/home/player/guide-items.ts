@@ -112,8 +112,11 @@ export function splitMarkers(detail: string): {
 
 /** Split an item's text at its sub-bullets: the lines before them, then each bullet. */
 export function splitBullets(text: string): { detail: string; bullets: string[] } {
-  const [detail, ...bullets] = text.split(SUB_SPLIT);
-  return { detail, bullets };
+  // A lead with nothing after it ("- **Where:**") opens straight on its first sub-bullet,
+  // which the trimmed text then starts with.
+  const bare = text.startsWith(SUB_SPLIT.trimStart());
+  const [detail, ...bullets] = (bare ? "\n" + text : text).split(SUB_SPLIT);
+  return { detail: bare ? "" : detail, bullets };
 }
 
 function slug(s: string): string {

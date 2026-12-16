@@ -1,9 +1,9 @@
 // The guide's side panels (jeff-ui-native NotePanel): in Notes, "To do" is a checklist
 // whose done marks the caller keeps; every other group, and every Roleplay character,
-// is a list of folding reminders in the `hue` given. Each panel's heading folds its
+// is a list of folding reminders in the `hue` given (detail, then sub-bullets as a list). Each panel's heading folds its
 // whole list; `start` says whether it starts open or folded.
 
-import { Badge, hues, NoteItem, NotePanel, Text, useTheme } from "jeff-ui-native";
+import { Badge, Column, hues, List, NoteItem, NotePanel, Text, useTheme } from "jeff-ui-native";
 import type { NotePanelData } from "../player/guide-notes.js";
 import type { StoredSet } from "../player/stored-set.js";
 import { InlineText } from "./InlineText.js";
@@ -44,10 +44,23 @@ function Panel({
           onCheck={(on) => done.set(n.id, on)}
           tag={n.atTable ? <Badge hue={hues.amber}>at the table</Badge> : undefined}
         >
-          {n.detail ? (
-            <Text size="sm">
-              <InlineText md={n.detail} />
-            </Text>
+          {n.detail || n.bullets.length > 0 ? (
+            <Column gap={1}>
+              {!!n.detail && (
+                <Text size="sm">
+                  <InlineText md={n.detail} />
+                </Text>
+              )}
+              {n.bullets.length > 0 && (
+                <List>
+                  {n.bullets.map((b, k) => (
+                    <Text key={k} size="sm">
+                      <InlineText md={b} />
+                    </Text>
+                  ))}
+                </List>
+              )}
+            </Column>
           ) : undefined}
         </NoteItem>
       ))}
