@@ -16,9 +16,16 @@
     },
     "narrate": {
       "command": "uv run scripts/narrate.py"
+    },
+    "audio-cleanup": {
+      "command": "uv run scripts/audio-cleanup.py"
     }
   },
   "guard": [
+    {
+      "pattern": "^uv run \"?\\S*scripts/audio-cleanup\\.py\\b",
+      "use": "node scripts/run.ts job audio-cleanup -- <args>"
+    },
     {
       "pattern": "^(npx |npm exec )?vite( (?!build\\b)|$)",
       "use": "npm --prefix app run app"

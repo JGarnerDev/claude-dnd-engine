@@ -10,6 +10,7 @@ include = ["*.py", "*.pyi"]  # not the Python blocks inside Markdown
 "scripts/transcribe.py" = "py313"
 "scripts/diarize-track.py" = "py313"
 "scripts/diarize-bench.py" = "py313"
+"scripts/audio-cleanup.py" = "py313"
 "scripts/lib/**" = "py313"
 
 [lint]

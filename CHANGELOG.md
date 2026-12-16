@@ -6,6 +6,17 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versioning rules
 
 The version in [`VERSION`](./VERSION) always matches the top entry below.
 
+## [0.137.0] — 2026-12-16
+
+### Added
+
+- `scripts/audio-cleanup.py` (`node scripts/run.ts job audio-cleanup -- [--delete]`): deletes a session's raw audio 3 days after its recap is done, as agreed with the group. It saves each player's reference voiceprints to `recaps/voiceprints/` (gitignored) first. `/recap` runs it at the end
+- `diarize-track.py --refs` reads saved voiceprints for sessions whose audio is gone
+
+### Changed
+
+- README and `recaps/CLAUDE.md`: what is kept from a recording, for how long, and that only transcripts go to Claude
+
 ## [0.136.0] — 2026-12-15
 
 ### Added

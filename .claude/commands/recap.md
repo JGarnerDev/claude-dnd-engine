@@ -259,6 +259,8 @@ played two sessions past the stamp. Skip this phase silently when no guide's PC 
 
 **Clear the inbox first.** If Phase 1 found a notes file in `recaps/inbox/`, delete it now — its content lives in the historian record, and a file left behind makes the next `/session` and `/todo` report this session as still uncanonized. Delete only that one file, and only once Phases 4–6 are written; if the DM stopped the recap early, leave it.
 
+**Clean up old audio.** Run `node scripts/run.ts job audio-cleanup --detach -- --delete` (the group agreed raw audio goes 3 days after its recap; this run deletes only sessions already past that, so tonight's session goes at a later recap). Report what it deleted in one line.
+
 **Check the links.** Run `uv run scripts/validate.py --scope links --quiet`. Report only errors in files this recap wrote or moved (a `[[link]]` broken by a rename, a canonized entity pointing at a name that has no file); errors that were already there are not this run's to fix.
 
 Report what was done:

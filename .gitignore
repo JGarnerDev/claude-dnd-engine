@@ -53,6 +53,9 @@ recaps/audio/**
 # --export-key): hand-tagged ground truth, small and not regenerable. Its clips are.
 !recaps/audio/**/label-key.tsv
 recaps/transcripts/.cache/
+# Players' reference voiceprints (audio-cleanup.py saves them before deleting a
+# session's audio). A voiceprint identifies a person: never committed or shared.
+recaps/voiceprints/
 # Craig download bundles, in case one lands in the repo root before it is unpacked.
 craig-*.zip
 # Downloaded model weights (ECAPA speaker embeddings for diarize-track.py). Fetched on

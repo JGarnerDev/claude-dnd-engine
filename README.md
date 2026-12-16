@@ -181,6 +181,13 @@ node scripts/run.ts job transcribe -- --session 26
 
 Audio is gitignored and stays on your machine; the transcript is committed as the record behind the canon.
 
+**What is kept, and for how long** (agreed with the group, 2026-12-16):
+
+- Raw audio is deleted 3 days after the session's recap is done. `/recap` runs the cleanup when it finishes (`node scripts/run.ts job audio-cleanup -- --delete`; without `--delete` it only lists what is due)
+- Before deleting, the cleanup saves each player's voiceprint from their own track into `recaps/voiceprints/` (gitignored), so a shared mic can still be split later. A voiceprint identifies a person: it is never committed or sent anywhere
+- Kept: the transcript (committed, in this private repo), `speakers.tsv` and the answer keys
+- Transcripts are read by Claude to write the recap notes. Raw audio and voiceprints never go to Claude or any other outside service
+
 First run downloads the Whisper model (~3 GB) and the CUDA runtime wheels. A four-hour five-track session takes roughly 15–25 minutes on a mid-range GPU, and falls back to CPU (much slower) if CUDA isn't available.
 
 Optional: a `speakers.tsv` in the audio folder maps track filenames to real names, so Discord handles don't become speaker labels.

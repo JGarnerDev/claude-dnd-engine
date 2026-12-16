@@ -16,7 +16,7 @@
 # ~20M-parameter model and the work is a few thousand short crops, so CPU finishes in
 # minutes and the CUDA wheel is a ~2.5GB download for no useful gain.
 # consumers: recaps/CLAUDE.md, README.md, .claude/commands/transcript.md, and
-#   scripts/diarize-bench.py (imports its functions) -- update these if
+#   scripts/diarize-bench.py and scripts/audio-cleanup.py (import its functions) -- update these if
 #   usage, flags, or output format change.
 """
 diarize-track.py -- split ONE audio track that carries two or more speakers.
@@ -77,6 +77,11 @@ from lib.common import ROOT, cwrite
 
 AUDIO_DIR = ROOT / "recaps" / "audio"
 OUT_DIR = ROOT / "recaps" / "transcripts"
+# Each player's reference voiceprints, one .npz per Craig handle with one array per
+# session. audio-cleanup.py writes them before it deletes a session's audio, so --refs
+# keeps working after the recordings are gone. Gitignored: a voiceprint identifies a
+# person, so it is kept like a secret and never committed or sent anywhere.
+VOICEPRINT_DIR = ROOT / "recaps" / "voiceprints"
 AUDIO_EXTS = {".aac", ".m4a", ".mp3", ".wav", ".flac", ".ogg", ".opus", ".webm", ".mp4", ".mkv"}
 
 SAMPLE_RATE = 16000
@@ -406,6 +411,63 @@ def speaker_map(folder: Path) -> dict:
     return out
 
 
+def solo_tracks(folder: Path) -> list:
+    """Audio files in a session folder that carry one player, not a shared mic."""
+    labels = speaker_map(folder)
+    out = []
+    for p in sorted(folder.iterdir()):
+        if p.suffix.lower() not in AUDIO_EXTS:
+            continue
+        if "+" in labels.get(p.stem.lower(), ""):
+            continue
+        out.append(p)
+    return out
+
+
+def track_ref_matrix(track: Path, cache: Path, device: str):
+    """One solo track's reference voiceprints (its long lines only), or None with no cache."""
+    jf = cache / (track.stem + ".json")
+    if not jf.exists():
+        return None
+    segs = json.loads(jf.read_text(encoding="utf-8"))["segments"]
+    idx, mat = embed(
+        lambda: decode(track), segs, device, cache_file=cache / (track.stem + ".emb.npz")
+    )
+    keep = [
+        r
+        for r, i in enumerate(idx)
+        if float(segs[i]["end"]) - float(segs[i]["start"]) >= REF_MIN_DUR
+    ]
+    return mat[keep]
+
+
+def voiceprint_file(handle: str) -> Path:
+    return VOICEPRINT_DIR / (handle + ".npz")
+
+
+def load_saved_voiceprints(handle: str) -> dict:
+    """{session slug: matrix} saved for one handle; empty when none."""
+    import numpy as np
+
+    f = voiceprint_file(handle)
+    if not f.exists():
+        return {}
+    with np.load(f) as blob:
+        return {k: blob[k] for k in blob.files}
+
+
+def save_voiceprints(*, handle: str, slug: str, mat) -> Path:
+    """Store one session's reference voiceprints for a handle; replaces that session's entry."""
+    import numpy as np
+
+    saved = load_saved_voiceprints(handle)
+    saved[slug] = mat
+    VOICEPRINT_DIR.mkdir(parents=True, exist_ok=True)
+    f = voiceprint_file(handle)
+    np.savez(f, **saved)
+    return f
+
+
 def ref_embeddings(handles: list, sessions: list, device: str) -> dict:
     """{handle: L2-normalised voiceprints} from each player's solo tracks in `sessions`.
 
@@ -413,7 +475,8 @@ def ref_embeddings(handles: list, sessions: list, device: str) -> dict:
     the voices on a shared track have usually been recorded alone before. A track whose
     speakers.tsv label names two people (a shared mic) is skipped -- it is not solo.
     Embeddings land in the same per-track cache diarize-track.py uses, so each solo
-    track is embedded once, ever.
+    track is embedded once, ever. A session whose audio was deleted (audio-cleanup.py)
+    is read from the saved voiceprints in VOICEPRINT_DIR instead.
     """
     import numpy as np
 
@@ -422,35 +485,30 @@ def ref_embeddings(handles: list, sessions: list, device: str) -> dict:
         slug = session_slug(sess)
         folder = AUDIO_DIR / slug
         cache = OUT_DIR / ".cache" / slug
-        if not folder.is_dir():
-            cwrite("  refs    : no audio for " + slug + ", skipped", "yellow")
-            continue
-        labels = speaker_map(folder)
-        for p in sorted(folder.iterdir()):
-            if p.suffix.lower() not in AUDIO_EXTS or handle_of(p.stem) not in out:
+        from_audio = set()
+        if folder.is_dir():
+            for p in solo_tracks(folder):
+                h = handle_of(p.stem)
+                if h not in out:
+                    continue
+                mat = track_ref_matrix(p, cache, device)
+                if mat is None:
+                    cwrite(
+                        "  refs    : " + slug + "/" + p.stem + " has no transcript cache, skipped",
+                        "yellow",
+                    )
+                    continue
+                out[h].append(mat)
+                from_audio.add(h)
+        for h in out:
+            if h in from_audio:
                 continue
-            if "+" in labels.get(p.stem.lower(), ""):
-                cwrite(
-                    "  refs    : " + slug + "/" + p.stem + " is a shared mic, skipped", "darkgray"
-                )
-                continue
-            jf = cache / (p.stem + ".json")
-            if not jf.exists():
-                cwrite(
-                    "  refs    : " + slug + "/" + p.stem + " has no transcript cache, skipped",
-                    "yellow",
-                )
-                continue
-            segs = json.loads(jf.read_text(encoding="utf-8"))["segments"]
-            idx, mat = embed(
-                lambda p=p: decode(p), segs, device, cache_file=cache / (p.stem + ".emb.npz")
-            )
-            keep = [
-                r
-                for r, i in enumerate(idx)
-                if float(segs[i]["end"]) - float(segs[i]["start"]) >= REF_MIN_DUR
-            ]
-            out[handle_of(p.stem)].append(mat[keep])
+            saved = load_saved_voiceprints(h).get(slug)
+            if saved is not None:
+                cwrite("  refs    : " + slug + "/" + h + " from saved voiceprints", "darkgray")
+                out[h].append(saved)
+        if not from_audio and not folder.is_dir():
+            cwrite("  refs    : no audio for " + slug + ", saved voiceprints only", "darkgray")
     return {h: np.concatenate(v) for h, v in out.items() if v}
 
 

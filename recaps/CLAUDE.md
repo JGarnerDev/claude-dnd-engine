@@ -7,6 +7,9 @@ Domain rules for session recordings, transcripts and the recap inbox. Auto-loade
 - `recaps/audio/` — recordings, gitignored, kept on the DM's machine. Either a folder of per-speaker tracks (`recaps/audio/session-26/`, Craig-style multi-track) or a single mixed file
 - `recaps/transcripts/` — machine transcripts, speaker-labeled, committed as the record of what was said. Per-track decode cache in `recaps/transcripts/.cache/<session>/`
 - `recaps/inbox/` — raw session notes awaiting `/recap`, from the DM or from `/transcript`
+- `recaps/voiceprints/` — each player's reference voiceprints (`<handle>.npz`, one array per session), saved before that session's audio is deleted. Gitignored; never committed, read aloud, published or sent to any outside service
+
+**Retention (agreed with the group, 2026-12-16):** raw audio is deleted 3 days after its recap is done; `/recap` runs `node scripts/run.ts job audio-cleanup -- --delete` at the end. Transcripts may be read by Claude; raw audio and voiceprints never go to an outside service. A session with a solo track that has no transcript cache keeps its audio until it is transcribed.
 
 ## Pipeline
 
@@ -20,6 +23,7 @@ Scripts:
 
 - `node scripts/run.ts job transcribe -- [--session <n>] [--list] [--force]` — speaker-labeled transcript. Multi-track needs no diarization; decoding is biased toward canon names
 - `node scripts/run.ts job diarize -- --session <n> --track <stem> --speakers "A,B" [--refs "<n>,<n>"] [--export-key <N>] [--dry-run]` — split one track that carries two or more speakers. Embeds each cached utterance with ECAPA-TDNN. With `--refs`, matches each line to voiceprints from those sessions' solo tracks. Without it, clusters by voice and names clusters from DM turn-anchors and class vocabulary
+- `node scripts/run.ts job audio-cleanup -- [--delete] [--keep-days 3]` — lists the sessions whose recap was done at least 3 days ago (the day comes from git); `--delete` saves each solo track's voiceprints, then deletes the audio, Craig's `raw.dat` and the `label-key/` clips. Keeps `speakers.tsv`, `label-key.tsv`, `info.txt`. Embeds on the CPU, a few minutes per uncached track
 - `uv run scripts/diarize-bench.py --session <n> --tracks "<stem>,<stem>" [--method cluster|refs] [--ref-sessions "<n>,<n>"]` — scores a split method on a fake shared mic, built by mixing solo tracks, so every line has a known speaker. Use it before changing any split setting
 
 **A transcript is a source, not canon.** It mishears proper nouns, drops quiet speakers, and cannot tell a joke from a plan. Everything derived from one carries confidence marks (`(?)`, `(??)`) into the inbox note, and the DM resolves them during `/recap`. Never canonize straight from a transcript.
@@ -40,6 +44,8 @@ One track normally means one speaker, which is why the pipeline needs no diariza
 **Prefer `--refs`** whenever every speaker on the track had their own track in an earlier session. It names the sessions to take voiceprints from (`--refs "26,28,29"`), and it finds each player's Craig handle from those sessions' `speakers.tsv`. On the bench it cut confident-wrong labels from 9% to 1% (session 29 mix) and from 72% to 0.2% (session 28 mix). It avoids clustering's worst failure, where the voices separate cleanly but the clusters get the wrong names. Short lines are estimated from their own short crop plus the confident lines around them, and are scored as estimates, never as measured.
 
 **Answer key.** A real shared track has no ground truth, and the bench runs optimistic because each voice in the mix keeps its own mic. `--export-key 40` cuts 40 clips (half under a second) into the session's `label-key/` folder, with a blank `label-key.tsv`. The DM tags the `who` column by ear (first initial, `?` or `x`), and every later run prints its score against those tags. The key is committed; the clips are not.
+
+`--refs` reads a session's saved voiceprints once its audio is gone, so old sessions still work as references. `diarize-bench.py` needs the solo audio itself, so it only works on sessions not yet cleaned up.
 
 Until a split has scored well on a real key, treat `--refs` labels like any other split: strong but not certain.
 
