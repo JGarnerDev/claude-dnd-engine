@@ -6,6 +6,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versioning rules
 
 The version in [`VERSION`](./VERSION) always matches the top entry below.
 
+## [0.136.0] — 2026-12-15
+
+### Added
+
+- **Player guide notes take sub-bullets.** A note in a guide's `## Notes` can be a bare bold lead (`- **Where:**`) with indented one-line facts under it; `/players/<pc>` shows them as a list inside the folding note.
+- **`### Currently` stays current.** `/transcript` Phase 5 now rewrites each present PC's `### Currently` from the session note (player-safe, `(??)` items left out, no restamp), alongside `/recap` Phase 6.5. The guide template asks for plain short facts under topic leads.
+
 ## [0.135.0] — 2026-12-15
 
 ### Changed
