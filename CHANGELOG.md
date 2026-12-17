@@ -6,6 +6,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versioning rules
 
 The version in [`VERSION`](./VERSION) always matches the top entry below.
 
+## [0.137.1] — 2026-12-17
+
+### Fixed
+
+- The DM pages build again: react-native-svg 15.16's Android touch-sound module asked react-native-web for `TurboModuleRegistry`, which it lacks, so `vite build` failed. A no-op web stand-in (`app/stubs/svg-sound-module.ts`) takes its place
+
 ## [0.137.0] — 2026-12-16
 
 ### Added

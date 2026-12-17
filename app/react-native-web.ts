@@ -4,6 +4,8 @@
 // (react-native-svg ships its web build that way). Shared by every Vite config
 // and Vitest, so pages and their specs run the same code.
 
+import { fileURLToPath } from "node:url";
+
 const WEB_EXTENSIONS = [".web.tsx", ".web.ts", ".web.jsx", ".web.js"];
 const EXTENSIONS = [".mjs", ".js", ".mts", ".ts", ".jsx", ".tsx", ".json"];
 
@@ -16,6 +18,12 @@ export const reactNativeWeb = {
       {
         find: /^@react-native\/assets-registry\/registry$/,
         replacement: "react-native-web/dist/modules/AssetRegistry",
+      },
+      // react-native-svg 15.16's Android touch-sound module needs TurboModuleRegistry,
+      // which react-native-web lacks; the web never plays it, so a no-op stands in.
+      {
+        find: /^\.\.\/fabric\/NativeSvgSoundModule(\.js)?$/,
+        replacement: fileURLToPath(new URL("./stubs/svg-sound-module.ts", import.meta.url)),
       },
     ],
     extensions: [...WEB_EXTENSIONS, ...EXTENSIONS],
