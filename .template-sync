@@ -12,6 +12,7 @@
 #   data/factions/*, data/locations/*, data/routes/*, data/lore/*, data/characters/*
 #   data/items/magic/*               — may contain campaign-specific items
 #   data/world-events-pool.md        — campaign event pool
+#   data/cultures/*, data/creatures/*, data/rumors/*, data/events/* — this world's own (decided 2026-12-17: left out)
 #   historian/*, scheduler/*, maps/* (except the maps CLAUDE.md files and the structural scaffolds below:
 #     maps/map-request-template.md, maps/world/index-template.md, maps/world/city-registry-template.md)
 #   maps/world/index.md, maps/world/city-registry.md — built per campaign from the *-template.md skeletons
