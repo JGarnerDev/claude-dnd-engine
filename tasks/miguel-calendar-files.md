@@ -3,7 +3,8 @@ type: task
 summary: "Optionally ask Miguel for his two calendar files"
 status: open
 next_by: jeff
-updated: 2026-12-05
+ask: 'Ask Miguel for his two calendar files, or drop it, since nothing waits on them?'
+updated: 2026-12-19
 ---
 
 # Optionally ask Miguel for his two calendar files

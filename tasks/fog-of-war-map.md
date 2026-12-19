@@ -3,7 +3,8 @@ type: task
 summary: "Roll20 region map with fog of war, revealed as the party travels"
 status: open
 next_by: jeff
-updated: 2026-12-05
+ask: 'Still want a fog-of-war region map in Roll20, revealed as the party travels, or drop it?'
+updated: 2026-12-19
 ---
 
 # Roll20 region map with fog of war, revealed as the party travels

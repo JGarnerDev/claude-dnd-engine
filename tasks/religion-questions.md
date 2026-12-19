@@ -3,7 +3,8 @@ type: task
 summary: "Answer the religion questions (19 open, 5 required); the religion lore doc waits on them"
 status: open
 next_by: jeff
-updated: 2026-12-05
+ask: 'Ready to answer the religion questions (five are required), or park them in the backlog?'
+updated: 2026-12-19
 ---
 
 # Answer the religion questions (19 open, 5 required); the religion lore doc waits on them

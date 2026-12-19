@@ -3,7 +3,8 @@ type: task
 summary: "Build the Golden Lioness battlemap in Roll20, interior plus the exterior yard"
 status: open
 next_by: jeff
-updated: 2026-12-05
+ask: 'Still building the Golden Lioness battlemap in Roll20, or drop it?'
+updated: 2026-12-19
 ---
 
 # Build the Golden Lioness battlemap in Roll20, interior plus the exterior yard

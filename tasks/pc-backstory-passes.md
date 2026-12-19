@@ -3,7 +3,8 @@ type: task
 summary: "Finish the PC backstory passes; only Halsby's appearance is left"
 status: active
 next_by: jeff
-updated: 2026-12-05
+ask: 'Got Halsby''s appearance from his player yet?'
+updated: 2026-12-19
 ---
 
 # PC backstory passes nearly done; only Halsby's appearance is left

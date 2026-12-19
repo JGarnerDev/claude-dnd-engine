@@ -3,8 +3,9 @@ type: task
 summary: "Player site (static timeline and guides, no DM material), live and public; open: Ben's check and when it rebuilds"
 status: waiting
 next_by: jeff
+ask: 'Should the player site rebuild after every recap, or only when you ask?'
 blocked_by: ["player-site-ben-review"]
-updated: 2026-12-05
+updated: 2026-12-19
 ---
 
 # Player site

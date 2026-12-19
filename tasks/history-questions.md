@@ -3,7 +3,8 @@ type: task
 summary: "Answer the rest of the history questions (22 open, 5 required); data/lore/history.md waits on them"
 status: open
 next_by: jeff
-updated: 2026-12-05
+ask: 'Ready to answer the world history questions (five are required), or park them in the backlog?'
+updated: 2026-12-19
 ---
 
 # Answer the rest of the history questions (22 open, 5 required); data/lore/history.md waits on them

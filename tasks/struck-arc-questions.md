@@ -3,7 +3,8 @@ type: task
 summary: "Answer the Struck Side / Arc Side questions (12 open, 6 required)"
 status: open
 next_by: jeff
-updated: 2026-12-05
+ask: 'Ready to answer the Struck Side and Arc Side questions (six are required), or park them?'
+updated: 2026-12-19
 ---
 
 # Answer the Struck Side / Arc Side questions (12 open, 6 required)

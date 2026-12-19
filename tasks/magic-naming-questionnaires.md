@@ -3,7 +3,8 @@ type: task
 summary: "Create the world magic and world naming question sets; naming-status.py errors until the naming set exists"
 status: open
 next_by: jeff
-updated: 2026-12-05
+ask: 'Want me to write the world magic and naming question sets for you to answer?'
+updated: 2026-12-19
 ---
 
 # Create the world magic and world naming question sets; naming-status.py errors until the naming set exists

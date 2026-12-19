@@ -3,7 +3,8 @@ type: task
 summary: "Answer the Whatwill timeline dating (14 open) and two calendar side questions"
 status: open
 next_by: jeff
-updated: 2026-12-05
+ask: 'Ready to date the Whatwill timeline questions, or park them in the backlog?'
+updated: 2026-12-19
 ---
 
 # Answer the Whatwill timeline dating (14 open) and two calendar side questions

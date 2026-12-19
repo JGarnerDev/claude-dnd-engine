@@ -3,7 +3,8 @@ type: task
 summary: "Give every collaborator who runs the app read access to JGarnerDev/jeff-ui-project"
 status: open
 next_by: jeff
-updated: 2026-12-05
+ask: 'Have you given each engine collaborator read access to the jeff-ui repo on GitHub?'
+updated: 2026-12-19
 ---
 
 # React migration

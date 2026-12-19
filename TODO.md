@@ -81,7 +81,6 @@ The entity spine and the act document are both in the engine. What remains is th
 
 ### New from the branch-merge pass (2026-10-01)
 
-- **54.** 🤝 **Jeff** — **Delete resolved branches:** delete the resolved branches; outward-facing, so it waits on Jeff's word: [notes](tasks/delete-resolved-branches.md)
 - **56.** 🤖 **Claude** — **Backfill historian dayparts:** backfill `daypart` + `order` on 23 historian events; Claude proposes a confirm-list: [notes](tasks/backfill-daypart.md)
 - **63.** ⚪ **anyone** (FYI) — **Naming hazards:** Sah and Shar are different gods one letter apart; Halsby's `source_session` forms no graph edge: [notes](tasks/naming-hazards.md)
 - **65.** ⚪ **anyone** (FYI) — **Session-state act list:** `session-state.py` lists acts from both campaigns; fix before the act count grows: [notes](tasks/session-state-acts.md)

@@ -3,8 +3,9 @@ type: task
 summary: "Put the base-building proposition on a readable card so Sable's offer lands concrete"
 status: waiting
 next_by: jeff
+ask: 'Want me to draft Sable''s base-building card now, or wait until Redwater resumes?'
 waits_on: ["Redwater resuming"]
-updated: 2026-12-05
+updated: 2026-12-19
 ---
 
 # Put the base-building proposition on a readable card so Sable's offer lands concrete

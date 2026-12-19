@@ -3,7 +3,8 @@ type: task
 summary: "Build the two Inkarnate overviews: Ashford town and Silas's road sketch"
 status: open
 next_by: jeff
-updated: 2026-12-05
+ask: 'Still building the Ashford town and Silas road maps in Inkarnate, or drop them?'
+updated: 2026-12-19
 ---
 
 # Build the two Inkarnate overviews: Ashford town and Silas's road sketch

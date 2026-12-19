@@ -3,8 +3,9 @@ type: task
 summary: "Stake terms card for the party, handed out at Sable's bigger-share talk"
 status: waiting
 next_by: jeff
+ask: 'Want me to draft the party''s stake terms card now, or wait until Redwater resumes?'
 waits_on: ["Redwater resuming"]
-updated: 2026-12-05
+updated: 2026-12-19
 ---
 
 # Stake terms card for the party, handed out at Sable's bigger-share talk

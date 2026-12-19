@@ -3,7 +3,8 @@ type: task
 summary: "Tell the collaborators about the frontmatter link-quoting rule"
 status: open
 next_by: jeff
-updated: 2026-12-05
+ask: 'Sent the collaborators the note that frontmatter links need quotes, or want me to draft it?'
+updated: 2026-12-19
 ---
 
 # TODO: schema migration

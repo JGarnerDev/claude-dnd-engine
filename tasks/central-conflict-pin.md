@@ -3,8 +3,9 @@ type: task
 summary: "Reconcile the campaign's central_conflict (Whatwill) with Act 1's Cael-Marlow feud, after the group talks"
 status: waiting
 next_by: jeff
+ask: 'Has the group settled whether Redwater''s big conflict is Whatwill or the Cael–Marlow feud?'
 waits_on: ["Redwater resuming", "the group talking it over"]
-updated: 2026-12-05
+updated: 2026-12-19
 ---
 
 # PINNED: reconcile the campaign's central_conflict (Whatwill) with Act 1's Cael–Marlow feud; don't edit it before the group talks

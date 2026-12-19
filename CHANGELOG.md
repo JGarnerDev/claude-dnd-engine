@@ -6,6 +6,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versioning rules
 
 The version in [`VERSION`](./VERSION) always matches the top entry below.
 
+## [0.137.2] — 2026-12-19
+
+### Changed
+
+- notes-kit pinned at `v0.7.0`: a task note waiting on Jeff (`next_by: jeff`) now carries `ask`, one plain question, and the check refuses one without it. Open notes waiting on Jeff got their question.
+- Resolved remote branches deleted; their task note removed.
+
 ## [0.137.1] — 2026-12-17
 
 ### Fixed

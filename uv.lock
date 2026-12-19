@@ -296,7 +296,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "chromadb" },
-    { name = "notes-kit", git = "https://github.com/JGarnerDev/notes-kit?tag=v0.6.2" },
+    { name = "notes-kit", git = "https://github.com/JGarnerDev/notes-kit?tag=v0.7.0" },
     { name = "pillow" },
     { name = "pyyaml", specifier = ">=6.0.3" },
 ]
@@ -726,8 +726,8 @@ wheels = [
 
 [[package]]
 name = "notes-kit"
-version = "0.6.2"
-source = { git = "https://github.com/JGarnerDev/notes-kit?tag=v0.6.2#e005421993e3944ab3dfd5aa7f7bf19e400780ef" }
+version = "0.7.0"
+source = { git = "https://github.com/JGarnerDev/notes-kit?tag=v0.7.0#c30f0de4e2f450763e278e6f391f212e296fc594" }
 dependencies = [
     { name = "jsonschema" },
     { name = "pyyaml" },

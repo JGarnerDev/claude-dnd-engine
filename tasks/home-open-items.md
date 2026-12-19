@@ -3,7 +3,8 @@ type: task
 summary: "Make the home's Still open card read Do soon items as task entities, not parsed TODO.md lines"
 status: open
 next_by: jeff
-updated: 2026-12-05
+ask: 'Should the campaign home''s open items become task files, so each world shows only its own?'
+updated: 2026-12-19
 ---
 
 # Still open from task entities
