@@ -33,7 +33,7 @@
     "vitest": "^4.1.10"
   },
   "dependencies": {
-    "jeff-ui": "npm:@jgarnerdev/jeff-ui@3.2.0",
+    "jeff-ui": "npm:@jgarnerdev/jeff-ui@3.13.0",
     "jeff-ui-native": "npm:@jgarnerdev/jeff-ui-native@0.10.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

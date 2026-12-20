@@ -77,28 +77,7 @@
   overflow-wrap: anywhere;
 }
 
-/* Plays: tap targets that open their text inside the card. */
-.pg-tiles {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--ui-space-2);
-}
-.pg-tile {
-  min-height: var(--ui-tap);
-  padding: var(--ui-space-1) var(--ui-space-3);
-  border: 1px solid var(--ui-border);
-  border-radius: var(--ui-radius);
-  background: var(--ui-surface-hi);
-  color: var(--ui-text);
-  font: inherit;
-  font-size: var(--ui-font-size-sm);
-  text-align: left;
-  cursor: pointer;
-}
-/* The concentration mark: a small pill after a tile's label, or before the open text. */
-.pg-mark-tile {
-  margin-inline-start: var(--ui-space-1);
-}
+/* The spell marks before the open text. */
 .pg-mark-open {
   margin-inline-end: var(--ui-space-2);
 }
@@ -118,8 +97,7 @@
   padding-inline-start: var(--ui-space-4);
 }
 /* A card's spells: a Spells divider, then one indented sublist per level. */
-.pg-tiles + .pg-spells,
-.pg-open + .pg-spells {
+.pg-tiles + .pg-spells {
   margin-top: var(--ui-space-3);
 }
 .pg-level {
@@ -154,29 +132,6 @@
   flex: 1;
   border-top: 1px solid var(--ui-border);
 }
-.pg-tile:hover,
-.pg-tile:focus-visible {
-  border-color: var(--ui-accent);
-}
-.pg-tile-big {
-  flex: 1 1 45%;
-  font-size: var(--ui-font-size-md);
-  font-weight: var(--ui-weight-bold);
-}
-.pg-tile-on {
-  border-color: var(--ui-accent);
-  background: color-mix(in srgb, var(--ui-accent) 18%, var(--ui-surface-hi));
-}
-.pg-tile-fav {
-  border-color: var(--ui-hue-amber);
-  box-shadow: inset 0 0 0 1px var(--ui-hue-amber);
-}
-.pg-open-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--ui-space-2);
-}
 .pg-fav-toggle {
   min-height: var(--ui-tap);
   padding: 0 var(--ui-space-2);
@@ -196,14 +151,6 @@
 .pg-fav-toggle-on {
   border-color: var(--ui-hue-amber);
   color: var(--ui-text);
-}
-.pg-open {
-  margin-top: var(--ui-space-2);
-  padding: var(--ui-space-2) var(--ui-space-3);
-  border-left: 3px solid var(--ui-accent);
-  border-radius: var(--ui-radius-sm);
-  background: var(--ui-surface-hi);
-  overflow-wrap: anywhere;
 }
 .pg-open-item {
   margin: var(--ui-space-1) 0 0;

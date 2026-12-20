@@ -10,7 +10,7 @@
 // the tip (when to use it) each get a line of their own. An item's indented sub-bullets
 // show as a list under its detail.
 
-import { Badge, Card } from "jeff-ui";
+import { Badge, Card, TapPanel, TapTiles } from "jeff-ui";
 import { InlineMd } from "../session/MarkdownView.js";
 import type { StoredSet } from "./stored-set.js";
 import {
@@ -61,10 +61,7 @@ function SpellMarks({ item, short }: { item: GuideItem; short: boolean }) {
         </span>
       )}
       {item.concentration && (
-        <span
-          className={`pg-mark ${short ? "pg-mark-tile" : "pg-mark-open"}`}
-          title="Needs concentration"
-        >
+        <span className={short ? "pg-mark" : "pg-mark pg-mark-open"} title="Needs concentration">
           <Badge hue={CONCENTRATION_HUE} size={short ? "sm" : "md"}>
             {short ? "C" : "concentration"}
           </Badge>
@@ -97,11 +94,10 @@ function FavToggle({ favKey, favs }: { favKey: string; favs: StoredSet }) {
 
 function OpenText({ opened, favs }: { opened: Opened; favs: StoredSet }) {
   return (
-    <div className="pg-open">
-      <div className="pg-open-head">
-        <p className="pg-crumb">{opened.crumb}</p>
-        {opened.favKey && <FavToggle favKey={opened.favKey} favs={favs} />}
-      </div>
+    <TapPanel
+      crumb={opened.crumb}
+      action={opened.favKey ? <FavToggle favKey={opened.favKey} favs={favs} /> : undefined}
+    >
       {opened.items.map((i) => (
         <div key={i.id} className="pg-open-item">
           <p>
@@ -132,7 +128,7 @@ function OpenText({ opened, favs }: { opened: Opened; favs: StoredSet }) {
           )}
         </div>
       ))}
-    </div>
+    </TapPanel>
   );
 }
 
@@ -143,28 +139,25 @@ function Tiles({
   onTap,
   favs,
 }: { tiles: Tile[]; big?: boolean } & OpenProps) {
-  const mine = tiles.find((t) => t.key === open?.key);
+  const byKey = new Map(tiles.map((t) => [t.key, t]));
   return (
-    <>
-      <div className="pg-tiles">
-        {tiles.map((t) => {
-          const on = t.key === open?.key;
-          return (
-            <button
-              key={t.key}
-              type="button"
-              className={`pg-tile${big ? " pg-tile-big" : ""}${on ? " pg-tile-on" : ""}${t.fav ? " pg-tile-fav" : ""}`}
-              aria-expanded={on}
-              onClick={() => onTap(t.opens)}
-            >
-              {t.label}
-              {t.spell && <SpellMarks item={t.spell} short />}
-            </button>
-          );
-        })}
-      </div>
-      {mine && open && <OpenText opened={open} favs={favs} />}
-    </>
+    <TapTiles
+      className="pg-tiles"
+      big={big}
+      openKey={open?.key ?? null}
+      onTap={(key) => {
+        const t = byKey.get(key);
+        if (t) onTap(t.opens);
+      }}
+      tiles={tiles.map((t) => ({
+        key: t.key,
+        label: t.label,
+        marks: t.spell?.concentration ? <SpellMarks item={t.spell} short /> : undefined,
+        starred: t.fav,
+      }))}
+    >
+      {open && <OpenText opened={open} favs={favs} />}
+    </TapTiles>
   );
 }
 

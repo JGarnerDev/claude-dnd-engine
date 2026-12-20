@@ -6,6 +6,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versioning rules
 
 The version in [`VERSION`](./VERSION) always matches the top entry below.
 
+## [0.137.3] — 2026-12-20
+
+### Changed
+
+- The player guide's tap tiles and their open text come from jeff-ui (`TapTiles`, `TapPanel`, pinned at `3.13.0`); the app's own tile styles are gone. Same look and behaviour.
+
 ## [0.137.2] — 2026-12-19
 
 ### Changed

@@ -227,7 +227,7 @@ describe("PlayerGuide", () => {
     const { container } = render(<PlayerGuide files={[guide("Iggy", 5, 5)]} />);
     const levels = [...container.querySelectorAll(".pg-level")].map((l) => [
       l.querySelector(".pg-level-title")?.textContent,
-      [...l.querySelectorAll(".pg-tile")].map((t) => t.textContent),
+      [...l.querySelectorAll(".ui-tap-tile")].map((t) => t.textContent),
     ]);
     expect(levels).toEqual([
       ["Cantrips", ["Vicious Mockery"]],
@@ -246,14 +246,14 @@ describe("PlayerGuide", () => {
       "true",
     );
     const firstRun = () =>
-      [...container.querySelectorAll(".pg-level")][1].querySelectorAll(".pg-tile");
+      [...container.querySelectorAll(".pg-level")][1].querySelectorAll(".ui-tap-tile");
     expect([...firstRun()].map((t) => t.textContent)).toEqual(["BlessC", "Command"]);
-    expect(firstRun()[0].classList.contains("pg-tile-fav")).toBe(true);
-    expect(firstRun()[1].classList.contains("pg-tile-fav")).toBe(false);
+    expect(firstRun()[0].classList.contains("ui-tap-tile-starred")).toBe(true);
+    expect(firstRun()[1].classList.contains("ui-tap-tile-starred")).toBe(false);
     expect(JSON.parse(localStorage.getItem("player-guide/Iggy/favs") ?? "[]")).toHaveLength(1);
     cleanup();
     render(<PlayerGuide files={[guide("Iggy", 5, 5)]} />);
-    expect(document.querySelector(".pg-tile-fav")?.textContent).toBe("BlessC");
+    expect(document.querySelector(".ui-tap-tile-starred")?.textContent).toBe("BlessC");
   });
 
   it("shows one tile per enemy type when groups share their leads", () => {
