@@ -20,7 +20,9 @@ export function workerText(files: readonly BuiltFile[], worker: string): string 
   const hash = createHash("sha256").update(worker);
   for (const f of sorted) hash.update(f.name).update(f.content);
   const version = hash.digest("hex").slice(0, 12);
-  const names = sorted.map((f) => `./${f.name}`);
+  // The page is saved as "./": Cloudflare redirects /index.html to /, and a browser
+  // refuses a saved redirect as the answer to opening a page.
+  const names = sorted.map((f) => (f.name === "index.html" ? "./" : `./${f.name}`));
   return `const VERSION = "${version}";\nconst FILES = ${JSON.stringify(names)};\n${worker}`;
 }
 

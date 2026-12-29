@@ -8,8 +8,8 @@ const files = [
 const version = (text: string) => /VERSION = "(\w+)"/.exec(text)?.[1];
 
 describe("workerText", () => {
-  it("lists every built file, relative to the worker", () => {
-    expect(workerText(files, "code")).toContain('FILES = ["./assets/a.js","./index.html"];\ncode');
+  it("lists every built file relative to the worker, the page as its folder", () => {
+    expect(workerText(files, "code")).toContain('FILES = ["./assets/a.js","./"];\ncode');
   });
 
   it("changes version when a file's content changes, not when the order does", () => {

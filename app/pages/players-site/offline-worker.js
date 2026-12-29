@@ -36,7 +36,7 @@ async function page(request) {
   } catch {
     /* no signal, or too slow */
   }
-  const saved = await caches.open(CACHE).then((c) => c.match("./index.html"));
+  const saved = await caches.open(CACHE).then((c) => c.match("./"));
   return saved ?? fetch(request);
 }
 

@@ -6,6 +6,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versioning rules
 
 The version in [`VERSION`](./VERSION) always matches the top entry below.
 
+## [0.138.1] — 2026-12-29
+
+### Fixed
+
+- The player site opens without signal on Cloudflare too. It saved the page as `/index.html`, which Cloudflare redirects, and a browser refuses a saved redirect; it now saves it as `/`.
+
 ## [0.138.0] — 2026-12-29
 
 ### Added
