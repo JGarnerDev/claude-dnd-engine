@@ -10,7 +10,8 @@
 // The DM-only plugins (session-data, entity-index, campaign-home) are not
 // registered, so a page that imported their modules would fail to build rather
 // than ship them. The site routes by hash (/#/redwater/timeline), so it works
-// from any static host, GitHub Pages included, under any base path.
+// from any static host, GitHub Pages included, under any base path. The offline
+// plugin adds a service worker, so the site opens without signal after one visit.
 
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
@@ -19,6 +20,7 @@ import react from "@vitejs/plugin-react";
 import { reactCompiler } from "../../react-compiler";
 import { campaignData } from "../home/campaign-data-plugin";
 import { playerGuides } from "../home/player-guide-plugin";
+import { offline } from "./offline-plugin";
 
 const here = dirname(fileURLToPath(import.meta.url)); // app/pages/players-site
 const repoRoot = resolve(here, "..", "..", "..");
@@ -31,6 +33,7 @@ export default defineConfig({
     reactCompiler(),
     campaignData(repoRoot, { view: "players" }),
     playerGuides(repoRoot),
+    offline(),
   ],
   build: {
     outDir: resolve(here, "..", "..", "dist", "player-site"),

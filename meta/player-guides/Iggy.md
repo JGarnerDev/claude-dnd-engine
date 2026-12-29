@@ -9,6 +9,185 @@ class: "Bard 3 (College of Valor) / Paladin 2"
 guide_confirmed: 35
 ---
 
+```json play
+{
+  "hp": 40,
+  "initiative": 2,
+  "hitDice": [
+    { "die": 8, "count": 3 },
+    { "die": 10, "count": 2 }
+  ],
+  "slots": [4, 3],
+  "pools": [
+    { "id": "inspiration", "name": "Bardic Inspiration (d6)", "max": 4, "rest": "long" },
+    { "id": "lay-on-hands", "name": "Lay on Hands", "max": 10, "rest": "long" },
+    { "id": "lucky", "name": "Lucky", "max": 3, "rest": "long", "reroll": true },
+    { "id": "free-smite", "name": "Free Divine Smite", "max": 1, "rest": "long" },
+    { "id": "healing-hands", "name": "Healing Hands", "max": 1, "rest": "long" },
+    { "id": "revelation", "name": "Celestial Revelation", "max": 1, "rest": "long" },
+    { "id": "shazzam", "name": "Shazzam", "max": 1, "rest": "long" },
+    { "id": "call", "name": "Oathcaller's call", "max": 1, "rest": "short" }
+  ],
+  "plays": [
+    {
+      "lead": "Attack",
+      "name": "Oathcaller",
+      "part": "action",
+      "attack": { "bonus": 6, "melee": true },
+      "roll": { "count": 1, "die": 8, "mod": 3, "kind": "damage", "type": "piercing" },
+      "onHit": "Vex: advantage on your next attack against it, before the end of your next turn."
+    },
+    {
+      "lead": "Attack",
+      "name": "Heavy crossbow",
+      "part": "action",
+      "attack": { "bonus": 5, "melee": false },
+      "roll": { "count": 1, "die": 10, "mod": 2, "kind": "damage", "type": "piercing" }
+    },
+    {
+      "lead": "Dissonant Whispers",
+      "part": "action",
+      "roll": { "count": 3, "die": 6, "mod": 0, "kind": "damage", "type": "psychic", "perSlot": 1 },
+      "note": "DC 15 WIS save, half on a success"
+    },
+    {
+      "lead": "Heat Metal",
+      "part": "action",
+      "roll": { "count": 2, "die": 8, "mod": 0, "kind": "damage", "type": "fire", "perSlot": 1 }
+    },
+    {
+      "lead": "Heat Metal",
+      "name": "Heat Metal again",
+      "part": "bonus",
+      "repeats": true,
+      "roll": { "count": 2, "die": 8, "mod": 0, "kind": "damage", "type": "fire", "perSlot": 1 }
+    },
+    {
+      "lead": "Vicious Mockery",
+      "part": "action",
+      "roll": { "count": 2, "die": 6, "mod": 0, "kind": "damage", "type": "psychic" },
+      "note": "DC 15 WIS save, nothing on a success"
+    },
+    {
+      "lead": "Healing Hands (once per long rest)",
+      "name": "Healing Hands",
+      "part": "action",
+      "pool": "healing-hands",
+      "roll": { "count": 3, "die": 4, "mod": 0, "kind": "heal" }
+    },
+    {
+      "lead": "Divine Smite",
+      "part": "bonus",
+      "afterMeleeHit": true,
+      "freePool": "free-smite",
+      "roll": { "count": 2, "die": 8, "mod": 0, "kind": "damage", "type": "radiant", "perSlot": 1 },
+      "extra": { "label": "Fiend or undead", "count": 1 }
+    },
+    {
+      "lead": "Searing Smite",
+      "part": "bonus",
+      "afterMeleeHit": true,
+      "roll": { "count": 1, "die": 6, "mod": 0, "kind": "damage", "type": "fire", "perSlot": 1 },
+      "effect": "Searing Smite: it burns at the start of each of its turns, then a CON save at the end ends it."
+    },
+    {
+      "lead": "Bardic Inspiration (4 per long rest, d6)",
+      "name": "Bardic Inspiration",
+      "part": "bonus",
+      "pool": "inspiration"
+    },
+    {
+      "lead": "Lay on Hands (10-HP pool)",
+      "name": "Lay on Hands",
+      "part": "bonus",
+      "pool": "lay-on-hands",
+      "amount": true
+    },
+    {
+      "lead": "Healing Word",
+      "part": "bonus",
+      "roll": { "count": 2, "die": 4, "mod": 4, "kind": "heal", "perSlot": 2 }
+    },
+    {
+      "lead": "Celestial Revelation (once per long rest)",
+      "name": "Celestial Revelation",
+      "part": "bonus",
+      "pool": "revelation",
+      "effect": "Celestial Revelation (1 minute): once per turn, +3 damage to the first target you damage."
+    },
+    {
+      "lead": "Oathcaller's call (once per short rest)",
+      "name": "Oathcaller's call",
+      "part": "bonus",
+      "pool": "call",
+      "note": "DC 15 WIS save, one enemy within 30 ft",
+      "effect": "Oathcaller's call: until your next turn. If it attacks someone else, use Oathcaller's strike."
+    },
+    {
+      "lead": "Opportunity attack",
+      "part": "reaction",
+      "attack": { "bonus": 6, "melee": true },
+      "roll": { "count": 1, "die": 8, "mod": 3, "kind": "damage", "type": "piercing" },
+      "onHit": "Vex: advantage on your next attack against it, before the end of your next turn."
+    },
+    {
+      "lead": "Oathcaller's strike",
+      "part": "reaction",
+      "attack": { "bonus": 6, "melee": true },
+      "roll": { "count": 1, "die": 8, "mod": 3, "kind": "damage", "type": "piercing" },
+      "onHit": "Vex: advantage on your next attack against it, before the end of your next turn."
+    },
+    {
+      "lead": "Shazzam (once per long rest)",
+      "name": "Shazzam",
+      "part": "free",
+      "pool": "shazzam",
+      "note": "A random ally heals 1 HP"
+    },
+    {
+      "lead": "Lucky (3 points, back on a long rest)",
+      "name": "Lucky",
+      "part": "free",
+      "pool": "lucky",
+      "note": "For your own roll, tap Lucky on the result instead"
+    }
+  ],
+  "items": [
+    { "name": "Oathcaller", "count": 1, "note": "+1 rapier, Vex" },
+    { "name": "Rapier", "count": 1 },
+    { "name": "Silver shortsword", "count": 1 },
+    { "name": "Dagger", "count": 1 },
+    { "name": "Heavy crossbow", "count": 1 },
+    { "name": "Light crossbow", "count": 1 },
+    { "name": "Hand crossbow", "count": 1 },
+    { "name": "Bolts", "count": 60 },
+    { "name": "Hide armor", "count": 1 },
+    { "name": "Shield", "count": 1 },
+    { "name": "Healing potion", "count": 1 },
+    { "name": "Holy water", "count": 1 },
+    { "name": "Scroll of Protection from Poison", "count": 1 },
+    { "name": "Vigor cabbage", "count": 2, "note": "Eat in a short rest: one extra hit die, free" },
+    { "name": "The viol", "count": 1 },
+    { "name": "Bespoke fur coat", "count": 1 },
+    { "name": "Violin memory candle", "count": 1 },
+    { "name": "Costume", "count": 2 },
+    { "name": "Disguise kit", "count": 1 },
+    { "name": "Thieves' tools", "count": 1 },
+    { "name": "Deck of cards", "count": 1 },
+    { "name": "Torch", "count": 1 },
+    { "name": "Candle", "count": 5 },
+    { "name": "Rations", "count": 1 },
+    { "name": "Bedroll", "count": 1 },
+    { "name": "Waterskin", "count": 1 },
+    { "name": "Wine Wizard key", "count": 2, "note": "mk 1 and mk 2" },
+    { "name": "Deed to the Durst House", "count": 1 },
+    { "name": "Deed to a windmill", "count": 1 },
+    { "name": "Signed will of the Durst parents", "count": 1 }
+  ],
+  "coins": { "gp": 131, "ep": 130, "sp": 409 }
+}
+```
+
 ## Turn
 
 ### Action
@@ -121,9 +300,9 @@ guide_confirmed: 35
 - **Lay on Hands (10-HP pool):** bonus action, touch a creature and restore any number of HP from
   the pool. Spend 5 from it to remove the Poisoned condition instead. The pool refills on a long
   rest. Tip: no slot and not a spell, so it doesn't count against the one-slot-per-turn rule.
-- **Healing Word (1st):** bonus action, range 60 ft, one creature you can see regains 2d4 + 3 HP
+- **Healing Word (1st):** bonus action, range 60 ft, one creature you can see regains 2d4 + 4 HP
   (your CHA). Tip: how you get someone up from across the room. Upcast: +2d4 per slot level above
-  1st (4d4 + 3 with a 2nd).
+  1st (4d4 + 4 with a 2nd).
 - **Celestial Revelation (once per long rest):** bonus action, transform for 1 minute (10
   rounds) in one of three forms. Every form: once per turn, the first target you damage with an
   attack or a spell takes +3 extra damage.

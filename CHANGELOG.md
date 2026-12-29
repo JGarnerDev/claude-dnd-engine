@@ -6,6 +6,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versioning rules
 
 The version in [`VERSION`](./VERSION) always matches the top entry below.
 
+## [0.138.0] — 2026-12-29
+
+### Added
+
+- Player guides can have a **Play** side for the table, on a phone: HP, spell slots, powers, concentration, attack and damage rolls, checks, short and long rests, and gear. A guide gets it from a `json play` block (`meta/player-guides/_template.md` → Play block); Iggy's has one. Counts stay on the phone.
+- The player site opens without signal after one visit.
+
 ## [0.137.3] — 2026-12-20
 
 ### Changed

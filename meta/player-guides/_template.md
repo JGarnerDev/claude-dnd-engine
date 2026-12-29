@@ -29,7 +29,8 @@ before the first `##` (keep it empty, or use it for a note to whoever edits the 
   Never from DM-only material: scheduler plans, `DM-only` blocks, `scheduler/campaign/_*.md`,
   `meta/loot-options/`, PC arcs.
 - **Strategies cover enemy types the party has met, or common ones**, never what the DM has planned.
-- **No Roll20 overlap:** no full sheet, HP tracking or inventory. Each play does carry its rules,
+- **No Roll20 overlap in the text:** no full sheet, HP tracking or inventory (those go only in the
+  play block, below). Each play does carry its rules,
   in our own words (never copied book text): casting time, range, target, duration, the save and
   what happens on a failure, with this PC's numbers. Then `Tip: …`, when and why to use it. The
   page shows the tip on its own line.
@@ -46,6 +47,21 @@ before the first `##` (keep it empty, or use it for a note to whoever edits the 
   session it was checked against. `/recap` restamps `guide_confirmed` after each session the PC
   plays. The page warns when the PC file's `level` moves past `level`, or when the PC has played
   two or more sessions past `guide_confirmed`.
+
+### Play block
+
+Optional, for a player who runs their PC from a phone at the table. A fenced block opened with
+`json play`, between the frontmatter and `## Turn`, turns on the page's **Play** side: HP, slots,
+powers, concentration, dice, rests and gear, over the same Turn bullets. `Iggy.md` is the model, and
+`app/pages/home/player/play-block.ts` lists every field; the page names the problem when one is
+wrong.
+
+- **It is public.** The player site has no login, so max HP, slots, powers and gear in the block can
+  be read by anyone with the link. Ask the player first.
+- Each entry in `plays` has a `lead` that matches a Turn bullet's bold lead exactly. A bullet with no
+  entry still shows, with nothing to roll. When a refresh renames a lead, rename it here too.
+- **The phone keeps its own counts and gear** after first use. New items in the block reach it only
+  through Counts → Start fresh, which also resets everything else.
 
 ## Turn
 

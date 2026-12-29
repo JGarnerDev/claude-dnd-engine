@@ -26,3 +26,8 @@ if (root)
       <RouterProvider router={router} />
     </StrictMode>,
   );
+
+// Opens with no signal after one visit (offline-worker.js). A browser that refuses, a
+// private window for example, still has the site online.
+if (import.meta.env.PROD && "serviceWorker" in navigator)
+  navigator.serviceWorker.register("./sw.js").catch(() => undefined);

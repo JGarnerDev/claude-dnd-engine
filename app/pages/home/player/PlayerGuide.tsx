@@ -9,6 +9,8 @@
 // A PC picker when there are several guides (the caller keeps the pick: the app
 // shell holds it in the URL, /players/<pc>); a notice when the PC file's level has
 // moved past the guide's.
+// A guide with a play block (play-block.ts) also has a Play side, to run a turn from
+// (PlayMode); the pick is remembered per PC.
 
 import { useState, type ReactNode } from "react";
 import {
@@ -37,6 +39,9 @@ import { GuideNotes, ROLEPLAY_HUE } from "./GuideNotes.js";
 import { GuideAbilities, GuideSkills } from "./GuideStats.js";
 import { onlyHit, SearchPlays, SectionPlays, type Opened } from "./GuidePlays.js";
 import { useStoredSet } from "./stored-set.js";
+import { parsePlayBlock } from "./play-block.js";
+import { useGuideMode, type GuideMode } from "./play-store.js";
+import { PlayMode } from "./PlayMode.js";
 import "./player.css";
 
 function StaleNotice({ guide }: { guide: Guide }) {
@@ -167,6 +172,41 @@ function GuideBody({ guide, header }: { guide: Guide; header: ReactNode }) {
   );
 }
 
+/** One PC's page: the guide, or its Play side when the guide has a play block. */
+function GuidePage({ guide, text, header }: { guide: Guide; text: string; header: ReactNode }) {
+  const { mode, setMode } = useGuideMode(guide.pc);
+  const { block, problem } = parsePlayBlock(text);
+  const top = (
+    <>
+      {header}
+      {problem !== null && (
+        <Notice tone="err">
+          Play mode is off: {problem} ({guide.file}).
+        </Notice>
+      )}
+      {block && (
+        <Tabs<GuideMode>
+          variant="segmented"
+          label="Guide or Play"
+          items={[
+            { value: "guide", label: "Guide" },
+            { value: "play", label: "Play" },
+          ]}
+          selected={mode}
+          onPick={(m) => m && setMode(m)}
+        />
+      )}
+    </>
+  );
+  if (!block || mode === "guide") return <GuideBody guide={guide} header={top} />;
+  return (
+    <Column gap={3} className="pg-layout">
+      {top}
+      <PlayMode pc={guide.pc} block={block} tree={treeOf(guide.sections)} stats={guide.stats} />
+    </Column>
+  );
+}
+
 export interface PlayerGuideProps {
   files: readonly GuideFile[];
   // The PC whose guide shows; left out (or unknown), the first guide's.
@@ -176,7 +216,11 @@ export interface PlayerGuideProps {
 
 export function PlayerGuide({ files, pc: picked, onPick = () => {} }: PlayerGuideProps) {
   const guides = files.map(parseGuide);
-  const guide = guides.find((g) => g.pc === picked) ?? guides[0];
+  const at = Math.max(
+    0,
+    guides.findIndex((g) => g.pc === picked),
+  );
+  const guide = guides[at];
   const home = (
     <Link variant="button" href="/" className="pg-home">
       Timeline
@@ -197,9 +241,10 @@ export function PlayerGuide({ files, pc: picked, onPick = () => {} }: PlayerGuid
 
   return (
     <Box padding={4} className="pg-root">
-      <GuideBody
+      <GuidePage
         key={guide.pc}
         guide={guide}
+        text={files[at].text}
         header={
           <PageHeader title={`${guide.pc} Player Guide`}>
             {guides.length > 1 && (

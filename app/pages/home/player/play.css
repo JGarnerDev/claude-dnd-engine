@@ -1,0 +1,104 @@
+/* Play mode (PlayMode.tsx): a phone board with its counts stuck to the top and the last
+   roll stuck to the bottom. */
+.pm-board {
+  min-height: 85vh;
+}
+.pm-top,
+.pm-bottom {
+  position: sticky;
+  z-index: var(--ui-z-drawer);
+  display: grid;
+  gap: var(--ui-space-2);
+  padding-block: var(--ui-space-2);
+  background: var(--ui-bg);
+}
+.pm-top {
+  top: 0;
+  border-bottom: 1px solid var(--ui-border);
+}
+.pm-bottom {
+  bottom: 0;
+  margin-top: auto;
+  padding-bottom: calc(var(--ui-space-2) + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--ui-border);
+}
+.pm-facts {
+  flex: 1;
+  text-align: center;
+  font-weight: var(--ui-weight-strong);
+}
+.pm-slots,
+.pm-conc {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ui-space-1);
+}
+.pm-conc {
+  margin-inline-start: auto;
+}
+.pm-rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pm-row {
+  padding-block: var(--ui-space-1);
+  border-bottom: 1px solid var(--ui-border);
+}
+.pm-row-main {
+  flex: 1;
+  min-width: 0;
+}
+.pm-go {
+  flex: none;
+  min-width: 6rem;
+  min-height: var(--ui-tap);
+}
+.pm-left,
+.pm-text {
+  margin: 0;
+  color: var(--ui-muted);
+  font-size: var(--ui-font-size-sm);
+}
+.pm-warn {
+  margin: 0;
+  color: var(--ui-warn);
+}
+.pm-open {
+  padding: var(--ui-space-2) var(--ui-space-1) var(--ui-space-3);
+}
+.pm-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ui-space-2);
+}
+.pm-grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.pm-item {
+  flex-wrap: nowrap;
+  margin-bottom: 0;
+}
+.pm-note {
+  display: block;
+}
+.pm-coins {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--ui-space-2);
+}
+.pm-add {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 4rem auto;
+  gap: var(--ui-space-2);
+  align-items: end;
+}
+.pm-result {
+  display: flex;
+  align-items: center;
+  gap: var(--ui-space-3);
+}
+.pm-big {
+  font-size: var(--ui-font-size-lg);
+  white-space: nowrap;
+}

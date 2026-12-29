@@ -366,3 +366,21 @@ describe("PlayerGuide", () => {
     expect(boxes.every((b) => (b as HTMLInputElement).checked)).toBe(true);
   });
 });
+
+describe("the Play side", () => {
+  const withBlock = (json: string): GuideFile => {
+    const g = guide("Pip", 3, 3);
+    return { ...g, text: g.text.replace("## Turn", "```json play\n" + json + "\n```\n\n## Turn") };
+  };
+
+  it("shows only when the guide has a play block", () => {
+    render(<PlayerGuide files={[guide("Pip", 3, 3)]} pc="Pip" onPick={() => {}} />);
+    expect(screen.queryByRole("radio", { name: "Play" })).toBeNull();
+  });
+
+  it("keeps the guide and names the problem when the block is broken", () => {
+    render(<PlayerGuide files={[withBlock("{}")]} pc="Pip" onPick={() => {}} />);
+    expect(screen.getByText(/Play mode is off/)).toBeTruthy();
+    expect(screen.queryByRole("radio", { name: "Play" })).toBeNull();
+  });
+});

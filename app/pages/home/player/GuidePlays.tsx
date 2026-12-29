@@ -92,6 +92,40 @@ function FavToggle({ favKey, favs }: { favKey: string; favs: StoredSet }) {
   );
 }
 
+/** One play's text: its rules, bullets, upcasting and tip. Play mode shows it too. */
+export function ItemText({ item: i }: { item: GuideItem }) {
+  return (
+    <div className="pg-open-item">
+      <p>
+        {i.lead && <strong>{i.lead}: </strong>}
+        <SpellMarks item={i} short={false} />
+        <InlineMd md={i.detail} />
+      </p>
+      {i.bullets.length > 0 && (
+        <ul className="pg-bullets">
+          {i.bullets.map((b, n) => (
+            <li key={n}>
+              <InlineMd md={b} />
+            </li>
+          ))}
+        </ul>
+      )}
+      {i.upcast && (
+        <p className="pg-upcast">
+          <strong>Upcast: </strong>
+          <InlineMd md={i.upcast} />
+        </p>
+      )}
+      {i.tip && (
+        <p className="pg-tip">
+          <strong>Tip: </strong>
+          <InlineMd md={i.tip} />
+        </p>
+      )}
+    </div>
+  );
+}
+
 function OpenText({ opened, favs }: { opened: Opened; favs: StoredSet }) {
   return (
     <TapPanel
@@ -99,34 +133,7 @@ function OpenText({ opened, favs }: { opened: Opened; favs: StoredSet }) {
       action={opened.favKey ? <FavToggle favKey={opened.favKey} favs={favs} /> : undefined}
     >
       {opened.items.map((i) => (
-        <div key={i.id} className="pg-open-item">
-          <p>
-            {i.lead && <strong>{i.lead}: </strong>}
-            <SpellMarks item={i} short={false} />
-            <InlineMd md={i.detail} />
-          </p>
-          {i.bullets.length > 0 && (
-            <ul className="pg-bullets">
-              {i.bullets.map((b, n) => (
-                <li key={n}>
-                  <InlineMd md={b} />
-                </li>
-              ))}
-            </ul>
-          )}
-          {i.upcast && (
-            <p className="pg-upcast">
-              <strong>Upcast: </strong>
-              <InlineMd md={i.upcast} />
-            </p>
-          )}
-          {i.tip && (
-            <p className="pg-tip">
-              <strong>Tip: </strong>
-              <InlineMd md={i.tip} />
-            </p>
-          )}
-        </div>
+        <ItemText key={i.id} item={i} />
       ))}
     </TapPanel>
   );
